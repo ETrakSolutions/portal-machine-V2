@@ -128,6 +128,10 @@ dialog .fermer{float:right}
 .sugg-box div.on,.sugg-box div:hover{background:var(--accent-pale)}
 .sugg-box .sous{display:block}
 .contacts{margin:8px 0 4px;font-size:13.5px}
+.pli-btn{border:1px solid var(--bord,#C9D3E0);background:#fff;border-radius:12px;min-width:26px;height:22px;padding:0 6px;font:700 15px/1 var(--police);cursor:pointer;color:var(--accent);margin-left:6px;vertical-align:middle}
+.pli-btn:hover{background:var(--accent);color:#fff}
+.pliable.ferme .pli-corps{display:none}
+.pliable.ferme>b:after{content:" — réduit";font-weight:400;color:#78909C;font-size:12px}
 .contacts .ct{padding:4px 0;border-top:1px solid var(--clair)}
 .contacts a{color:var(--accent)}
 .corr-lien{font-size:12.5px;margin-left:6px}
@@ -1235,8 +1239,9 @@ function notesBlocHTML(r){
       ${n.mienne?`<div class="sous act">${n.envoye===false?"pas encore envoyée au serveur":etats[n.sf_etat||"attente"]+(n.sf_resultat&&n.sf_etat==="refusee"?" : "+esc(n.sf_resultat):"")}
         <br><a href="#" data-note="${esc(r.k)}" data-nid="${esc(n.id)}">✏️ modifier</a><a href="#" data-note-suppr="${esc(n.id)}">🗑 supprimer</a></div>`:""}
     </div>`).join("");
-  return `<div class="notes"><b>Notes et activités de l'équipe${L.length?" ("+L.length+")":""}</b>
-    ${items || (jeton ? `<div class="sous">Aucune note pour ce client.</div>` : `<div class="sous">🔒 Connectez-vous avec votre compte du portail pour voir les notes de l'équipe.</div>`)}
+  const fermeN = L.length > PLI_MAX.notes;
+  return `<div class="notes pliable${fermeN?" ferme":""}"><b>Notes et activités de l'équipe${L.length?" ("+L.length+")":""}</b>${L.length?`<button type="button" class="pli-btn" data-pli="notes" title="${fermeN?"Agrandir les notes":"Réduire les notes"}">${fermeN?"+":"−"}</button>`:""}
+    <div class="pli-corps">${items || (jeton ? `<div class="sous">Aucune note pour ce client.</div>` : `<div class="sous">🔒 Connectez-vous avec votre compte du portail pour voir les notes de l'équipe.</div>`)}</div>
     <div style="margin-top:6px"><button class="btn sec" type="button" data-note="${esc(r.k)}" data-nid="">+ Ajouter une note ou une activité</button>
       <button class="btn sec" type="button" data-signaler="${esc(r.k)}" title="Reclasser A/B/C, client fermé, changement d'adresse">⚑ Signaler…</button></div></div>`;
 }
@@ -1451,10 +1456,23 @@ function contactsHTML(r){
   const a1 = r.a1 ? `<div class="sous">Liste marché A1 : score ${r.a1[0]}/100${r.a1[1]?" · priorité "+esc(r.a1[1]):""}</div>` : "";
   const mail = r.mail ? `<div class="sous">Courriel général : <a href="mailto:${esc(r.mail)}">${esc(r.mail)}</a></div>` : "";
   if (!L.length) return ((mail||a1) ? mail+a1 : `<div class="sous">Aucun contact connu (Epicor, Salesforce, liste marché).</div>`) + corrBlocHTML(r);
-  return `<div class="contacts"><b>Contacts (${L.length})</b>${L.map((c,j)=>`<div class="ct">${c[0]?`<b>${esc(c[0])}</b>`:(/\((payables|recevables)\)/.test(c[5])?`<i>Comptabilité (${/recevables/.test(c[5])?"recevables":"payables"})</i>`:"<i>Sans nom</i>")}${c[1]?" — "+esc(c[1]):""}
+  const fermeC = L.length > PLI_MAX.contacts;
+  return `<div class="contacts pliable${fermeC?" ferme":""}"><b>Contacts (${L.length})</b><button type="button" class="pli-btn" data-pli="contacts" title="${fermeC?"Agrandir la liste des contacts":"Réduire la liste des contacts"}">${fermeC?"+":"−"}</button><div class="pli-corps">${L.map((c,j)=>`<div class="ct">${c[0]?`<b>${esc(c[0])}</b>`:(/\((payables|recevables)\)/.test(c[5])?`<i>Comptabilité (${/recevables/.test(c[5])?"recevables":"payables"})</i>`:"<i>Sans nom</i>")}${c[1]?" — "+esc(c[1]):""}
     <div>${[c[2]?"☎ "+telLien(c[2]):"", c[3]?"cell. "+telLien(c[3]):"", c[4]?`<a href="mailto:${esc(c[4])}">${esc(c[4])}</a>`:""].filter(Boolean).join(" · ")}
-    <span class="sous"> · source : ${esc(c[5])}</span><a href="#" class="corr-lien" data-corr="${esc(r.k)}" data-ci="${j}">✏️ corriger</a></div></div>`).join("")}</div>${mail}${a1}${corrBlocHTML(r)}`;
+    <span class="sous"> · source : ${esc(c[5])}</span><a href="#" class="corr-lien" data-corr="${esc(r.k)}" data-ci="${j}">✏️ corriger</a></div></div>`).join("")}</div></div>${mail}${a1}${corrBlocHTML(r)}`;
 }
+// ---------- Sections repliables de la fiche (Jacquot 2026-11-27) : − / + sur Contacts et Notes.
+// Repliees d'office au-dela de PLI_MAX ; le bouton agit sur la fiche ouverte seulement.
+const PLI_MAX = {contacts:5, notes:3};
+document.addEventListener("click", e=>{
+  const b = e.target.closest && e.target.closest("[data-pli]"); if (!b) return;
+  e.preventDefault();
+  const box = b.closest(".pliable"); if (!box) return;
+  const ferme = !box.classList.contains("ferme");
+  box.classList.toggle("ferme", ferme);
+  b.textContent = ferme ? "+" : "−";
+  b.title = (ferme ? "Agrandir" : "Réduire") + (b.dataset.pli==="contacts" ? " la liste des contacts" : " les notes");
+});
 function plannerHTML(r){
   if (r.pl && r.pl.length) return `<div class="planner"><b>Suivi au Planner des prospects</b>${r.pl.map(p=>`<div class="pl">${esc(p[0])}${p[1]?" · statut <b>"+esc(p[1])+"</b>":""}${p[2]?" · étape "+esc(p[2]):""}${p[3]?" · suivi prévu "+esc(p[3]):""}${p[4]?" · potentiel "+esc(p[4]):""}${p[6]?" · "+esc(p[6]):""}${p[5]?`<div class="sous">${esc(p[5])}</div>`:""}</div>`).join("")}</div>`;
   if (r.pl_v) return `<div class="sous">Inscrit au Planner des prospects de ${esc(r.pl_v.join(", "))} (aucun suivi noté).</div>`;
