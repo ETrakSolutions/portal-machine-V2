@@ -70,8 +70,11 @@
         idc: function (t) { return t === 'Excavatrice'; },
         creusage: function (t) { return t === 'Excavatrice'; },
         nacelle: function (t) { return t === 'Nacelle'; },
-        balance: function (t) { return t === 'Loader' || t === 'Retrocaveuse' || t === 'Tracteur'; }
+        // Telescopique : Scale Lite offerte dans la banque SEULEMENT (Steve, 2026-11-30) —
+        // il y en a d'installees sur le terrain ; la Soumission, elle, n'en vend pas encore.
+        balance: function (t) { return t === 'Loader' || t === 'Retrocaveuse' || t === 'Tracteur' || estTele(t); }
     };
+    function estTele(t) { return /telehandler|t[eé]lescopique/i.test(t || ''); }
     var OPT_TYPES = {
         hauteur_ext: function (t) { return t === 'Camion Vacuum'; },
         rotation: function (t) { return t !== 'Loader'; },
@@ -82,9 +85,9 @@
     function produitsPour(t) { return PRODUITS.filter(function (p) { return !typeConnu(t) || !PROD_TYPES[p.k] || PROD_TYPES[p.k](t); }); }
     function optionsPour(p, t) { return p.options.filter(function (o) { return !typeConnu(t) || !OPT_TYPES[o.k] || OPT_TYPES[o.k](t); }); }
     function produit(k) { return PRODUITS.filter(function (p) { return p.k === k; })[0]; }
-    // Sur un tracteur, la balance est la Scale Lite (meme nom que dans Soumission).
+    // Sur un tracteur (et un telescopique), la balance est la Scale Lite (meme nom que dans Soumission).
     function nomProduit(k, t) {
-        if (k === 'balance' && t === 'Tracteur') return tx('Balance Scale Lite', 'Scale Lite');
+        if (k === 'balance' && (t === 'Tracteur' || estTele(t))) return tx('Balance Scale Lite', 'Scale Lite');
         var p = produit(k); return p ? (enAnglais() ? p.en : p.fr) : k;
     }
     // Type de machine affiche avec les memes termes que la Soumission (cles « type.X » de
