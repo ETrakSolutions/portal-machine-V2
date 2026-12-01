@@ -529,6 +529,16 @@ function afficherModeSansMachine(actif) {
     if (box) box.style.display = actif ? '' : 'none';
     var qte = document.getElementById('cam-qte-box');
     if (qte) qte.style.display = actif ? '' : 'none';
+    // UNE seule quantite a remplir sans machine (Jacquot, 2026-12-01) : le « Nombre
+    // d'unites » ne multiplie rien ici (chaque camera porte sa quantite, decision de
+    // Steve du 2026-09-29), mais il etait affiche ET obligatoire a cote de la
+    // « Quantite » de la camera. Un vendeur qui mettait 3 unites et laissait la
+    // quantite a 1 envoyait 1 camera a Epicor, alors que le panier et le courriel
+    // annoncaient « 3 × ». On le cache et on le vide : unitesMachine() vaut alors 1.
+    var nbBox = document.querySelector('.unites-machine');
+    if (nbBox) nbBox.style.display = actif ? 'none' : '';
+    var nbIn = document.getElementById('soumission-nb-systemes');
+    if (nbIn && actif) { nbIn.value = ''; nbIn.style.borderColor = ''; }
     majCamEquip(selectType ? selectType.value : '');
     // Chariot élévateur : description facultative ; Autre machine : obligatoire.
     var eqLab = document.querySelector('label[for="soumission-equipement"]');
@@ -1831,6 +1841,10 @@ if (submitBtn) {
         if (doitChoisirVendeur()) {
             REQUIRED_FIELDS.unshift({ id: 'soumission-vendeur', reqKey: 'soumission.vendeur_required', phKey: null });
         }
+        // Sans machine : « Nombre d'unites » cache, donc pas exige (voir afficherModeSansMachine).
+        if (estSansMachine()) {
+            REQUIRED_FIELDS = REQUIRED_FIELDS.filter(function (f) { return f.id !== 'soumission-nb-systemes'; });
+        }
         if (selectType.value === SANS_MACHINE) {
             REQUIRED_FIELDS.unshift({ id: 'soumission-equipement',
                                       reqKey: 'soumission.equipement_required',
@@ -2003,7 +2017,7 @@ if (submitBtn) {
         // Vide si le role n'a pas de client final : le champ n'existe alors pas a
         // l'ecran, et une valeur restee en cache ne doit pas partir quand meme.
         var clientEmail = valeurCourrielClient();
-        var nbSystemes = _fieldVal('soumission-nb-systemes');
+        var nbSystemes = estSansMachine() ? '' : _fieldVal('soumission-nb-systemes');
         var lieuInstall = _fieldVal('soumission-lieu');
         var dateInstall = _fieldVal('soumission-date-install');
         var userName = currentUser ? currentUser.name : i18n.t('common.user_not_connected');
@@ -2253,6 +2267,7 @@ var PANIER_MAX = 10;
 var panierPosition = null;   // place d'une machine sortie par « Modifier » (y revient)
 
 function unitesMachine() {
+    if (estSansMachine()) return 1;     // champ cache sans machine (2026-12-01)
     var el = document.getElementById('soumission-nb-systemes');
     var n = el ? parseInt(el.value, 10) : NaN;
     return n > 0 ? n : 1;
@@ -2339,7 +2354,8 @@ function machineEcranPrete() {
 function machineEcranValide() {
     try { updateSelectedSummary(); } catch (e) {}
     if (!machineEcranPrete()) { alert(i18n.t('panier.rien_a_ajouter')); return false; }
-    var champs = [{ id: 'soumission-nb-systemes', reqKey: 'soumission.nb_required', phKey: 'soumission.nb_systemes_placeholder' }];
+    var champs = estSansMachine() ? [] :
+                 [{ id: 'soumission-nb-systemes', reqKey: 'soumission.nb_required', phKey: 'soumission.nb_systemes_placeholder' }];
     if (selectType.value === SANS_MACHINE) {
         champs.unshift({ id: 'soumission-equipement', reqKey: 'soumission.equipement_required',
                          phKey: 'soumission.equipement_placeholder' });
@@ -2595,7 +2611,7 @@ function demandePanier(items, c, dest, format) {
         var ident = p.sansMachine ? libelleMachine(p) : i18n.t('type.' + p.type).toLowerCase() + ' ' + libelleMachine(p);
         body += '\n' + i18n.t(parMachine ? 'email.panier_soumission' : 'email.panier_machine',
                               { i: i + 1, n: n, q: it.unites, machine: ident }) + '\n';
-        body += i18n.t('email.nb_units', { n: it.unites }) + '\n';
+        if (!p.sansMachine) body += i18n.t('email.nb_units', { n: it.unites }) + '\n';
         if (p.notes) body += i18n.t('email.notes_machine', { notes: p.notes }) + '\n';
         body += texteMachine(p, true);
         // Lignes Epicor de la machine : sous la machine (une soumission par machine),
