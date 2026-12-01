@@ -64,6 +64,13 @@
     return /(^|[^A-Z])GC/.test(String(modele || '').toUpperCase());
   }
 
+  // Boite GC (0070) obligatoire aussi sur les Komatsu de generation -12 (PC220LC-12,
+  // PC220LCi-12, PC9000-12...) : decision de Steve, 2026-12-01. Komatsu est le seul
+  // fabricant dont les excavatrices commencent par « PC ».
+  function isKomatsu12(modele) {
+    return /^PC.*-12$/.test(String(modele || '').toUpperCase().trim());
+  }
+
   // Defauts Excavatrice -> { code: etat }
   function excDefaults(specs, modele) {
     var u = String(modele || '').toUpperCase();
@@ -74,7 +81,7 @@
       '0005': 'j',
       '0008': swing ? 'j' : 'na',   // swing boom = option (jaune) si la spec 'Swing boom' = Oui
       '0009': isDrain(modele) ? 'r' : 'na',
-      '0070': isGC(modele) ? 'r' : 'na',   // Boite GC obligatoire si modele Cat "GC"
+      '0070': (isGC(modele) || isKomatsu12(modele)) ? 'r' : 'na',   // Boite GC : Cat "GC" et Komatsu -12
       '0304': u === 'TB216' ? 'r' : 'na'
     };
   }
@@ -248,7 +255,7 @@
     POMPE_CODES: POMPE_CODES,
     NACELLE_OPT_CODES: NACELLE_OPT_CODES,
     HARNAIS_LABELS: HARNAIS_LABELS,
-    poidsKg: poidsKg, isMini: isMini, isDrain: isDrain, isGC: isGC,
+    poidsKg: poidsKg, isMini: isMini, isDrain: isDrain, isGC: isGC, isKomatsu12: isKomatsu12,
     excDefaults: excDefaults, pompeDefaults: pompeDefaults, nacelleDefaults: nacelleDefaults, nacelleHauteur: nacelleHauteur,
     harnais: harnais, harnaisPN: harnaisPN, harnaisDefaultH: harnaisDefaultH,
     harnaisOverride: harnaisOverride,
