@@ -45,6 +45,14 @@ var BALANCE_PRODUITS = {
     'Scale Lite avec cabine': { code: '1200-0020', desc: 'Balance Scale Lite avec cabine (tracteur)' },
     'Scale Lite sans cabine': { code: '1200-0023', desc: 'Balance Scale Lite sans cabine (tracteur)' }
 };
+// Loader HITACHI : l'imprimante thermique est la Z01B-0072 (support tablette et imprimante
+// pour loader Hitachi), au meme prix, et non la 1200-0014 (Steve, 2026-12-01).
+var IMP_THERM_HITACHI = { code: 'Z01B-0072', desc: 'Support tablette et imprimante thermique (loader Hitachi)' };
+function produitBalance(nom) {
+    if (nom === 'Imprimante thermique' && typeof selectType !== 'undefined' && selectType && selectType.value === 'Loader' &&
+        typeof selectFabricant !== 'undefined' && selectFabricant && /hitachi/i.test(selectFabricant.value || '')) return IMP_THERM_HITACHI;
+    return BALANCE_PRODUITS[nom];
+}
 
 // Load option codes from API (override defaults)
 (function() {
@@ -2002,8 +2010,8 @@ if (submitBtn) {
                 accessoires.push({ code: _bE.code, name: _bE.desc });
             }
             var _impSelE = _balBoxE.querySelector('input[name="balance-imp"]:checked');
-            if (_impSelE && BALANCE_PRODUITS[_impSelE.value]) {
-                var _iE = BALANCE_PRODUITS[_impSelE.value];
+            if (_impSelE && produitBalance(_impSelE.value)) {
+                var _iE = produitBalance(_impSelE.value);
                 optionsOn.push(_iE.desc);
                 accessoires.push({ code: _iE.code, name: _iE.desc });
             }
@@ -3642,7 +3650,7 @@ function updateSelectedSummary() {
         }
         var _impSelS = _balBoxS.querySelector('input[name="balance-imp"]:checked');
         if (_impSelS) {
-            var _i = BALANCE_PRODUITS[_impSelS.value];
+            var _i = produitBalance(_impSelS.value);
             if (_i) items.push(fmtItem(_i.code, _i.desc));
         }
     }

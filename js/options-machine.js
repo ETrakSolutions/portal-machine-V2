@@ -73,7 +73,7 @@
     return out;
   }
 
-  function familles(type, specs, custom) {
+  function familles(type, specs, custom, fab) {
     var cartes = [];
     var isExc = type === 'Excavatrice', isRetro = type === 'Retrocaveuse', isTracteur = type === 'Tracteur';
 
@@ -106,7 +106,11 @@
     // 3. Balance : loader, retrocaveuse (ST-7) ; tracteur (Scale Lite, sans imprimante).
     if (BALANCE_TYPES[type]) {
       cartes.push({ titre: isTracteur ? t('soumission.balance_tracteur', 'Balance Scale Lite') : t('soumission.balance', 'Balance ST-7'),
-                    items: (isTracteur ? BAL_TRACTEUR : BAL_LOADER).map(opt), pieces: pieces(custom, 'balance', type) });
+                    items: (isTracteur ? BAL_TRACTEUR : BAL_LOADER).map(opt).map(function (o) {
+                      // Loader HITACHI : imprimante thermique = Z01B-0072 (Steve, 2026-12-01).
+                      if (o.code === '1200-0014' && type === 'Loader' && /hitachi/i.test(fab || '')) o.code = 'Z01B-0072';
+                      return o;
+                    }), pieces: pieces(custom, 'balance', type) });
     }
     // 4. Camera : tous les types.
     cartes.push({ titre: t('optm.f_camera', 'Caméra'), items: CAMERAS.map(opt), pieces: pieces(custom, 'camera', type) });
@@ -135,7 +139,7 @@
     try { entry = machinesData[type][fab][annee][modele]; } catch (e) { entry = null; }
     if (!type || !entry) { sec.style.display = 'none'; sec.innerHTML = ''; return; }
     var custom = (entry._bom && Array.isArray(entry._bom._custom)) ? entry._bom._custom : [];
-    var cartes = familles(type, entry, custom);
+    var cartes = familles(type, entry, custom, fab);
     sec.innerHTML = '<div class="kit-header"><h3>' + esc(t('optm.titre', 'Options compatibles avec cette machine')) + '</h3>'
       + '<div class="kit-lock-row"><p class="kit-subtitle">' + esc(fab + ' ' + modele + ' (' + annee + ')') + ' — '
       + esc(t('optm.sous_titre', 'à choisir dans la tuile Soumission')) + '</p></div></div>'
