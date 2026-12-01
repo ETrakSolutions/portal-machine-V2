@@ -48,6 +48,11 @@ h3{font:600 .9rem var(--police-titre);margin:14px 0 6px;color:var(--gris)}
 label{cursor:pointer}
 select,input[type=text],input[type=number]{font:inherit;padding:6px 8px;border:1px solid var(--bord);border-radius:4px;width:100%;background:#fff;color:var(--noir)}
 .ligne{display:flex;gap:8px;align-items:center}
+.champ-x{position:relative}
+.champ-x input[type=text]{padding-right:34px}
+.champ-x button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#78909C;font:700 16px/1 var(--police);cursor:pointer;width:24px;height:24px;border-radius:12px;padding:0}
+.champ-x button:hover{background:#ECEFF1;color:var(--noir)}
+.champ-x input:placeholder-shown~button{display:none}
 .choix label{display:flex;align-items:center;gap:8px;padding:3px 0}
 .choix .n{margin-left:auto;color:var(--gris3);font-size:12.5px}
 /* Menus deroulants a cocher (Qui voir) — demande de Robert 2026-11-16 */
@@ -299,10 +304,10 @@ table.mini{font-size:12.5px;margin:6px 0}table.mini td:nth-child(-n+4){white-spa
       <div class="aide" id="mr-sync" style="margin:6px 0 0"></div>
     </div>
     <label class="aide" for="depart">Point de départ (adresse ou ville)</label>
-    <input type="text" id="depart" autocomplete="off" placeholder="Ex. 125 rue Principale, Drummondville">
+    <div class="champ-x"><input type="text" id="depart" autocomplete="off" placeholder="Ex. 125 rue Principale, Drummondville"><button type="button" data-vider="depart" title="Effacer le point de départ" aria-label="Effacer le point de départ">✕</button></div>
     <div class="aide" id="ok-depart"></div>
     <label class="aide" for="arrivee" style="margin-top:6px;display:block">Point d'arrivée, si différent (adresse ou ville de l'hôtel)</label>
-    <input type="text" id="arrivee" autocomplete="off" placeholder="Vide = retour au départ">
+    <div class="champ-x"><input type="text" id="arrivee" autocomplete="off" placeholder="Vide = retour au départ"><button type="button" data-vider="arrivee" title="Effacer le point d'arrivée" aria-label="Effacer le point d'arrivée">✕</button></div>
     <div class="aide" id="ok-arrivee"></div>
     <div class="ligne" style="margin-top:6px">
       <span class="aide" style="margin:0">Minutes par visite</span>
@@ -1690,6 +1695,8 @@ $("route").addEventListener("dragleave", e=>{ const a=e.target.closest(".arret")
 $("route").addEventListener("drop", e=>{ const a=e.target.closest(".arret"); if (!a || glisseK<0) return;
   e.preventDefault(); const vers=+a.dataset.k, de=glisseK; glisseK=-1; deplacerArret(de, vers); });
 $("route").addEventListener("dragend", ()=>{ glisseK=-1; $("route").querySelectorAll(".glisse,.sur").forEach(x=>x.classList.remove("glisse","sur")); });
+// ✕ dans les champs depart / arrivee (Jacquot 2026-12-01) : vide le champ comme si on l'effacait a la main
+document.querySelectorAll("[data-vider]").forEach(b=>b.onclick = ()=>{ const i=$(b.dataset.vider); i.value=""; i.dispatchEvent(new Event("input")); i.focus(); });
 $("depart").addEventListener("input", ()=>{ etat.depart=$("depart").value; etatVille("ok-depart",etat.depart); sauver(); dessinerRoute(); });
 $("arrivee").addEventListener("input", ()=>{ etat.arrivee=$("arrivee").value; etatVille("ok-arrivee",etat.arrivee); sauver(); dessinerRoute(); });
 $("minvisite").addEventListener("input", ()=>{ etat.minv=+$("minvisite").value||45; sauver(); dessinerRoute(); });
