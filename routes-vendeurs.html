@@ -459,7 +459,7 @@ function preparer(r) {
   r.soumRec = (r.sq||[]).some(q=>q[1] >= ilYa(90));
   r.prio = priorite(r);
   r.cf = famCat(r.cat);
-  r.txt = [r.nom,r.ville,r.cat,contactsTxt(r),(r.fam||[]).join(" "),r.marques,r.sf_proprio,r.sf_notes,r.note].join(" ").toLowerCase()
+  r.txt = [r.nom,r.nomAv||"",r.ville,r.cat,contactsTxt(r),(r.fam||[]).join(" "),r.marques,r.sf_proprio,r.sf_notes,r.note].join(" ").toLowerCase()
           .normalize("NFD").replace(/[̀-ͯ]/g,"");
 }
 // Categorie : les sources (liste marche de Robert, Epicor, Salesforce, Planner) ont plus de
@@ -1126,6 +1126,7 @@ function ficheHTML(r, num){
   const adr = [r.rue, r.ville, r.cp].filter(Boolean).join(", ");
   return `<div class="fiche" style="border-left-color:${ST[r.st].coul}">
     <h4>${num?num+". ":""}${esc(r.nom)}</h4>
+    ${r.nomAv?`<div class="sous" style="margin-top:-4px"><b>${r.nomSig?`Nouveau nom signalé par ${esc(r.nomSig.par)} le ${esc(r.nomSig.date)}`:"Nouveau nom"}</b> — anciennement ${esc(r.nomAv)}${r.nomSig&&r.nomSig.txt?" : "+esc(r.nomSig.txt):""}</div>`:""}
     <div><span class="tag" style="color:${ST[r.st].coul}">${ST[r.st].lib}</span> ${r.cl?`<span class="cl ${r.cl}">${r.cl}</span>`:""} ${r.gryb?`<span class="cl" title="Classe GRYB">GRYB${r.gryb!=="—"?" "+r.gryb:""}</span>`:""}</div>
     ${r.clv?`<div class="sous" style="margin-top:2px">Classe ${esc(r.cl)} : ${esc(r.clv)}</div>`:""}
     ${r.ferme?`<div class="dire" style="border-color:#C62828"><span class="sig-ferme">FERMÉ</span> ${esc(r.ferme.raison||"")} — signalé par ${esc(r.ferme.par)} le ${esc(r.ferme.date)}${r.ferme.txt?" : "+esc(r.ferme.txt):""}. Retiré de la carte, des compteurs et des routes. Pour annuler : supprimer le signalement ci-dessous.</div>`:""}
@@ -1256,7 +1257,7 @@ function notesBlocHTML(r){
   return `<div class="notes pliable${fermeN?" ferme":""}"><b>Notes et activités de l'équipe${L.length?" ("+L.length+")":""}</b>${L.length?`<button type="button" class="pli-btn" data-pli="notes" title="${fermeN?"Agrandir les notes":"Réduire les notes"}">${fermeN?"+":"−"}</button>`:""}
     <div class="pli-corps">${items || (jeton ? `<div class="sous">Aucune note pour ce client.</div>` : `<div class="sous">🔒 Connectez-vous avec votre compte du portail pour voir les notes de l'équipe.</div>`)}</div>
     <div style="margin-top:6px"><button class="btn sec" type="button" data-note="${esc(r.k)}" data-nid="">+ Ajouter une note ou une activité</button>
-      <button class="btn sec" type="button" data-signaler="${esc(r.k)}" title="Reclasser A/B/C, client fermé, changement d'adresse">⚑ Signaler…</button></div></div>`;
+      <button class="btn sec" type="button" data-signaler="${esc(r.k)}" title="Reclasser A/B/C, client fermé, changement d'adresse ou de nom (bannière)">⚑ Signaler…</button></div></div>`;
 }
 // ---------- Signalements (demande de Jacquot 2026-11-27) : reclasser A/B/C, fermer un client,
 // changer son adresse. Un signalement EST une note (meme serveur, meme activite Salesforce,
@@ -1265,13 +1266,14 @@ function notesBlocHTML(r){
 // La page l'applique tout de suite (classe, retrait de la carte, nouvelle position) ; le
 // lundi, construire.py l'applique a la source (_data/signalements.json, tenu par
 // appliquer_corrections.py), et Luna recoit adresses et fermetures pour Epicor et Salesforce.
-const SIG_RE = /^\[(Classe ([ABC])|Fermé(?: : ([^\]]*))?|Nouvelle adresse)\]\s*/;
+const SIG_RE = /^\[(Classe ([ABC])|Fermé(?: : ([^\]]*))?|Nouvelle adresse|Nouveau nom)\]\s*/;
 const SIG_RAISONS = {existe_plus:"n'existe plus", faillite:"faillite", autre:"autre"};
 function lireSignalement(n){
   const m = SIG_RE.exec(n.texte||""); if (!m) return null;
   const reste = (n.texte||"").slice(m[0].length).trim();
   if (m[2]) return {type:"classe", cl:m[2], txt:reste, etq:"Classe "+m[2]};
   if (m[1].indexOf("Fermé")===0) return {type:"ferme", raison:m[3]||"", txt:reste, etq:m[1]};
+  if (m[1]==="Nouveau nom") { const [nom, ...c] = reste.split(" — "); return {type:"nom", nom:nom.trim(), txt:c.join(" — "), etq:"Nouveau nom"}; }
   const [adr, ...com] = reste.split(" — ");
   const p = adr.split(",").map(x=>x.trim());
   const pc = /^([A-Za-z]{2})?\s*([A-Za-z]\d[A-Za-z]\s?\d[A-Za-z]\d|\d{5})?$/.exec(p[2]||"") || [];
@@ -1280,7 +1282,7 @@ function lireSignalement(n){
 function texteNoteHTML(n){
   const s = lireSignalement(n);
   if (!s) return esc(n.texte);
-  return `<span class="sig-etq">⚑ ${esc(s.etq)}</span>${esc(s.type==="adresse" ? s.adr+(s.txt?" — "+s.txt:"") : s.txt)}`;
+  return `<span class="sig-etq">⚑ ${esc(s.etq)}</span>${esc(s.type==="adresse" ? s.adr+(s.txt?" — "+s.txt:"") : s.type==="nom" ? s.nom+(s.txt?" — "+s.txt:"") : s.txt)}`;
 }
 var SIGN = {};
 function indexSignalements(){
@@ -1303,9 +1305,15 @@ function pointAdresseSig(r, s){
 function appliquerSignalements(){
   let nRoute = 0;
   for (const r of RECS) {
-    if (r._sig) { Object.assign(r, r._sig); delete r._sig; delete r.adrSig; if (!SIGN[r.k]) preparer(r); }   // signalement retire : fiche d'origine
+    if (r._sig) { Object.assign(r, r._sig); delete r._sig; delete r.adrSig; delete r.nomSig; if (!SIGN[r.k]) preparer(r); }   // signalement retire : fiche d'origine
     const s = SIGN[r.k]; if (!s) continue;
-    r._sig = {cl:r.cl, clv:r.clv, rue:r.rue, ville:r.ville, cp:r.cp, lat:r.lat, lon:r.lon, prec:r.prec, reg:r.reg, ferme:undefined};
+    r._sig = {cl:r.cl, clv:r.clv, rue:r.rue, ville:r.ville, cp:r.cp, lat:r.lat, lon:r.lon, prec:r.prec, reg:r.reg, nom:r.nom, nomAv:r.nomAv, _n:r._n, ferme:undefined};
+    if (s.nom && s.nom.nom) {                 // nouveau nom (banniere) : la fiche reste, l'ancien nom reste cherchable
+      if (r.nom!==s.nom.nom) { r.nomAv = r.nom; r.nom = s.nom.nom; }
+      r.nomSig = s.nom;
+      const c = x => String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+      r._n = " "+c(r.nom)+(r.nomAv?" "+c(r.nomAv):"");
+    }
     if (s.classe) { r.cl = s.classe.cl; r.clv = "reclassé "+s.classe.cl+" par "+s.classe.par+" le "+s.classe.date+(s.classe.txt?" : "+s.classe.txt:""); }
     if (s.ferme) r.ferme = s.ferme;
     if (s.adresse) {
@@ -1335,11 +1343,12 @@ function ouvrirSignalement(k){
   const s = SIGN[r.k] || {};
   const clCour = (r._sig ? r._sig.cl : r.cl) || "";
   $("dlg-c").innerHTML = `<h4>Signaler — ${esc(r.nom)}</h4>
-    <p class="sous">Appliqué tout de suite dans Routes vendeurs (toute l'équipe le voit, avec votre nom). Les changements d'adresse et les fermetures sont transmis chaque jour à Luna pour Epicor et Salesforce.</p>
+    <p class="sous">Appliqué tout de suite dans Routes vendeurs (toute l'équipe le voit, avec votre nom). Les changements d'adresse, les changements de nom et les fermetures sont transmis chaque jour à Luna pour Epicor et Salesforce.</p>
     <div class="corr-form sig-form">
       <div class="choix"><label><input type="radio" name="sg-type" value="classe" checked> Reclasser A / B / C</label>
         <label><input type="radio" name="sg-type" value="ferme"> Client fermé</label>
-        <label><input type="radio" name="sg-type" value="adresse"> Changement d'adresse</label></div>
+        <label><input type="radio" name="sg-type" value="adresse"> Changement d'adresse</label>
+        <label><input type="radio" name="sg-type" value="nom"> Changement de nom (bannière)</label></div>
       <div class="panneau on" id="sg-p-classe">
         <div class="sous">Classe actuelle : <b>${esc(clCour||"aucune")}</b>${s.classe?` (déjà reclassé ${esc(s.classe.cl)} par ${esc(s.classe.par)} le ${esc(s.classe.date)})`:""}. La classe calculée par les ventes reste visible pour la direction.</div>
         <div class="choix">${["A","B","C"].map(c=>`<label><input type="radio" name="sg-cl" value="${c}"${(s.classe?s.classe.cl:"")===c?" checked":""}> <b>${c}</b></label>`).join("")}</div>
@@ -1357,12 +1366,17 @@ function ouvrirSignalement(k){
           <div><label for="sg-cp">Code postal</label><input type="text" id="sg-cp" maxlength="10" placeholder="J7C 6B4" value="${esc(s.adresse?s.adresse.cp:"")}"></div></div>
         <label for="sg-a-txt">Commentaire (facultatif)</label><input type="text" id="sg-a-txt" maxlength="300" placeholder="Ex. : déménagé en octobre">
       </div>
+      <div class="panneau" id="sg-p-nom">
+        <div class="sous">Nom actuel : <b>${esc(r.nom)}</b>${r.nomAv?` (anciennement ${esc(r.nomAv)})`:""}. Même place, même fiche : l'adresse, les ventes, les contacts et les notes restent ; seul le nom change (ex. : Kubota qui devient New Holland).</div>
+        <label for="sg-nom">Nouveau nom de l'entreprise</label><input type="text" id="sg-nom" maxlength="120" placeholder="Ex. : Équipements New Holland Beauce" value="${esc(s.nom?s.nom.nom:"")}">
+        <label for="sg-n-txt">Commentaire (facultatif)</label><input type="text" id="sg-n-txt" maxlength="300" placeholder="Ex. : changement de bannière en novembre" value="${esc(s.nom?s.nom.txt:"")}">
+      </div>
       <div class="aide" id="sg-err" style="color:var(--baisse,#C62828)"></div>
       <div class="ligne" style="margin-top:12px;flex-wrap:wrap"><button class="btn" id="sg-ok">Enregistrer</button><button class="btn sec" id="sg-ann">Annuler</button></div>
     </div>`;
   $("dlg").open || $("dlg").showModal();
   const montrer = ()=>{ const t = document.querySelector('[name="sg-type"]:checked').value;
-    ["classe","ferme","adresse"].forEach(x=>$("sg-p-"+x).classList.toggle("on", x===t)); };
+    ["classe","ferme","adresse","nom"].forEach(x=>$("sg-p-"+x).classList.toggle("on", x===t)); };
   document.querySelectorAll('[name="sg-type"]').forEach(x=>x.onchange=montrer);
   $("sg-ann").onclick = ()=>fiche(i);
   $("sg-ok").onclick = ()=>{
@@ -1370,6 +1384,10 @@ function ouvrirSignalement(k){
     if (t==="classe") { const c = document.querySelector('[name="sg-cl"]:checked'); if (!c) { $("sg-err").textContent = "Choisissez A, B ou C."; return; }
       texte = "[Classe "+c.value+"] "+$("sg-cl-txt").value.trim(); }
     else if (t==="ferme") { texte = "[Fermé : "+SIG_RAISONS[document.querySelector('[name="sg-raison"]:checked').value]+"] "+$("sg-f-txt").value.trim(); }
+    else if (t==="nom") { const nom = $("sg-nom").value.trim().replace(/\s+/g," ").replace(/ — /g," - "), com = $("sg-n-txt").value.trim();
+      if (nom.length<3) { $("sg-err").textContent = "Écrivez le nouveau nom de l'entreprise."; return; }
+      if (nom===r.nom) { $("sg-err").textContent = "C'est déjà le nom affiché."; return; }
+      texte = "[Nouveau nom] "+nom+(com?" — "+com:""); }
     else { const rue = $("sg-rue").value.trim().replace(/,/g," ").replace(/\s+/g," "), ville = $("sg-ville").value.trim().replace(/,/g," ").replace(/\s+/g," "), cp = $("sg-cp").value.trim().toUpperCase();
       if (!rue || !ville) { $("sg-err").textContent = "Il faut au moins le numéro, la rue et la ville."; return; }
       if (!villeDe(ville)) { $("sg-err").textContent = "Ville non reconnue : écrivez-la comme sur la carte (ex. « Saint-Georges », « Blainville »)."; return; }
@@ -2171,7 +2189,7 @@ brancherVille("centre"); brancherVille("depart"); brancherVille("arrivee");
 $("centre").addEventListener("input", ()=>{ if (estAdresse($("centre").value)) chercherAdresseExacte(); });
 // « Trouver une compagnie » : par le nom, dans TOUS les territoires (demande de Robert)
 const cleTxt = s => String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
-RECS.forEach(r=>{ r._n = " "+cleTxt(r.nom); });
+RECS.forEach(r=>{ r._n = " "+cleTxt(r.nom)+(r.nomAv?" "+cleTxt(r.nomAv):""); });
 suggestions($("trouver"), q=>{
   const k = cleTxt(q); if (k.length<2) return [];
   const res = [];
@@ -2238,7 +2256,7 @@ const PAS = [
    txt:"Chaque point est une fiche ; la couleur indique le statut (légende juste en dessous). Les gros points bleus sont les clients A.",
    astuce:"Besoin de plus de place ? Les boutons <b>+</b> et <b>−</b> sur les barres à côté de la carte élargissent ou rétrécissent chaque côté, ceux de la barre « Liste » agrandissent la liste du bas ; « ⛶ Agrandir la carte » la met en grand et « ↺ Affichage normal » remet tout comme au départ."},
   {cible:"#liste", titre:"9. La liste et la fiche client",
-   txt:"Cliquez un nom pour ouvrir sa fiche : ventes FY24 à aujourd'hui, contacts (Epicor, Salesforce, liste marché), soumissions ouvertes, suivi du Planner et l'encadré « Avant de se présenter ». Un contact manque ou est faux ? « ✏️ corriger » ou « + Ajouter un contact » : il part vers Salesforce (connexion au portail requise). Section « Notes et activités » : écrivez pourquoi un client est en baisse, un appel, une visite. Toute l'équipe la voit tout de suite et elle s'inscrit dans Salesforce ; 📝 dans la liste = le client a des notes. « ⚑ Signaler » : reclasser A/B/C, client fermé, changement d'adresse. Cochez la case pour l'ajouter à la route."},
+   txt:"Cliquez un nom pour ouvrir sa fiche : ventes FY24 à aujourd'hui, contacts (Epicor, Salesforce, liste marché), soumissions ouvertes, suivi du Planner et l'encadré « Avant de se présenter ». Un contact manque ou est faux ? « ✏️ corriger » ou « + Ajouter un contact » : il part vers Salesforce (connexion au portail requise). Section « Notes et activités » : écrivez pourquoi un client est en baisse, un appel, une visite. Toute l'équipe la voit tout de suite et elle s'inscrit dans Salesforce ; 📝 dans la liste = le client a des notes. « ⚑ Signaler » : reclasser A/B/C, client fermé, changement d'adresse ou de nom (bannière : la fiche reste, seul le nom change). Cochez la case pour l'ajouter à la route."},
   {cible:"#auto", titre:"10. Le raccourci",
    txt:"« Ajouter les 8 plus prioritaires » remplit la route d'un clic avec les clients les plus importants du secteur."},
   {cible:"#arrivee", titre:"11. Le départ et l'arrivée",
