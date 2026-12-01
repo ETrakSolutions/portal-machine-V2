@@ -40,6 +40,9 @@ CAS = [
     ('Caterpillar', '2025', '315FL',    True,  'ancienne generation, drain remis 2026-11-06'),
     ('Caterpillar', '2026', '316F L',   True,  'ancienne generation, drain remis 2026-11-06'),
     ('Case',        '2026', 'CX210E',   True,  'autre marque, non-regression'),
+    ('Komatsu',     '2020', 'PC138USLC-11', False, 'Komatsu : jamais de drain (Steve, 2026-12-01)'),
+    ('Komatsu',     '2010', 'PC138USLC-8',  False, 'Komatsu : jamais de drain'),
+    ('Komatsu',     '2025', 'PC2000-11',    False, 'Komatsu : jamais de drain (attrape par PC200)'),
 ]
 
 opts = Options()
