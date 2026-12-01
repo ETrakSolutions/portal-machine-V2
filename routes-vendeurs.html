@@ -100,6 +100,13 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dire{background:#FFF8E1;border-left:3px solid var(--attention);padding:6px 8px;font-size:13.5px;margin-top:6px}
 .arret{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--bord)}
 .arret .no{background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;flex:none;text-align:center;line-height:26px;font-weight:700;font-size:13px}
+.arret .ordre{display:flex;flex-direction:column;gap:1px;flex:none}
+.arret .ordre button{border:1px solid var(--bord);background:#fff;color:var(--accent);cursor:pointer;font:700 10px/1 var(--police);border-radius:4px;width:22px;height:14px;padding:0}
+.arret .ordre button:hover{background:var(--accent);color:#fff}
+.arret .ordre button:disabled{opacity:.3;cursor:default}
+.arret[draggable]{cursor:grab}
+.arret.glisse{opacity:.4}
+.arret.sur{border-top:3px solid var(--accent)}
 .arret .x{margin-left:auto;border:1px solid #C62828;background:#fff;color:#C62828;cursor:pointer;font:600 12.5px var(--police);border-radius:14px;padding:4px 10px;white-space:nowrap}
 .arret .x:hover{background:#C62828;color:#fff}
 .totaux{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0}
@@ -303,7 +310,7 @@ table.mini{font-size:12.5px;margin:6px 0}table.mini td:nth-child(-n+4){white-spa
     </div>
     <div class="totaux">
       <div><b id="t-arrets">0</b>arrêts</div>
-      <div><b id="t-km">0</b>km estimés</div>
+      <div><b id="t-km">0</b><span id="t-km-lib">km estimés</span></div>
       <div><b id="t-h">0 h</b>route + visites</div>
     </div>
     <div class="aide" id="t-aide"></div>
@@ -1097,9 +1104,10 @@ function basculerArret(i, oui){
   if (oui) { if (!s.has(i)) etat.route.push(i); } else etat.route = etat.route.filter(x=>x!==i);
   majCarteCadre = false; maj();
 }
-$("auto").onclick = ()=>{ memoriser(); const s=new Set(etat.route); let n=0;
+$("auto").onclick = async ()=>{ memoriser(); const s=new Set(etat.route); let n=0;
   for (const r of visibles) { if (n>=8) break; if (r.lat && !s.has(r.i)) { etat.route.push(r.i); n++; } }
-  optimiser(); majCarteCadre=false; maj(); };
+  majCarteCadre=false; maj();                       // les arrets paraissent tout de suite
+  if (await optimiser()) { majCarteCadre=false; maj(); } };
 
 // ---------- fiche
 function ficheHTML(r, num){
@@ -1501,37 +1509,95 @@ function fiche(i){
 $("dlg-x").onclick = ()=>$("dlg").close();
 
 // ---------- route
-function optimiser(){
+// ---------- Distances PAR LA ROUTE (Jacquot 2026-12-01, apres la route de Simon qui
+// traversait le lac Saint-Jean). Service OSRM public, donnees OpenStreetMap, sans cle.
+// S'il ne repond pas (hors ligne, panne, trop de points) : vol d'oiseau x 1,3 comme avant,
+// et on le dit sous les totaux.
+const OSRM = "https://router.project-osrm.org";
+const ROUTIER = {cle:"", km:0, h:0, geo:null, enCours:"", echec:"", panne:""};
+function osrmCoords(ch){ return ch.map(p=>p.lon.toFixed(5)+","+p.lat.toFixed(5)).join(";"); }
+async function osrm(url, ms){
+  const ac = new AbortController(); const t = setTimeout(()=>ac.abort(), ms||10000);
+  try { const r = await fetch(url, {signal:ac.signal}); const j = await r.json();
+    if (!r.ok || j.code!=="Ok") throw new Error(j.code||r.status); return j; }
+  finally { clearTimeout(t); }
+}
+// Chaine depart → arrets localises → arrivee (meme regle que calculer() pour l'arrivee)
+function chaine(){
+  const d = villePt(etat.depart), f = ptArrivee(), pts = etat.route.map(i=>RECS[i]).filter(r=>r.lat);
+  return [...(d?[d]:[]), ...pts, ...(f && (d || villePt(etat.arrivee))?[f]:[])];
+}
+// Matrice des distances par la route entre tous les points (km). null si le service ne repond pas.
+async function matriceRoutiere(pts){
+  if (pts.length>80) return null;                                   // limite du service public
+  try { const j = await osrm(OSRM+"/table/v1/driving/"+osrmCoords(pts)+"?annotations=distance", 15000);
+    const M = j.distances.map(l=>l.map(x=>x==null?1e6:x/1000));
+    ROUTIER.panne = ""; return M; }
+  catch(e){ ROUTIER.panne = "service routier indisponible"; return null; }
+}
+// Trace et distance reels de la chaine en cours ; redessine quand la reponse arrive.
+function demanderTrace(ch){
+  const cle = osrmCoords(ch);
+  if (ch.length<2) { ROUTIER.cle=""; ROUTIER.geo=null; return; }
+  if (cle===ROUTIER.cle || cle===ROUTIER.enCours || cle===ROUTIER.echec) return;   // deja la, en cours, ou deja echoue : pas de boucle
+  ROUTIER.enCours = cle;
+  osrm(OSRM+"/route/v1/driving/"+cle+"?overview=simplified&geometries=geojson", 15000)
+    .then(j=>{ const r=j.routes[0];
+      Object.assign(ROUTIER, {cle, km:r.distance/1000, h:r.duration/3600, geo:r.geometry.coordinates.map(c=>[c[1],c[0]]), echec:"", panne:""}); })
+    .catch(()=>{ ROUTIER.cle=""; ROUTIER.geo=null; ROUTIER.echec=cle; ROUTIER.panne="service routier indisponible"; })
+    .finally(()=>{ if (ROUTIER.enCours===cle) { ROUTIER.enCours=""; dessinerRoute(); } });
+}
+let optimGen = 0;
+async function optimiser(){
   // Depart fixe (s'il est donne) et arrivee fixe (hotel, ou retour au depart).
+  const gen = ++optimGen;
   const d = villePt(etat.depart), f = ptArrivee();
   const pts = etat.route.map(i=>RECS[i]).filter(r=>r.lat);
   const sansPos = etat.route.filter(i=>!RECS[i].lat);
   if (pts.length<2) return;
+  const tous = [...(d?[d]:[]), ...pts, ...(f?[f]:[])];
+  const avant = etat.route.join(",") + "|" + etat.depart + "|" + etat.arrivee;
+  const M = await matriceRoutiere(tous);
+  // nouvel appel ou route changee pendant l'attente : on n'y touche plus
+  if (gen!==optimGen || etat.route.join(",") + "|" + etat.depart + "|" + etat.arrivee !== avant) return false;
+  tous.forEach((p,k)=>p._m=k);
+  const dist = M ? ((a,b)=>M[a._m][b._m]) : km;           // par la route, sinon vol d'oiseau
   // plus proche voisin a partir du depart (ou de l'arrivee seule, en sens inverse)
   const nn = (debut, reste) => { const o=[]; let cur=debut; reste=reste.slice();
     if (!cur) { cur = reste.shift(); o.push(cur); }
-    while (reste.length) { let bi=0, bd=1e9; reste.forEach((p,k)=>{const x=km(cur,p); if(x<bd){bd=x;bi=k;}}); cur = reste.splice(bi,1)[0]; o.push(cur); }
+    while (reste.length) { let bi=0, bd=1e9; reste.forEach((p,k)=>{const x=dist(cur,p); if(x<bd){bd=x;bi=k;}}); cur = reste.splice(bi,1)[0]; o.push(cur); }
     return o; };
   let ordre = d ? nn(d, pts) : (f ? nn(f, pts).reverse() : nn(null, pts));
   const tour = [...(d?[d]:[]), ...ordre, ...(f?[f]:[])];
   const lo = d?1:0, hi = tour.length-1-(f?1:0);
   // 2-opt : on retourne un segment tant que ca raccourcit (extremites fixes intouchees)
-  let mieux = true;
-  while (mieux) { mieux = false;
+  let mieux = true, iter = 0;
+  while (mieux && iter++ < 200) { mieux = false;
     for (let a=lo; a<hi; a++) for (let b=a+1; b<=hi; b++) {
-      const avant = (a>0?km(tour[a-1],tour[a]):0) + (b<tour.length-1?km(tour[b],tour[b+1]):0);
-      const apres = (a>0?km(tour[a-1],tour[b]):0) + (b<tour.length-1?km(tour[a],tour[b+1]):0);
+      const avant = (a>0?dist(tour[a-1],tour[a]):0) + (b<tour.length-1?dist(tour[b],tour[b+1]):0);
+      const apres = (a>0?dist(tour[a-1],tour[b]):0) + (b<tour.length-1?dist(tour[a],tour[b+1]):0);
       if (apres < avant - 0.01) { tour.splice(a, b-a+1, ...tour.slice(a,b+1).reverse()); mieux = true; }
     } }
+  tous.forEach(p=>delete p._m);
   etat.route = tour.slice(lo, hi+1).map(r=>r.i).concat(sansPos);
+  return true;
 }
 function calculer(){
-  const d = villePt(etat.depart), f = ptArrivee(), pts = etat.route.map(i=>RECS[i]).filter(r=>r.lat);
-  let dist = 0; const ch = [...(d?[d]:[]), ...pts, ...(f && (d || villePt(etat.arrivee))?[f]:[])];
+  const ch = chaine();
+  if (ch.length>1 && osrmCoords(ch)===ROUTIER.cle)             // distance et temps par la route
+    return {route:ROUTIER.km, h:ROUTIER.h + etat.route.length*etat.minv/60, reel:true};
+  let dist = 0;
   for (let k=1;k<ch.length;k++) dist += km(ch[k-1],ch[k]);
   const route = dist*1.3;                     // facteur routier moyen
   const h = route/75 + etat.route.length*etat.minv/60;
-  return {route, h};
+  return {route, h, reel:false};
+}
+// Deplacer un arret (fleches ou glisser-deposer) : l'ordre choisi par le vendeur tient
+// jusqu'au prochain « Optimiser l'ordre ».
+function deplacerArret(de, vers){
+  if (de===vers || de<0 || vers<0 || de>=etat.route.length || vers>=etat.route.length) return;
+  memoriser(); const [x] = etat.route.splice(de,1); etat.route.splice(vers,0,x);
+  majCarteCadre=false; maj();
 }
 // La route appartient au territoire, pas au secteur : changer de province ou de region
 // garde les arrets deja choisis (voulu : une route peut traverser deux regions). Mais un
@@ -1566,13 +1632,17 @@ function dessinerHors(hors){
 }
 function dessinerRoute(){
   const n = etat.route.length;
-  const {route,h} = calculer();
+  const ch0 = chaine(); if (n) demanderTrace(ch0);
+  const {route,h,reel} = calculer();
   $("t-arrets").textContent = n; $("t-km").textContent = Math.round(route).toLocaleString("fr-CA");
+  $("t-km-lib").textContent = reel ? "km par la route" : "km estimés";
   $("t-h").textContent = n ? (Math.floor(h)+" h "+String(Math.round((h%1)*60)).padStart(2,"0")) : "0 h";
-  $("t-aide").textContent = n ? ("Estimation : distance à vol d'oiseau × 1,3, à 75 km/h, plus "+etat.minv+" min par visite."+(villePt(etat.depart) ? (villePt(etat.arrivee) && cleVille(etat.arrivee)!==cleVille(etat.depart) ? " Départ de "+villePt(etat.depart).nom+", arrivée à "+villePt(etat.arrivee).nom+"." : " Aller-retour depuis "+villePt(etat.depart).nom+".") : (villePt(etat.arrivee) ? " Arrivée à "+villePt(etat.arrivee).nom+"." : " Sans point de départ : de la 1re à la dernière visite."))+(h>10?" Plus de 10 h : pensez à couper en deux jours.":"")) : "";
+  const base = reel ? "Distance et temps par la route (OpenStreetMap), plus "+etat.minv+" min par visite."
+    : (ROUTIER.enCours ? "Calcul par la route en cours… " : (ROUTIER.panne ? "Service routier indisponible : " : ""))+"Estimation : distance à vol d'oiseau × 1,3, à 75 km/h, plus "+etat.minv+" min par visite.";
+  $("t-aide").textContent = n ? (base+(villePt(etat.depart) ? (villePt(etat.arrivee) && cleVille(etat.arrivee)!==cleVille(etat.depart) ? " Départ de "+villePt(etat.depart).nom+", arrivée à "+villePt(etat.arrivee).nom+"." : " Aller-retour depuis "+villePt(etat.depart).nom+".") : (villePt(etat.arrivee) ? " Arrivée à "+villePt(etat.arrivee).nom+"." : " Sans point de départ : de la 1re à la dernière visite."))+(h>10?" Plus de 10 h : pensez à couper en deux jours.":"")) : "";
   const hors = arretsHors(), horsS = new Set(hors); dessinerHors(hors);
   $("route").innerHTML = n ? etat.route.map((i,k)=>{ const r=RECS[i];
-    return `<div class="arret"><span class="no">${k+1}</span><div><span class="nom" data-f="${i}">${esc(r.nom)}</span>
+    return `<div class="arret" draggable="true" data-k="${k}"><div class="ordre"><button type="button" data-haut="${k}" title="Monter cet arrêt" ${k?"":"disabled"}>▲</button><button type="button" data-bas="${k}" title="Descendre cet arrêt" ${k<n-1?"":"disabled"}>▼</button></div><span class="no">${k+1}</span><div><span class="nom" data-f="${i}">${esc(r.nom)}</span>
       <div class="sous">${esc([r.rue, r.ville].filter(Boolean).join(", "))}${r.lat&&r.prec!=="adresse"&&r.prec!=="rue"?' · <span title="Pas d’adresse exacte : le point est au centre de la ville. Google Maps utilisera quand même l’adresse.">position approx.</span>':""}</div>
       <div class="sous">${ST[r.st].lib}${r.cl?" · "+r.cl:""}${r.sens==="baisse"?' · <span class="baisse">en baisse</span>':r.sens==="hausse"?' · <span class="hausse">en hausse</span>':""}${r.lat?"":" · non localisé"}${horsS.has(i)?' · <span class="baisse">hors secteur</span>':""}</div></div>
       <button class="x" data-x="${i}" title="Retirer cet arrêt de la route">Retirer</button></div>`; }).join("")
@@ -1583,7 +1653,9 @@ function dessinerRoute(){
     const d = villePt(etat.depart), fa = villePt(etat.arrivee), f = ptArrivee();
     const pts = etat.route.map(i=>RECS[i]).filter(r=>r.lat).map(r=>[r.lat,r.lon]);
     const ch = [...(d?[[d.lat,d.lon]]:[]), ...pts, ...(f && (d||fa)?[[f.lat,f.lon]]:[])];
-    if (ch.length>1) L.polyline(ch,{color:"#1A1A1A",weight:2,dashArray:"5 5"}).addTo(coucheRoute);
+    const reel = ch.length>1 && osrmCoords(ch0)===ROUTIER.cle && ROUTIER.geo;
+    if (reel) L.polyline(ROUTIER.geo,{color:"#1A1A1A",weight:3,opacity:.85}).addTo(coucheRoute);
+    else if (ch.length>1) L.polyline(ch,{color:"#1A1A1A",weight:2,dashArray:"5 5"}).addTo(coucheRoute);
     // Arrets trop proches a l'ecran (meme ville, ou villes voisines a ce zoom) : UNE pastille
     // qui porte tous leurs numeros (« 1·2·3 »). Recalcule a chaque zoom.
     const groupes = [];
@@ -1604,11 +1676,30 @@ function dessinerRoute(){
   majMesRoutes();
 }
 $("route").addEventListener("click", e=>{ const x=e.target.closest("[data-x]"); if (x) return basculerArret(+x.dataset.x,false);
+  const up=e.target.closest("[data-haut]"); if (up) return deplacerArret(+up.dataset.haut, +up.dataset.haut-1);
+  const dn=e.target.closest("[data-bas]"); if (dn) return deplacerArret(+dn.dataset.bas, +dn.dataset.bas+1);
   const f=e.target.closest("[data-f]"); if (f) fiche(+f.dataset.f); });
+// Glisser-deposer d'un arret sur un autre : il prend sa place (souris ; au doigt, les fleches).
+let glisseK = -1;
+$("route").addEventListener("dragstart", e=>{ const a=e.target.closest(".arret"); if (!a) return;
+  glisseK = +a.dataset.k; a.classList.add("glisse"); e.dataTransfer.effectAllowed="move"; try { e.dataTransfer.setData("text/plain", String(glisseK)); } catch(_){} });
+$("route").addEventListener("dragover", e=>{ const a=e.target.closest(".arret"); if (!a || glisseK<0) return;
+  e.preventDefault(); e.dataTransfer.dropEffect="move";
+  $("route").querySelectorAll(".arret.sur").forEach(x=>x!==a&&x.classList.remove("sur")); a.classList.add("sur"); });
+$("route").addEventListener("dragleave", e=>{ const a=e.target.closest(".arret"); if (a && !a.contains(e.relatedTarget)) a.classList.remove("sur"); });
+$("route").addEventListener("drop", e=>{ const a=e.target.closest(".arret"); if (!a || glisseK<0) return;
+  e.preventDefault(); const vers=+a.dataset.k, de=glisseK; glisseK=-1; deplacerArret(de, vers); });
+$("route").addEventListener("dragend", ()=>{ glisseK=-1; $("route").querySelectorAll(".glisse,.sur").forEach(x=>x.classList.remove("glisse","sur")); });
 $("depart").addEventListener("input", ()=>{ etat.depart=$("depart").value; etatVille("ok-depart",etat.depart); sauver(); dessinerRoute(); });
 $("arrivee").addEventListener("input", ()=>{ etat.arrivee=$("arrivee").value; etatVille("ok-arrivee",etat.arrivee); sauver(); dessinerRoute(); });
 $("minvisite").addEventListener("input", ()=>{ etat.minv=+$("minvisite").value||45; sauver(); dessinerRoute(); });
-$("b-optim").onclick = ()=>{ memoriser(); optimiser(); majCarteCadre=false; maj(); cadrerRoute(); };
+$("b-optim").onclick = async ()=>{ const b=$("b-optim"); if (b.dataset.occupe) return;
+  b.dataset.occupe="1"; const lib=b.textContent; b.textContent="Calcul par la route…"; b.disabled=true;
+  let ok = false;
+  try { memoriser(); ok = await optimiser(); }
+  finally { delete b.dataset.occupe; b.textContent=lib; b.disabled=false; }
+  if (ok===false) return;                      // route changee entre-temps : rien a redessiner
+  majCarteCadre=false; maj(); cadrerRoute(); };
 // Apres optimisation : la carte montre tout le trajet (depart, arrets, arrivee)
 function cadrerRoute(){
   if (!carte) return;
@@ -2146,8 +2237,8 @@ const PAS = [
   {cible:"#arrivee", titre:"11. Le départ et l'arrivée",
    txt:"Tapez l'adresse de départ (« 125 rue Principale, Drummondville ») ou seulement la ville. Si vous dormez ailleurs (hôtel), inscrivez l'adresse ou la ville d'arrivée : la route finira là. Ajustez les minutes par visite au besoin."},
   {cible:"#b-optim", parent:true, titre:"12. Optimiser et partir",
-   txt:"« Optimiser l'ordre » calcule le trajet le plus court. « Retirer » enlève un arrêt, « ↶ Annuler » revient en arrière, « Recommencer la route » repart à zéro. « Ouvrir dans Google Maps » lance la navigation sur votre téléphone. « Copier pour Waze » donne un lien Waze par arrêt, à vous envoyer sur le téléphone.",
-   astuce:"Les kilomètres affichés sont estimés à vol d'oiseau ; Google Maps donne le vrai temps de route."},
+   txt:"« Optimiser l'ordre » calcule le trajet le plus court <b>par la route</b> (routes et ponts réels, pas à vol d'oiseau) et la carte trace le chemin. Pas d'accord avec l'ordre ? Les flèches <b>▲ ▼</b> montent ou descendent un arrêt, ou glissez-le avec la souris sur la place voulue : votre ordre tient jusqu'au prochain « Optimiser ». « Retirer » enlève un arrêt, « ↶ Annuler » revient en arrière, « Recommencer la route » repart à zéro. « Ouvrir dans Google Maps » lance la navigation sur votre téléphone. « Copier pour Waze » donne un lien Waze par arrêt, à vous envoyer sur le téléphone.",
+   astuce:"Les kilomètres et le temps sont ceux de la route (OpenStreetMap). Si le service ne répond pas, l'outil le dit et estime à vol d'oiseau × 1,3 en attendant."},
   {cible:"#b-waze", titre:"13. Partir avec Waze",
    txt:"Waze n'accepte qu'une destination à la fois : « Copier pour Waze » prépare un texte avec <b>un lien Waze par arrêt</b>, dans l'ordre de la route.<br><b>1.</b> Cliquez « Copier pour Waze », puis « Copier le texte ».<br><b>2.</b> Collez-le (Ctrl+V) dans un courriel ou un message Teams à vous-même — ou cliquez « M'envoyer par courriel ».<br><b>3.</b> Sur le téléphone, ouvrez le message et touchez le lien du 1er arrêt : Waze part vers ce client.<br><b>4.</b> Après chaque visite, revenez au message et touchez le lien de l'arrêt suivant.",
    astuce:"Optimisez l'ordre AVANT de copier : les liens suivent l'ordre de la route. Le dernier lien vous ramène au départ (ou à l'hôtel)."},
