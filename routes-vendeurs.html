@@ -1177,7 +1177,7 @@ function ouvrirCorr(k, ci){
   const pre = nomc.length>1 ? nomc.slice(0,-1).join(" ") : "", nm = nomc.length ? nomc[nomc.length-1] : "";
   const v = (x)=>esc(x||"");
   $("dlg-c").innerHTML = `<h4>${c?"Corriger un contact":"Ajouter un contact"} — ${esc(r.nom)}</h4>
-    <p class="sous">${!r.sf?"Ce client n'a pas encore de compte Salesforce à votre nom : le compte sera retrouvé, ou créé à votre nom avec ce contact. S'il existe déjà au nom de quelqu'un d'autre (GRYB par exemple), Luna s'en occupera.":c&&c[6]?"Le contact existant sera mis à jour dans Salesforce.":c?"Ce contact n'est pas dans Salesforce (il vient de "+esc(c[5])+") : il y sera créé.":"Le contact sera créé dans Salesforce sur le compte de ce client."} Laissez vide ce que vous ne connaissez pas.</p>
+    <p class="sous">${!r.sf?"Ce client n'a pas encore de compte Salesforce à votre nom : le compte sera retrouvé, ou créé à votre nom avec ce contact. S'il existe déjà au nom de quelqu'un d'autre (GRYB par exemple), vous recevrez un courriel à 16 h pour ajouter le contact vous-même sur ce compte.":c&&c[6]?"Le contact existant sera mis à jour dans Salesforce.":c?"Ce contact n'est pas dans Salesforce (il vient de "+esc(c[5])+") : il y sera créé.":"Le contact sera créé dans Salesforce sur le compte de ce client."} Laissez vide ce que vous ne connaissez pas.</p>
     <div class="corr-form">
       <div class="deux"><div><label>Prénom</label><input type="text" id="cr-pre" value="${v(pre)}" maxlength="40"></div>
         <div><label>Nom *</label><input type="text" id="cr-nom" value="${v(nm)}" maxlength="80"></div></div>
