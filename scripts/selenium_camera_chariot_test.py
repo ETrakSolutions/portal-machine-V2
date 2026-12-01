@@ -38,7 +38,7 @@ if not SUR_LE_LIVE:
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
 print('CIBLE :', BASE)
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
-from _prix_test import installer_prix, SESSION_TEST_JS   # prix : serveur simule
+from _prix_test import PRIX, installer_prix, SESSION_TEST_JS   # prix : serveur simule
 
 opts = Options()
 for a in ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=1500,1100']:
@@ -158,7 +158,13 @@ try:
     check('aimants : 4 AT0001 et 4 ecrous (2 cameras)', 'AT0001 | Aimants (2 par caméra) ×4' in L and '93625A250 | Écrous nylon M6 (2 par caméra) ×4' in L)
     ep = J("return epicorBlockText();")
     check('Epicor : AT0001 4 et 93625A250 4', 'AT0001	4' in ep and '93625A250	4' in ep)
-    check('prix aimant affiche 24,00 $ / camera', '24,00 $ / caméra' in J("return document.querySelector('#ch-aim-arriere-lab .grue-prix').textContent;"))
+    # Prix par camera = 2 aimants AT0001 + 2 ecrous 93625A250, lus dans la liste maitresse
+    # (il etait ecrit en dur a 24,00 $ = 2 x 12 $ ; AT0001 vaut 13,97 $ depuis la liste 2027).
+    _pc = 2 * PRIX['AT0001']['item'] + 2 * (PRIX.get('93625A250', {}).get('item') or 0)
+    _pa = ('%.2f' % _pc).replace('.', ',') + ' $ / caméra'
+    _vu = J("return document.querySelector('#ch-aim-arriere-lab .grue-prix').textContent;")
+    print('      prix aimants :', repr(_vu), '| attendu :', repr(_pa))
+    check('prix aimant affiche %s' % _pa, _pa in _vu)
     check('aimants + ecrous a 0 $ : total pas « a valider »', J("return lignesFacturables().every(function(l){return !l.prixAValider;});"))
     cliquer('ch-aim-avant')
     check('1 camera aimantee : x2', 'AT0001 | Aimants (2 par caméra) ×2' in lignes())
