@@ -1,0 +1,3816 @@
+{
+ "perimetre": "g5 : Tracteur, Camion Vacuum",
+ "note_classes": "Classe supplémentaire « hors_perimetre » utilisée (marque vue mais remorques seulement, inspection, citernes sans flèche, non-fabricant). Les anciennes marques de parc sont en « na_douteux » avec la mention ANCIENNE MARQUE.",
+ "marques_recensees": [
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.valtra.com/products.html : sélecteur de pays = Austria, Denmark, Finland, France, Germany, Italy, Norway, Poland, Spain, UK & Ireland, English (International) — aucun NA. https://www.agcocorp.com/ca/en/home/about-us/dealers.html : « Interested in becoming a Fendt, Massey Ferguson and Valtra dealer? » sans réseau Valtra canadien nommé.",
+   "page_gamme": "https://www.valtra.com/int/en/products/tractors/",
+   "page_ouverte": true,
+   "nb_modeles": 29,
+   "commentaire": "AGCO. Série F (vergers 75-101 hp) : la page ne nomme que des configurations (Narrow Cab, Standard, SL, ROPS), aucun numéro de modèle — non listée. Parc NA ancien (Valtra vendu aux É.-U. avant ~2006) non chiffré."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lovol",
+   "classe": "na_officiel",
+   "preuve_na": "https://lovolglobal.com/region-selector : « North America | English » -> http://lovolnorthamerica.com/ (site « LOVOL Northamerica », © 2025 LOVOL Corporation ; aucune entité NA nommée).",
+   "page_gamme": "https://lovolnorthamerica.com/shop/category/tractor-1",
+   "page_ouverte": true,
+   "nb_modeles": 7,
+   "commentaire": "Weichai Lovol (Chine) ; aussi connu sous Foton Lovol. Site NA du fabricant ; réseau de concessionnaires NA non vérifié."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Belarus (MTZ)",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.mtzequipment.com : « MTZ Equipment Ltd. is the exclusive distributor in the USA and Canada » (Minsk Tractor Works).",
+   "page_gamme": "https://www.mtzequipment.com",
+   "page_ouverte": true,
+   "nb_modeles": 10,
+   "commentaire": "Site du distributeur non daté et vieillissant : vente neuve 2025-2026 à confirmer (annees laissées vides). K744 exclu (Kirovets, pas MTZ). Marque aussi présente dans les vieux parcs (Belarus Tractor International, Milwaukee)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Ventrac",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.ventrac.com/products/tractors : fabricant américain, « 4520 — Compact Tractor ».",
+   "page_gamme": "https://www.ventrac.com/products/tractors/4520",
+   "page_ouverte": true,
+   "nb_modeles": 3,
+   "commentaire": "Tracteur articulé compact (outils frontaux, attelage 3 pts optionnel). PROBABLEMENT HORS PÉRIMÈTRE (porte-outils d'entretien) : à trancher. 45RC (télécommandé) et SSV (véhicule de trottoir) non listés."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Trackless (Federal Signal)",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.federalsignal.com/multi-purpose-tractors : « the industry-leading, MT Series 7 tractor » (Trackless, Courtland, Ontario).",
+   "page_gamme": "https://www.federalsignal.com/multi-purpose-tractors",
+   "page_ouverte": true,
+   "nb_modeles": 1,
+   "commentaire": "Tracteur municipal de trottoir. Périmètre Tracteur à trancher (clientèle municipale)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "MacLean",
+   "classe": "na_officiel",
+   "preuve_na": "https://mv.macleanengineering.com/ : « The MacLean MV6 is proudly manufactured in Owen Sound, Ontario, Canada. »",
+   "page_gamme": "https://mv.macleanengineering.com/",
+   "page_ouverte": true,
+   "nb_modeles": 1,
+   "commentaire": "Véhicule municipal de trottoir (concurrent du Trackless MT7). Périmètre à trancher."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Multihog",
+   "classe": "na_douteux",
+   "preuve_na": "https://multihog.com/ : siège « Dundalk Co. Louth ... Ireland », téléphone « USA: 443 852 1842 », contrats Sourcewell/Canoe ; aucun distributeur NA nommé.",
+   "page_gamme": "https://multihog.com/",
+   "page_ouverte": true,
+   "nb_modeles": 4,
+   "commentaire": "Porte-outils municipal. Périmètre à trancher."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.same-tractors.com/en-gb/tractors : sélecteur « America » = « América Latina (Español) » seulement. https://www.sdfgroup.com/en-us/our-brands ouverte (curl).",
+   "page_gamme": "https://www.same-tractors.com/en-gb/tractors",
+   "page_ouverte": true,
+   "nb_modeles": 23,
+   "commentaire": "Groupe SDF (Deutz-Fahr en BD). Listé au niveau FAMILLE (la page ne détaille pas chaque modèle) ; arrêt à ce niveau."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.lamborghini-tractors.com/en-xx/us-request : « The Lamborghini Trattori range is not currently being distributed in the United States and Canada. »",
+   "page_gamme": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "page_ouverte": true,
+   "nb_modeles": 19,
+   "commentaire": "Groupe SDF. Listé au niveau FAMILLE ; la page annonce « 25 Models », 23 entrées lues, 19 noms distincts (doublons Stage V/ancien)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lindner",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.lindner-traktoren.at/en : aucune mention USA/Canada/Amérique du Nord (seulement traitement de données « e.g., USA »). Recherche web : aucun concessionnaire NA trouvé.",
+   "page_gamme": "https://www.lindner-traktoren.at/en",
+   "page_ouverte": true,
+   "nb_modeles": 11,
+   "commentaire": "Autriche, tracteurs de montagne. Unitrac (transporteurs) exclus."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Reform",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.reform.at/en/products/metrac : aucune mention NA. Recherche web : concessionnaires UK seulement.",
+   "page_gamme": "https://www.reform.at/en/products/metrac",
+   "page_ouverte": true,
+   "nb_modeles": 7,
+   "commentaire": "Autriche, tracteurs de pente Metrac. Muli/Motech (transporteurs/faucheuses) exclus."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Landini",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://landini.it/en/ (SPA : WebFetch ne rend que le titre ; sitemap sans pages produits) ; https://www.landini.us -> domaine à vendre ; https://argotractors.com/en/news/richard-haines-appointed-ceo-of-mccormick-north-america.html : « McCormick North America, the US subsidiary » — ne nomme pas Landini.",
+   "page_gamme": "https://landini.it/en/",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Groupe Argo (McCormick en BD). Page de gamme impossible à lire : AUCUN modèle listé (les noms vus dans les résumés de recherche ne sont pas une preuve). Distribution NA de Landini par McCormick North America : non démontrée."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Steyr",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.steyr-traktoren.com/ (page vide sans JavaScript ; /en-gb et /en-int en 404).",
+   "page_gamme": "https://www.steyr-traktoren.com/",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "CNH Europe (Case IH/New Holland en BD). Gamme non lisible : aucun modèle listé."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Iseki",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "https://www.iseki.co.jp/global/english/products/tractor/ : pour « Americas » la page renvoie à « AGCO Corporation » (et AGCO México, AGCO do Brasil).",
+   "page_gamme": "https://www.iseki.co.jp/global/english/products/tractor/",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "En Amérique, Iseki passe par AGCO (Massey Ferguson, en BD). Gammes Iseki propres = Europe/Asie."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Sonalika",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "—",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Vendu en NA sous la marque Solis (en BD)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Escorts (Escorts Kubota)",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "—",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Vendu en NA sous la marque Farmtrac (en BD)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Kukje",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "—",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Ancien constructeur de Branson (en BD) ; repris par TYM (en BD)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Buhler",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "—",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Ancien nom de Versatile (Buhler Versatile, en BD)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Steiger",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "—",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Gamme Case IH Steiger en BD sous Case IH."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "AGCO / AGCO Allis",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "—",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Groupe : Massey Ferguson, Fendt, Challenger en BD ; Valtra recensé à part."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Steiner",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "https://www.steinerturf.com redirige vers https://www.bobcat.com/na/en/equipment/tractors/articulating-tractors (curl).",
+   "page_gamme": "https://www.bobcat.com/na/en/equipment/tractors/articulating-tractors",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "Steiner est devenu Bobcat (en BD). ATTENTION : la page Bobcat liste « AT450 (Diesel) 24.8 hp » et « AT450 (Gas) 32.5 hp », absent de la BD Bobcat (seulement CT/UT) — modèle manquant d'une marque présente, à traiter par la tournée des marques présentes."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Foton",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "—",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Foton Lovol = Lovol (recensé ci-dessus). Nortrac 35XT identifié comme un Foton TE354 (forum, non preuve)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Swaraj",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.swarajtractors.com (Inde) ; recherche web : aucun lancement ni concessionnaire Swaraj aux É.-U./Canada.",
+   "page_gamme": "https://www.swarajtractors.com",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Groupe Mahindra (Mahindra en BD). Gamme indienne NON listée (aucune présence NA) — arrêt volontaire, à demander si le DG la veut."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Indo Farm",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.indofarm.in (Inde) ; recherche web : aucun distributeur NA.",
+   "page_gamme": "https://www.indofarm.in",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Gamme NON listée (aucune présence NA) — arrêt volontaire."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Preet",
+   "classe": "mondial_seulement",
+   "preuve_na": "Recherche web : aucun distributeur NA.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Gamme NON listée — arrêt volontaire."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Captain Tractors",
+   "classe": "mondial_seulement",
+   "preuve_na": "Recherche web : aucun distributeur NA.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Gamme NON listée — arrêt volontaire."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "TAFE",
+   "classe": "mondial_seulement",
+   "preuve_na": "Recherche web : aucun tracteur TAFE vendu en NA sous son nom (actionnaire d'AGCO).",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Gamme NON listée — arrêt volontaire."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Arbos",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.arbos.com : aucune réponse (curl 000).",
+   "page_gamme": "https://www.arbos.com",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Gamme non lisible."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Hürlimann",
+   "classe": "mondial_seulement",
+   "preuve_na": "Lien depuis https://www.sdfgroup.com/en-us/our-brands vers https://www.huerlimann-tractors.com/en-eu/ (Europe).",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Groupe SDF, Europe. Gamme non listée."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Nortrac",
+   "classe": "na_douteux",
+   "preuve_na": "Marque maison de Northern Tool + Equipment ; https://www.northerntool.com/collections/tractors = HTTP 403. https://www.nortrac.com : aucune réponse.",
+   "page_gamme": "https://www.northerntool.com/collections/tractors",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Statut non_verifiable : offre actuelle de tracteurs NorTrac non confirmée sur une page ouverte. Tracteurs Jinma/Foton rebadgés selon tractordata.com (tiers)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Montana",
+   "classe": "na_douteux",
+   "preuve_na": "Recherche web : distributeur É.-U. 2004-2011 (tracteurs LS) ; arrêt des ventes neuves fin 2010.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "ANCIENNE MARQUE (parc) — aucun modèle neuf. Machines = LS Tractor (en BD)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Ford",
+   "classe": "na_douteux",
+   "preuve_na": "—",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "ANCIENNE MARQUE TRÈS PRÉSENTE DANS LES PARCS (tracteurs Ford jusqu'en ~1991, puis Ford New Holland). Aucun modèle neuf."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "International Harvester",
+   "classe": "na_douteux",
+   "preuve_na": "—",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "ANCIENNE MARQUE (parc) ; successeur Case IH (en BD). Aucun modèle neuf."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Allis-Chalmers / White / Oliver",
+   "classe": "na_douteux",
+   "preuve_na": "—",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "ANCIENNES MARQUES (parc) ; successeur AGCO. Aucun modèle neuf."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Shibaura",
+   "classe": "na_douteux",
+   "preuve_na": "—",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "ANCIENNE MARQUE (parc de compacts, aussi construits pour Ford/New Holland). Aucun modèle neuf vérifié."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Big Bud",
+   "classe": "na_douteux",
+   "preuve_na": "—",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "ANCIENNE MARQUE (quelques 4RM géants encore en service). Aucun modèle neuf."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Cub Cadet (tracteurs compacts)",
+   "classe": "na_douteux",
+   "preuve_na": "https://www.cubcadet.com/en_US/compact-tractors -> HTTP 410 (retiré).",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Compacts Cub Cadet abandonnés (parc). Tracteurs de pelouse hors périmètre."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "BCS",
+   "classe": "na_douteux",
+   "preuve_na": "https://www.bcsamerica.com/ : « Explore the features of BCS two-wheel tractors. »",
+   "page_gamme": "https://www.bcsamerica.com/",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "HORS PÉRIMÈTRE : motoculteurs (tracteurs à deux roues) seulement."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Ag-Bag",
+   "classe": "na_douteux",
+   "preuve_na": "—",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "HORS PÉRIMÈTRE : ensileuse en boudin, pas un tracteur."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Massimo",
+   "classe": "na_douteux",
+   "preuve_na": "https://www.massimomotor.com/products/mini-tractor-red : HTTP 429, non ouverte.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Probablement un jouet/mini-véhicule ; non vérifié, non listé."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Guzzler (Federal Signal)",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.guzzler.com/ : fabricant américain (Streator, IL), 5 produits listés « Industrial Vacuum Loader Truck »",
+   "page_gamme": "https://www.guzzler.com/",
+   "page_ouverte": true,
+   "nb_modeles": 5,
+   "commentaire": "Chargeuses aspiratrices industrielles. Flèche : « Optional telescoping, fixed, and extendable booms » (page Classic). La page Hi-Rail dit « boom-equipped ». Aucune spec de flèche publiée sur les pages."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Aquatech (Hi-Vac Corporation)",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.hi-vac.com/ : Marietta, Ohio. La page renvoie à https://aquatechinc.com/ pour « Aquatech Combination Sewer Cleaners »",
+   "page_gamme": "https://aquatechinc.com/",
+   "page_ouverte": true,
+   "nb_modeles": 4,
+   "commentaire": "Le SJR est un hydrocureur seul (« Sewer Jetter ») : exclu."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "X-Vac (Hi-Vac Corporation)",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.hi-vac.com/ : lien « X-Vac Hydro Excavators » vers https://x-vac.com/",
+   "page_gamme": "https://x-vac.com/",
+   "page_ouverte": true,
+   "nb_modeles": 4,
+   "commentaire": "La page d'accueil parle de flèches qui « operate down 15 degrees below grade ». Aucune longueur ni rotation publiée sur les pages des modèles."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Sewer Equipment (SEC) / RAMVAC",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.sewerequipment.com/ : Dixon, IL",
+   "page_gamme": "https://www.sewerequipment.com/",
+   "page_ouverte": true,
+   "nb_modeles": 10,
+   "commentaire": "Exclus : remorques RAMVAC, Model 545/747 Trailer Jets et hydrocureurs seuls Model 800/747 Truck Jets."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Huber (Keith Huber)",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.keithhuber.com/ : ligne sans frais 800-334-8237",
+   "page_gamme": "https://www.keithhuber.com/",
+   "page_ouverte": true,
+   "nb_modeles": 4,
+   "commentaire": "Retenus : les combinés et l'hydro-excavatrice avec flèche, plus l'AMHD (flèche en option). Les camions liquides (Dominator, Berringer, King Vac, Knight) n'ont aucune flèche publiée : exclus. L'AM36 n'a pas été ouvert."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vermeer",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.vermeer.com/vacuum-excavators : site NA (/na/)",
+   "page_gamme": "https://www.vermeer.com/vacuum-excavators",
+   "page_ouverte": true,
+   "nb_modeles": 5,
+   "commentaire": "Le reste de la gamme (LP, CS, CV, VX50, VX75, ECO, EV150) est sur remorque ou sur patins : hors périmètre. Vac-Tron et McLaughlin sont absorbées."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "TRUVAC (Federal Signal)",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "https://www.truvac.com/ : « Copyright © 2026 TRUVAC », lien Federal Signal Companies, contact sales@vactor.com",
+   "page_gamme": "https://www.truvac.com/",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "Les 4 modèles TRUVAC vus (APXX, HXX, FLXX, Paradigm) et le TRXX sont DÉJÀ en BD sous « Vactor ». Décision à prendre : renommer la marque en BD (Vactor -> TRUVAC) ou garder. Aucun ajout."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Westech Vac Systems",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.westechvac.com/ : « Canada's largest mobile vacuum tank manufacturer », Nisku AB, (780) 955-3030",
+   "page_gamme": "https://www.westechvac.com/",
+   "page_ouverte": true,
+   "nb_modeles": 2,
+   "commentaire": "Exclus : le CVT Code Combo (« without the heavy boom »), les camions liquides et droits LVT/SVT et les remorques. Le Coyote (communiqué de 2019) n'est plus sur le site."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Presvac Systems",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.presvac.com/ : trucks « made in Canada », 1-800-387-7763",
+   "page_gamme": "https://www.presvac.com/products/hydroexcavator",
+   "page_ouverte": true,
+   "nb_modeles": 3,
+   "commentaire": "« Aluminum - Truck Mounted » est un camion liquide : flèche seulement en option générale (« 6” Power Rotation Loading Boom »). Exclu, comme les modèles sur patins et sur remorque."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Transway Systems",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.transwaysystems.com/ : « family owned and operated custom manufacturer of professional vacuum equipment »",
+   "page_gamme": "https://www.transwaysystems.com/Our-Trucks/Hydrovac-Excavation-Equipment",
+   "page_ouverte": true,
+   "nb_modeles": 1,
+   "commentaire": "Fabrication sur mesure. La page des hydrovacs ne liste que des configurations d'essieux. La flèche n'y figure qu'en option (« Two Speed Boom Operation »). Un seul nom commercial : Terra-Vex."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Rival Hydrovac",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.rivalhydrovac.com/ : T10 offert « tridem in Western Canada, tandem in Ontario » et en version US",
+   "page_gamme": "https://www.rivalhydrovac.com/",
+   "page_ouverte": true,
+   "nb_modeles": 3,
+   "commentaire": "Le site ne nomme pas le constructeur (« © 2022 Rival Hydrovac »). Une source tierce (cbinsights) évoque Foremost : non confirmé. La page mentionne des « boom sensors » ; flèche non chiffrée."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "KOKS",
+   "classe": "na_douteux",
+   "preuve_na": "https://koks.com/us/home : « KOKS United States », DOT 407/412, tél. +1 281 836 0403, aucune adresse US",
+   "page_gamme": "https://koks.com/us/products",
+   "page_ouverte": true,
+   "nb_modeles": 3,
+   "commentaire": "Chargeuses aspiratrices industrielles (air movers). Aucune flèche mentionnée sur les pages US ouvertes. Inclusion à confirmer."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "MTS (Mobile Tiefbau Saugsysteme)",
+   "classe": "na_douteux",
+   "preuve_na": "https://www.saugbagger.com/en/models : porteurs « Western Star, Peterbilt, Kenworth, DAF » cités, aucun distributeur NA. Source tierce : Ox Equipment (Ancaster ON) « exclusive North American distributor » (simplebooklet). oxequipment.com est un domaine à vendre.",
+   "page_gamme": "https://www.saugbagger.com/en/models",
+   "page_ouverte": true,
+   "nb_modeles": 3,
+   "commentaire": "Excavatrices aspiratrices. La page ne publie que la portée du support de tuyau (pas la flèche). DINO T-REX = modèle futur."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Foremost (Vac Trucks)",
+   "classe": "na_douteux",
+   "preuve_na": "Essayé : foremost.ca (contenu vide puis ENOTFOUND), foremost.ca/vac-trucks, foremostvactrucks.com (ENOTFOUND), directindustry (403). Tiers : cleaner.com, heavyequipmentguide.ca (Hydrovac 2000, FVS1000), pumper.com (1200 non-code).",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 3,
+   "commentaire": "Modèles non_verifiable. Le site semble éteint : la marque est peut-être inactive. Calgary ou Stettler selon les sources (contradiction)."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Rebel Vac Systems",
+   "classe": "na_douteux",
+   "preuve_na": "rebelvac.com redirige (301) vers usedvacuumtrucks.com. Tiers : automa.net, cbinsights (Red Deer AB, hydrovacs et unités combo)",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Aucun nom de modèle trouvé."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Fast-Vac (M & W Shops)",
+   "classe": "na_douteux",
+   "preuve_na": "fastvac.com est un domaine à vendre. Tiers : environmental-expert.com/products/hydro-excavator-industrial-vacuum-loader-909129 (H-Series, « 270 degree articulating boom »)",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 1,
+   "commentaire": "Modèle non_verifiable. Statut commercial actuel inconnu."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Global Vacuum Systems",
+   "classe": "na_douteux",
+   "preuve_na": "Tiers seulement : customtruck.com (« Tornado, Hi-vac, and Global Vacuum Systems »). Aucun site trouvé.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Surtout des camions liquides DOT codés. Flèche inconnue."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Camex",
+   "classe": "na_douteux",
+   "preuve_na": "https://camex.com : page non ouverte (« unable to verify the first certificate »). Tiers : annonce autotrader de carrosseries hydrovac Camex en Alberta.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Non classée faute de page ouverte."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "DISAB",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://disab.com/distributors/ : aucun distributeur US, CA ou MX (Asie, Océanie, Europe, MENA seulement)",
+   "page_gamme": "https://disab.com/products/our-vacuum-trucks/",
+   "page_ouverte": true,
+   "nb_modeles": 2,
+   "commentaire": "18 modèles au catalogue (Centurion, Futurion, Vacturion). Seuls les deux « Suction Excavators » listés. Aucune flèche publiée."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Wiedemann Enviro-Tec (ex-Wiedemann & Reichhardt)",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://wiedemann-enviro-tec.de/ : adresse à Altenmünster (DE), aucun contact NA. wiedemann-reichhardt.com redirige (301) ici.",
+   "page_gamme": "https://wiedemann-enviro-tec.de/",
+   "page_ouverte": true,
+   "nb_modeles": 9,
+   "commentaire": "Flèche confirmée sur le Super 1000 seulement. Exclus : HD-Spüler (hydrocureur seul) et « Trucks to go »."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Cappellotto",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.cappellotto.com/ : aucun distributeur US ou CA sur la page. La page réseau de vente n'a pas été ouverte.",
+   "page_gamme": "https://www.cappellotto.com/",
+   "page_ouverte": true,
+   "nb_modeles": 3,
+   "commentaire": "Type et flèche non confirmés sur la page d'accueil."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "KROLL Fahrzeugbau",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.kroll-fahrzeugbau.com/ : adresse à Hünxe (DE), réseau ROTHENBERGER, aucun contact NA",
+   "page_gamme": "https://www.kroll-fahrzeugbau.com/",
+   "page_ouverte": true,
+   "nb_modeles": 2,
+   "commentaire": "Les noms sont génériques. Exclus : remorques, semi-remorques, HD-Spülaufbau et camions liquides sans flèche mentionnée."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vorstrom",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.vorstrom.com.au/ : « an all-Australian company », livraison « across Australia »",
+   "page_gamme": "https://www.vorstrom.com.au/",
+   "page_ouverte": true,
+   "nb_modeles": 5,
+   "commentaire": ""
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Spoutvac (Bucher Municipal)",
+   "classe": "mondial_seulement",
+   "preuve_na": "spoutvac.com.au redirige (301) vers https://www.buchermunicipal.com/au/en. Lien « United States » vers buchermunicipal.com/us/en-us (non ouvert).",
+   "page_gamme": "https://www.buchermunicipal.com/au/en",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "Aucun nom de modèle sur la page ouverte."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Rivard",
+   "classe": "mondial_seulement",
+   "preuve_na": "Essayé : https://www.rivard.fr/ (ECONNRESET)",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Constructeur français d'hydrocureurs. Rien de vérifié."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vac-Tron",
+   "classe": "hors_perimetre",
+   "preuve_na": "https://www.vactron.com/ redirige (301) vers vermeer.com/vacuum-excavation",
+   "page_gamme": "",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "Marque absorbée par Vermeer (gammes LP, CS, CV, surtout des remorques)."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "McLaughlin",
+   "classe": "hors_perimetre",
+   "preuve_na": "Tiers (equipmentworld, constructionequipment) : la ligne vacuum se vend désormais sous Vermeer",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Le VXT8 et le Mega Vac sont remplacés par les VXT de Vermeer."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Ring-O-Matic (Alamo Group)",
+   "classe": "hors_perimetre",
+   "preuve_na": "ringomatic.com est un domaine à vendre (GoDaddy). Tiers : equipmentworld (acquis par Alamo), haaker.com, jjei.com",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Remorques et patins, montage camion sur mesure. Pas de camion à flèche catalogué."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "VACMASTERS",
+   "classe": "hors_perimetre",
+   "preuve_na": "https://vacmasters.com/portfolio-items/system-5000/ et /system-6000/",
+   "page_gamme": "https://vacmasters.com/systems/",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "Systèmes d'air-vac montés sur camion. Aucune flèche sur les pages des System 5000 et 6000."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "CUSCO (Hi-Vac)",
+   "classe": "hors_perimetre",
+   "preuve_na": "https://www.cuscovactrucks.com/products/industrial-non-code/",
+   "page_gamme": "https://www.cuscovactrucks.com/",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "Camions vacuum industriels Code et Non-Code. Aucun modèle nommé, aucune flèche mentionnée (« curved suction hose »)."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "HotJet USA",
+   "classe": "hors_perimetre",
+   "preuve_na": "https://www.hotjetusa.com/jet-n-vac-hydro-excavators/ : « specially engineered trailer »",
+   "page_gamme": "https://www.hotjetusa.com/",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "Vac 'N Jet sur remorque seulement."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Envirosight",
+   "classe": "hors_perimetre",
+   "preuve_na": "https://www.envirosight.com/",
+   "page_gamme": "",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "Inspection (robots, caméras, camions d'inspection). Aucun camion vacuum."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Imperial Industries",
+   "classe": "hors_perimetre",
+   "preuve_na": "Tiers : pumper.com, ntea.com (Rothschild WI, vacuum sanitation tanks/trucks)",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Citernes septiques et liquides. Aucune hydro-excavatrice à flèche trouvée."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Amthor International",
+   "classe": "hors_perimetre",
+   "preuve_na": "Tiers : environmental-expert.com (ligne Matador de citernes vacuum)",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Citernes vacuum et eau. Aucune hydro-excavatrice trouvée."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Ox / Ox Equipment",
+   "classe": "hors_perimetre",
+   "preuve_na": "oxequipment.com est un domaine à vendre (HugeDomains)",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Distributeur de MTS, pas un fabricant."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vortex",
+   "classe": "hors_perimetre",
+   "preuve_na": "Tiers : customtruck.com (« digital control console » des Tornado)",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Console de commande Tornado, pas une marque de camion."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Hydrodig",
+   "classe": "hors_perimetre",
+   "preuve_na": "Tiers : cbinsights, mapquest",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Entrepreneur en hydro-excavation (AB), pas un constructeur confirmé."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Dynamic / Fortis / Brenco / Hydro-Vac / ProVac / Vac-Ex / Müller / Assmann",
+   "classe": "hors_perimetre",
+   "preuve_na": "Recherches sans résultat fabricant. mueller-umwelttechnik.de = traitement de l'eau ; assmann.de = mobilier de bureau. Vac-Ex : une seule fiche cbinsights.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Aucun constructeur de camion vacuum à flèche identifié sous ces noms."
+  }
+ ],
+ "modeles": [
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "A75",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/a-series.html",
+   "citation": "The A75, A85 and A95 are straightforward, dependable utility tractors",
+   "specs_vues": {},
+   "note": "La page donne seulement la plage du groupe A75-A95 : 75–95 hp."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "A85",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/a-series.html",
+   "citation": "The A75, A85 and A95 are straightforward, dependable utility tractors",
+   "specs_vues": {},
+   "note": "La page donne seulement la plage du groupe A75-A95 : 75–95 hp."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "A95",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/a-series.html",
+   "citation": "The A75, A85 and A95 are straightforward, dependable utility tractors",
+   "specs_vues": {},
+   "note": "La page donne seulement la plage du groupe A75-A95 : 75–95 hp."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "A105",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/a-series.html",
+   "citation": "The A105 and A115 give you more capability in the same compact A Series package",
+   "specs_vues": {},
+   "note": "La page donne seulement la plage du groupe : 105–115 hp."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "A115",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/a-series.html",
+   "citation": "The A105 and A115 give you more capability in the same compact A Series package",
+   "specs_vues": {},
+   "note": "La page donne seulement la plage du groupe : 105–115 hp."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "G105",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/g-series.html",
+   "citation": "G105 | A compact all-rounder for daily work and loader tasks | 105 hp (110 with boost)",
+   "specs_vues": {
+    "Puissance moteur": "105 hp (110 with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "G115",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/g-series.html",
+   "citation": "G115 | Extra power for heavier implements and transport | 115 hp (120 with boost)",
+   "specs_vues": {
+    "Puissance moteur": "115 hp (120 with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "G125",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/g-series.html",
+   "citation": "G125 / G125 ECO-mode (Powershift)*",
+   "specs_vues": {
+    "Puissance moteur": "125 hp (130 boost)"
+   },
+   "note": "Variante « G125 ECO-mode » (Powershift seulement, 115/125 HP) ; la note de bas de page l'écrit « G125e » : nom à trancher."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "G135",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/g-series.html",
+   "citation": "G135 | Maximum output for high demand, without stepping up to a bigger chassis",
+   "specs_vues": {
+    "Puissance moteur": "135 hp (145 with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "N135",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/n-series.html",
+   "citation": "N135 | A compact, agile all-rounder for mixed farming",
+   "specs_vues": {
+    "Puissance moteur": "135 hp (145 hp with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "N155e",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/n-series.html",
+   "citation": "N155e (EcoPower) | A fuel-efficient choice for long days",
+   "specs_vues": {
+    "Puissance moteur": "155 hp (165 hp with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "N175",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/n-series.html",
+   "citation": "N175 | The highest-output N Series model for demanding PTO work",
+   "specs_vues": {
+    "Puissance moteur": "165 hp (201 hp with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "T146",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/t-series.html",
+   "citation": "T146 | Livestock farms, loader work and mixed farm duties",
+   "specs_vues": {
+    "Puissance moteur": "170 hp"
+   },
+   "note": "La FAQ de la même page donne une autre plage T Series (155–271 hp) : incohérence du fabricant."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "T156",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/t-series.html",
+   "citation": "T156 | Mixed farming operations needing extra power for cultivation",
+   "specs_vues": {
+    "Puissance moteur": "185 hp"
+   },
+   "note": "La FAQ de la même page donne une autre plage T Series (155–271 hp) : incohérence du fabricant."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "T176",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/t-series.html",
+   "citation": "T176 | Demanding all-round farm work with larger implements",
+   "specs_vues": {
+    "Puissance moteur": "200 hp"
+   },
+   "note": "La FAQ de la même page donne une autre plage T Series (155–271 hp) : incohérence du fabricant."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "T196",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/t-series.html",
+   "citation": "T196 | Professional farming businesses and contractors requiring higher output",
+   "specs_vues": {
+    "Puissance moteur": "230 hp"
+   },
+   "note": "La FAQ de la même page donne une autre plage T Series (155–271 hp) : incohérence du fabricant."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "T216",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/t-series.html",
+   "citation": "T216 | High-utilisation operations running larger implements and heavier draft workloads",
+   "specs_vues": {
+    "Puissance moteur": "245 hp"
+   },
+   "note": "La FAQ de la même page donne une autre plage T Series (155–271 hp) : incohérence du fabricant."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "T236",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/t-series.html",
+   "citation": "T236 | Professional operations undertaking heavier draft workloads with high usage.",
+   "specs_vues": {
+    "Puissance moteur": "245 hp"
+   },
+   "note": "La FAQ de la même page donne une autre plage T Series (155–271 hp) : incohérence du fabricant."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "Q225",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/q-series.html",
+   "citation": "Q225 | Entry point into high-horsepower CVT performance",
+   "specs_vues": {
+    "Puissance moteur": "230 hp (250 hp with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "Q245",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/q-series.html",
+   "citation": "Q245 | Balanced choice for large mixed operations",
+   "specs_vues": {
+    "Puissance moteur": "245 hp (265 hp with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "Q265",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/q-series.html",
+   "citation": "Q265 | For intensive fieldwork requiring strong, efficient power",
+   "specs_vues": {
+    "Puissance moteur": "265 hp (290 hp with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "Q285",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/q-series.html",
+   "citation": "Q285 | High-performance choice for heavy draft work",
+   "specs_vues": {
+    "Puissance moteur": "285 hp (305 hp with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "Q305",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/q-series.html",
+   "citation": "Q305 | Maximum Q Series output for demanding operations",
+   "specs_vues": {
+    "Puissance moteur": "305 hp"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "S286",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/s-series.html",
+   "citation": "S286 — 280 hp (310 hp with boost) (tableau « Choose your model »)",
+   "specs_vues": {
+    "Puissance moteur": "280 hp (310 hp with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "S316",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/s-series.html",
+   "citation": "S316 — 310 hp (340 hp with boost) (tableau « Choose your model »)",
+   "specs_vues": {
+    "Puissance moteur": "310 hp (340 hp with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "S346",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/s-series.html",
+   "citation": "S346 — 340 hp (370 hp with boost) (tableau « Choose your model »)",
+   "specs_vues": {
+    "Puissance moteur": "340 hp (370 hp with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "S376",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/s-series.html",
+   "citation": "S376 — 370 hp (400 hp with boost) (tableau « Choose your model »)",
+   "specs_vues": {
+    "Puissance moteur": "370 hp (400 hp with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "S396",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/s-series.html",
+   "citation": "S396 — 400 hp (420 hp with boost) (tableau « Choose your model »)",
+   "specs_vues": {
+    "Puissance moteur": "400 hp (420 hp with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Valtra",
+   "modele": "S416",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.valtra.com/int/en/products/tractors/s-series.html",
+   "citation": "S416 — 425 hp (425 hp with boost) (tableau « Choose your model »)",
+   "specs_vues": {
+    "Puissance moteur": "425 hp (425 hp with boost)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lovol",
+   "modele": "TE404",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://lovolnorthamerica.com/shop/category/tractor-1",
+   "citation": "TE404 Multi-Purpose Tractor",
+   "specs_vues": {
+    "Puissance moteur": "40 hp"
+   },
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lovol",
+   "modele": "TB504",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://lovolnorthamerica.com/shop/category/tractor-1",
+   "citation": "TB504 Premium Utility Tractor",
+   "specs_vues": {},
+   "note": "Puissance seulement dans le slug d'URL, pas en texte : non retenue."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lovol",
+   "modele": "TB754",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://lovolnorthamerica.com/shop/category/tractor-1",
+   "citation": "TB754 Multi-Purpose Tractor",
+   "specs_vues": {},
+   "note": "Puissance seulement dans le slug d'URL, pas en texte : non retenue."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lovol",
+   "modele": "P1025",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://lovolnorthamerica.com/shop/category/tractor-1",
+   "citation": "P1025 Compact Utility Tractor",
+   "specs_vues": {},
+   "note": "Puissance seulement dans le slug d'URL, pas en texte : non retenue."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lovol",
+   "modele": "P2040",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://lovolnorthamerica.com/shop/category/tractor-1",
+   "citation": "P2040 Compact Utility Tractor",
+   "specs_vues": {},
+   "note": "Puissance seulement dans le slug d'URL, pas en texte : non retenue."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lovol",
+   "modele": "P4090",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://lovolnorthamerica.com/shop/category/tractor-1",
+   "citation": "P4090 Multi-Terrain Tractor",
+   "specs_vues": {},
+   "note": "Puissance seulement dans le slug d'URL, pas en texte : non retenue."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lovol",
+   "modele": "P4110",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://lovolnorthamerica.com/shop/category/tractor-1",
+   "citation": "P4110 Multi-Terrain Pro Tractor",
+   "specs_vues": {},
+   "note": "Puissance seulement dans le slug d'URL, pas en texte : non retenue."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Belarus (MTZ)",
+   "modele": "MTZ 920",
+   "statut": "vu",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.mtzequipment.com",
+   "citation": "Menu Tractors : MTZ 920 — 85 HP",
+   "specs_vues": {
+    "Puissance moteur": "85 HP"
+   },
+   "note": "Vu dans le menu du distributeur exclusif É.-U./Canada (MTZ Equipment Ltd.). Site non daté, vieillissant (texte parasite sans rapport) : vente neuve 2025-2026 NON confirmée, d'où annees vide. Lien du modèle : https://www.mtzequipment.com/tractors/mtz-920"
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Belarus (MTZ)",
+   "modele": "MTZ 921",
+   "statut": "vu",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.mtzequipment.com",
+   "citation": "Menu Tractors : MTZ 921 — 105 HP",
+   "specs_vues": {
+    "Puissance moteur": "105 HP"
+   },
+   "note": "Vu dans le menu du distributeur exclusif É.-U./Canada (MTZ Equipment Ltd.). Site non daté, vieillissant (texte parasite sans rapport) : vente neuve 2025-2026 NON confirmée, d'où annees vide. Lien du modèle : https://www.mtzequipment.com/tractors/mtz-921-orchard"
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Belarus (MTZ)",
+   "modele": "MTZ 952",
+   "statut": "vu",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.mtzequipment.com",
+   "citation": "Menu Tractors : MTZ 952 — 105 HP",
+   "specs_vues": {
+    "Puissance moteur": "105 HP"
+   },
+   "note": "Vu dans le menu du distributeur exclusif É.-U./Canada (MTZ Equipment Ltd.). Site non daté, vieillissant (texte parasite sans rapport) : vente neuve 2025-2026 NON confirmée, d'où annees vide. Lien du modèle : https://www.mtzequipment.com/tractors/mtz-952"
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Belarus (MTZ)",
+   "modele": "MTZ 1220",
+   "statut": "vu",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.mtzequipment.com",
+   "citation": "Menu Tractors : MTZ 1220 — 122 HP",
+   "specs_vues": {
+    "Puissance moteur": "122 HP"
+   },
+   "note": "Vu dans le menu du distributeur exclusif É.-U./Canada (MTZ Equipment Ltd.). Site non daté, vieillissant (texte parasite sans rapport) : vente neuve 2025-2026 NON confirmée, d'où annees vide. Lien du modèle : https://www.mtzequipment.com/tractors/mtz-1220"
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Belarus (MTZ)",
+   "modele": "MTZ 1221",
+   "statut": "vu",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.mtzequipment.com",
+   "citation": "Menu Tractors : MTZ 1221 — 136 HP",
+   "specs_vues": {
+    "Puissance moteur": "136 HP"
+   },
+   "note": "Vu dans le menu du distributeur exclusif É.-U./Canada (MTZ Equipment Ltd.). Site non daté, vieillissant (texte parasite sans rapport) : vente neuve 2025-2026 NON confirmée, d'où annees vide. Lien du modèle : https://www.mtzequipment.com/tractors/mtz-1221"
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Belarus (MTZ)",
+   "modele": "MTZ 1523",
+   "statut": "vu",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.mtzequipment.com",
+   "citation": "Menu Tractors : MTZ 1523 — 155 HP",
+   "specs_vues": {
+    "Puissance moteur": "155 HP"
+   },
+   "note": "Vu dans le menu du distributeur exclusif É.-U./Canada (MTZ Equipment Ltd.). Site non daté, vieillissant (texte parasite sans rapport) : vente neuve 2025-2026 NON confirmée, d'où annees vide. Lien du modèle : https://www.mtzequipment.com/tractors/mtz-1523"
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Belarus (MTZ)",
+   "modele": "MTZ 2022",
+   "statut": "vu",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.mtzequipment.com",
+   "citation": "Menu Tractors : MTZ 2022 — 212 HP",
+   "specs_vues": {
+    "Puissance moteur": "212 HP"
+   },
+   "note": "Vu dans le menu du distributeur exclusif É.-U./Canada (MTZ Equipment Ltd.). Site non daté, vieillissant (texte parasite sans rapport) : vente neuve 2025-2026 NON confirmée, d'où annees vide. Lien du modèle : https://www.mtzequipment.com/tractors/mtz-2022"
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Belarus (MTZ)",
+   "modele": "MTZ 3623",
+   "statut": "vu",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.mtzequipment.com",
+   "citation": "Menu Tractors : MTZ 3623 — 360 HP",
+   "specs_vues": {
+    "Puissance moteur": "360 HP"
+   },
+   "note": "Vu dans le menu du distributeur exclusif É.-U./Canada (MTZ Equipment Ltd.). Site non daté, vieillissant (texte parasite sans rapport) : vente neuve 2025-2026 NON confirmée, d'où annees vide. Lien du modèle : https://www.mtzequipment.com/content/mtz-3623"
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Belarus (MTZ)",
+   "modele": "MTZ L82",
+   "statut": "vu",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.mtzequipment.com",
+   "citation": "Menu Tractors : MTZ L82 — 82 HP",
+   "specs_vues": {
+    "Puissance moteur": "82 HP"
+   },
+   "note": "Vu dans le menu du distributeur exclusif É.-U./Canada (MTZ Equipment Ltd.). Site non daté, vieillissant (texte parasite sans rapport) : vente neuve 2025-2026 NON confirmée, d'où annees vide. Lien du modèle : https://www.mtzequipment.com/sites/default/files/products/tractors/MTZ%20L82A.pdf"
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Belarus (MTZ)",
+   "modele": "MTZ L1221",
+   "statut": "vu",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.mtzequipment.com",
+   "citation": "Menu Tractors : MTZ L1221 — 130 HP",
+   "specs_vues": {
+    "Puissance moteur": "130 HP"
+   },
+   "note": "Vu dans le menu du distributeur exclusif É.-U./Canada (MTZ Equipment Ltd.). Site non daté, vieillissant (texte parasite sans rapport) : vente neuve 2025-2026 NON confirmée, d'où annees vide. Lien du modèle : https://www.mtzequipment.com/sites/default/files/products/tractors/MTZ%20L1221A.pdf"
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Ventrac",
+   "modele": "4520N",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.ventrac.com/products/tractors/4520",
+   "citation": "4520N ... 32.5hp ... 1700lb / 771.1kg",
+   "specs_vues": {
+    "Puissance moteur": "32.5hp"
+   },
+   "note": "La page dit « Weight » 1700lb / 771.1kg, pas « poids opérationnel » (non reporté en spec). Tracteur articulé compact à outils frontaux : périmètre à trancher."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Ventrac",
+   "modele": "4520P",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.ventrac.com/products/tractors/4520",
+   "citation": "4520P ... 31hp ... 1620lb / 734.8kg",
+   "specs_vues": {
+    "Puissance moteur": "31hp"
+   },
+   "note": "La page dit « Weight » 1620lb / 734.8kg, pas « poids opérationnel » (non reporté en spec). Tracteur articulé compact à outils frontaux : périmètre à trancher."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Ventrac",
+   "modele": "4520Y",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.ventrac.com/products/tractors/4520",
+   "citation": "4520Y ... 25hp ... 1705lb / 773.4kg",
+   "specs_vues": {
+    "Puissance moteur": "25hp"
+   },
+   "note": "La page dit « Weight » 1705lb / 773.4kg, pas « poids opérationnel » (non reporté en spec). Tracteur articulé compact à outils frontaux : périmètre à trancher."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Trackless (Federal Signal)",
+   "modele": "MT7",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.federalsignal.com/multi-purpose-tractors",
+   "citation": "the industry-leading, MT Series 7 tractor",
+   "specs_vues": {},
+   "note": "Tracteur municipal articulé de trottoir (Courtland, Ont.). Périmètre à trancher."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "MacLean",
+   "modele": "MV6",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://mv.macleanengineering.com/",
+   "citation": "The MacLean MV6 is proudly manufactured in Owen Sound, Ontario, Canada.",
+   "specs_vues": {
+    "Puissance moteur": "74 HP @ 2300 RPM (optional 120 HP @ 2300 RPM)"
+   },
+   "note": "Véhicule municipal de trottoir ; « Approximate Weight 6,990lbs » publié. Périmètre à trancher."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Multihog",
+   "modele": "CL",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://multihog.com/",
+   "citation": "CL — « Multi-Purpose Tractors for Municipalities, Airports & Facilities »",
+   "specs_vues": {},
+   "note": "Porte-outils municipal (Irlande) ; balayeuses CV/ECV exclues. Périmètre à trancher."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Multihog",
+   "modele": "CX MK II",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://multihog.com/",
+   "citation": "CX MK II — « Multi-Purpose Tractors for Municipalities, Airports & Facilities »",
+   "specs_vues": {},
+   "note": "Porte-outils municipal (Irlande) ; balayeuses CV/ECV exclues. Périmètre à trancher."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Multihog",
+   "modele": "MXC",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://multihog.com/",
+   "citation": "MXC — « Multi-Purpose Tractors for Municipalities, Airports & Facilities »",
+   "specs_vues": {},
+   "note": "Porte-outils municipal (Irlande) ; balayeuses CV/ECV exclues. Périmètre à trancher."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Multihog",
+   "modele": "MX",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://multihog.com/",
+   "citation": "MX — « Multi-Purpose Tractors for Municipalities, Airports & Facilities »",
+   "specs_vues": {},
+   "note": "Porte-outils municipal (Irlande) ; balayeuses CV/ECV exclues. Périmètre à trancher."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Spark R",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Spark R — 115 - 125 - 135",
+   "specs_vues": {
+    "Puissance moteur": "115 - 125 - 135 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Strike",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Strike — 95-100-105-115-125",
+   "specs_vues": {
+    "Puissance moteur": "95-100-105-115-125 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Strike Trend",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Strike Trend — 75 | 95 | 105 | 105 HD | 115 | 125",
+   "specs_vues": {
+    "Puissance moteur": "75 | 95 | 105 | 105 HD | 115 | 125 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Strike TB",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Strike TB — 105-115",
+   "specs_vues": {
+    "Puissance moteur": "105-115 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Strike C",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Strike C — 115",
+   "specs_vues": {
+    "Puissance moteur": "115 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Spire",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Spire — 75 - 105",
+   "specs_vues": {
+    "Puissance moteur": "75 - 105 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Spire VRT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Spire VRT — 95-105-115",
+   "specs_vues": {
+    "Puissance moteur": "95-105-115 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Spire Trend",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Spire Trend — 70-80-90-100",
+   "specs_vues": {
+    "Puissance moteur": "70-80-90-100 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Spire Target",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Spire Target — 70 - 80 - 90 - 90.4",
+   "specs_vues": {
+    "Puissance moteur": "70 - 80 - 90 - 90.4 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Spire F",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Spire F — 90-95-100-105-115",
+   "specs_vues": {
+    "Puissance moteur": "90-95-100-105-115 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Spire F VRT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Spire F VRT — 90-95-100-105-115",
+   "specs_vues": {
+    "Puissance moteur": "90-95-100-105-115 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Spire F Trend",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Spire F Trend — 70 - 80",
+   "specs_vues": {
+    "Puissance moteur": "70 - 80 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Spire F Target",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Spire F Target — 80",
+   "specs_vues": {
+    "Puissance moteur": "80 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Spire F Platform",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Spire F Platform — 90-95-100-105-115",
+   "specs_vues": {
+    "Puissance moteur": "90-95-100-105-115 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Spire S/V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Spire S/V — 90-95-100-105-115",
+   "specs_vues": {
+    "Puissance moteur": "90-95-100-105-115 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Spire S/V VRT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Spire S/V VRT — 90-95-100-105-115",
+   "specs_vues": {
+    "Puissance moteur": "90-95-100-105-115 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Spire S/V Target",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Spire S/V Target — 80",
+   "specs_vues": {
+    "Puissance moteur": "80 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Crono",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Crono — 70 - 80 - 90 - 100",
+   "specs_vues": {
+    "Puissance moteur": "70 - 80 - 90 - 100 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lamborghini Trattori",
+   "modele": "Sprint",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lamborghini-tractors.com/en-eu/tractors/full-range",
+   "citation": "Sprint — 50 - 60",
+   "specs_vues": {
+    "Puissance moteur": "50 - 60 (HP, plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances), pas un modèle unique. Page EU ; marque non distribuée en NA."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "VIRTUS",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "VIRTUS 116-143 HP",
+   "specs_vues": {
+    "Puissance moteur": "116-143 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "EXPLORER",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "EXPLORER 95 - 125 HP",
+   "specs_vues": {
+    "Puissance moteur": "95 - 125 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "EXPLORER NATURAL",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "EXPLORER NATURAL 75-126 HP",
+   "specs_vues": {
+    "Puissance moteur": "75-126 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "EXPLORER TB",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "EXPLORER TB 106-116 HP",
+   "specs_vues": {
+    "Puissance moteur": "106-116 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "DORADO CVT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "DORADO CVT 95 - 115 HP",
+   "specs_vues": {
+    "Puissance moteur": "95 - 115 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "DORADO",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "DORADO 75-105 HP",
+   "specs_vues": {
+    "Puissance moteur": "75-105 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "DORADO NATURAL",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "DORADO NATURAL 66-106 HP",
+   "specs_vues": {
+    "Puissance moteur": "66-106 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "ARGON",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "ARGON 70-100 HP",
+   "specs_vues": {
+    "Puissance moteur": "70-100 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "FRUTTETO",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "FRUTTETO 91-116 HP",
+   "specs_vues": {
+    "Puissance moteur": "91-116 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "FRUTTETO PLATFORM",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "FRUTTETO PLATFORM 91-116 HP",
+   "specs_vues": {
+    "Puissance moteur": "91-116 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "FRUTTETO CVT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "FRUTTETO CVT 90 - 115 HP",
+   "specs_vues": {
+    "Puissance moteur": "90 - 115 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "FRUTTETO CVT S",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "FRUTTETO CVT S 90 - 115 CV",
+   "specs_vues": {
+    "Puissance moteur": "90 - 115 CV (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "FRUTTETO S/V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "FRUTTETO S/V 80 - 115 HP",
+   "specs_vues": {
+    "Puissance moteur": "80 - 115 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "FRUTTETO CLASSIC",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "FRUTTETO CLASSIC 76 HP",
+   "specs_vues": {
+    "Puissance moteur": "76 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "FRUTTETO S/V CLASSIC",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "FRUTTETO S/V CLASSIC 80 HP",
+   "specs_vues": {
+    "Puissance moteur": "80 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "FRUTTETO NATURAL",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "FRUTTETO NATURAL 66-76 HP",
+   "specs_vues": {
+    "Puissance moteur": "66-76 HP (plage de la famille)"
+   },
+   "note": "La page liste deux entrées « Frutteto Natural » distinctes (66-76 HP et 75-116 HP « New »)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "Frutteto Natural",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "Frutteto Natural 75-116 HP",
+   "specs_vues": {
+    "Puissance moteur": "75-116 HP (plage de la famille)"
+   },
+   "note": "La page liste deux entrées « Frutteto Natural » distinctes (66-76 HP et 75-116 HP « New »)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "Frutteto PRO",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "Frutteto PRO 91-116 HP",
+   "specs_vues": {
+    "Puissance moteur": "91-116 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "Frutteto PRO S/V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "Frutteto PRO S/V 91-116 HP",
+   "specs_vues": {
+    "Puissance moteur": "91-116 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "DELFINO",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "DELFINO 50 - 60 HP",
+   "specs_vues": {
+    "Puissance moteur": "50 - 60 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "KRYPTON",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "KRYPTON 115 HP",
+   "specs_vues": {
+    "Puissance moteur": "115 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "KRYPTON F",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "KRYPTON F 76-102 HP",
+   "specs_vues": {
+    "Puissance moteur": "76-102 HP (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "SAME",
+   "modele": "KRYPTON M",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.same-tractors.com/en-gb/tractors",
+   "citation": "KRYPTON M 105 - 115 CV",
+   "specs_vues": {
+    "Puissance moteur": "105 - 115 CV (plage de la famille)"
+   },
+   "note": "Famille (plusieurs puissances)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lindner",
+   "modele": "Lintrac 65 LS",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lindner-traktoren.at/en",
+   "citation": "Models : Lintrac 65 LS",
+   "specs_vues": {},
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lindner",
+   "modele": "Lintrac 70",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lindner-traktoren.at/en",
+   "citation": "Models : Lintrac 70",
+   "specs_vues": {},
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lindner",
+   "modele": "Lintrac 75 LS",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lindner-traktoren.at/en",
+   "citation": "Models : Lintrac 75 LS",
+   "specs_vues": {},
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lindner",
+   "modele": "Lintrac 80",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lindner-traktoren.at/en",
+   "citation": "Models : Lintrac 80",
+   "specs_vues": {},
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lindner",
+   "modele": "Lintrac 90",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lindner-traktoren.at/en",
+   "citation": "Models : Lintrac 90",
+   "specs_vues": {},
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lindner",
+   "modele": "Lintrac 95 LS",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lindner-traktoren.at/en",
+   "citation": "Models : Lintrac 95 LS",
+   "specs_vues": {},
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lindner",
+   "modele": "Lintrac 100",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lindner-traktoren.at/en",
+   "citation": "Models : Lintrac 100",
+   "specs_vues": {},
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lindner",
+   "modele": "Lintrac 110",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lindner-traktoren.at/en",
+   "citation": "Models : Lintrac 110",
+   "specs_vues": {},
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lindner",
+   "modele": "Lintrac 115 LS",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lindner-traktoren.at/en",
+   "citation": "Models : Lintrac 115 LS",
+   "specs_vues": {},
+   "note": ""
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lindner",
+   "modele": "Lintrac 130",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lindner-traktoren.at/en",
+   "citation": "Models : Lintrac 130",
+   "specs_vues": {
+    "Puissance moteur": "136 hp"
+   },
+   "note": "Variante « Lintrac 130 PRO with 144 hp » en bannière."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Lindner",
+   "modele": "Lintrac 160",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.lindner-traktoren.at/en",
+   "citation": "The New Lintrac 160 LDrive",
+   "specs_vues": {},
+   "note": "Vu en bannière seulement (+ lien /tractors/lintrac-160)."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Reform",
+   "modele": "Metrac H60",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reform.at/en/products/metrac",
+   "citation": "Metrac H60 45 KW / 61 HP",
+   "specs_vues": {
+    "Puissance moteur": "45 KW / 61 HP"
+   },
+   "note": "Tracteur de pente alpin."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Reform",
+   "modele": "Metrac H70",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reform.at/en/products/metrac",
+   "citation": "Metrac H70 55 KW / 75 HP",
+   "specs_vues": {
+    "Puissance moteur": "55 KW / 75 HP"
+   },
+   "note": "Tracteur de pente alpin."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Reform",
+   "modele": "Metrac H70 R",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reform.at/en/products/metrac",
+   "citation": "Metrac H70 R 55 KW / 75 HP",
+   "specs_vues": {
+    "Puissance moteur": "55 KW / 75 HP"
+   },
+   "note": "Tracteur de pente alpin."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Reform",
+   "modele": "Metrac H75",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reform.at/en/products/metrac",
+   "citation": "Metrac H75 55 KW / 75 HP",
+   "specs_vues": {
+    "Puissance moteur": "55 KW / 75 HP"
+   },
+   "note": "Tracteur de pente alpin."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Reform",
+   "modele": "Metrac H75 pro",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reform.at/en/products/metrac",
+   "citation": "Metrac H75 pro 55 KW / 75 HP",
+   "specs_vues": {
+    "Puissance moteur": "55 KW / 75 HP"
+   },
+   "note": "Tracteur de pente alpin."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Reform",
+   "modele": "Metrac H95",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reform.at/en/products/metrac",
+   "citation": "Metrac H95 70 KW / 95 HP",
+   "specs_vues": {
+    "Puissance moteur": "70 KW / 95 HP"
+   },
+   "note": "Tracteur de pente alpin."
+  },
+  {
+   "type": "Tracteur",
+   "marque": "Reform",
+   "modele": "Metrac H95 pro",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reform.at/en/products/metrac",
+   "citation": "Metrac H95 pro 70 KW / 95 HP",
+   "specs_vues": {
+    "Puissance moteur": "70 KW / 95 HP"
+   },
+   "note": "Tracteur de pente alpin."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Guzzler (Federal Signal)",
+   "modele": "Guzzler Classic (CL)",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.guzzler.com/guzzler-classic",
+   "citation": "comes standard with an 18 cubic yard capacity",
+   "specs_vues": {
+    "Capacite debris/eau": "18 cubic yard (standard) ; 12, 16, 21 cubic yards"
+   },
+   "note": "Flèche : « Optional telescoping, fixed, and extendable booms »"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Guzzler (Federal Signal)",
+   "modele": "Guzzler Hi-Rail",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.guzzler.com/guzzler-hi-rail",
+   "citation": "a rail-ready, boom-equipped, self-contained vacuum truck",
+   "specs_vues": {},
+   "note": "Option rail du Classic"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Guzzler (Federal Signal)",
+   "modele": "Guzzler MT",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.guzzler.com/guzzler-mt",
+   "citation": "With its 18-cubic-yard debris tank",
+   "specs_vues": {
+    "Capacite debris/eau": "18-cubic-yard debris tank"
+   },
+   "note": "Flèche : renvoi à « Boom Options »"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Guzzler (Federal Signal)",
+   "modele": "Guzzler Classic Liquid Ring",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.guzzler.com/classic-liquid-ring",
+   "citation": "Enter the Guzzler Classic Liquid Ring, the ultimate solution for hydrocarbon vacuuming",
+   "specs_vues": {},
+   "note": "La fiche produit l'appelle « Guzzler Liquid Ring »"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Guzzler (Federal Signal)",
+   "modele": "Guzzcavator",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.guzzler.com/guzzcavator",
+   "citation": "Telescoping boom for greater jobsite access",
+   "specs_vues": {},
+   "note": "Chargeuse et hydro-excavatrice"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Aquatech (Hi-Vac Corporation)",
+   "modele": "B-6 Combo Sewer Jetter",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.aquatechinc.com/products/b6/",
+   "citation": "a 360° rotating vacuum boom with 15' of reach",
+   "specs_vues": {
+    "Longueur de boom": "15' of reach",
+    "Angle de rotation": "360°"
+   },
+   "note": ""
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Aquatech (Hi-Vac Corporation)",
+   "modele": "B-10 Combo Sewer Jetter",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.aquatechinc.com/products/b10/",
+   "citation": "Wide coverage of a 360° rotating vacuum boom with 23’ of reach",
+   "specs_vues": {
+    "Longueur de boom": "23’ of reach",
+    "Angle de rotation": "360°",
+    "Capacite debris/eau": "10yd3 debris tank / up to 1,450 gallons"
+   },
+   "note": ""
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Aquatech (Hi-Vac Corporation)",
+   "modele": "B-12 Combo Sewer Jetter",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.aquatechinc.com/products/b12/",
+   "citation": "a 360° rotating vacuum boom with 23’ of reach",
+   "specs_vues": {
+    "Longueur de boom": "23’ of reach",
+    "Angle de rotation": "360°",
+    "Capacite debris/eau": "12yd3 debris tank / up to 1,150 gallons"
+   },
+   "note": ""
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Aquatech (Hi-Vac Corporation)",
+   "modele": "B-15 Combo Sewer Jetter",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.aquatechinc.com/products/b15/",
+   "citation": "360° rotating vacuum boom with 25' of reach",
+   "specs_vues": {
+    "Longueur de boom": "25' of reach",
+    "Angle de rotation": "360°",
+    "Capacite debris/eau": "15 yd³ debris tank / up to 1,650 gallons"
+   },
+   "note": ""
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "X-Vac (Hi-Vac Corporation)",
+   "modele": "X-8 Hydro Excavator",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.x-vac.com/x-8-hydro-excavator/",
+   "citation": "The 8 yard-capacity X-8 tackles almost any hydro excavation project",
+   "specs_vues": {},
+   "note": "« 8 yard-capacity » ne précise pas quel réservoir"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "X-Vac (Hi-Vac Corporation)",
+   "modele": "X-12 Hydro Excavator",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.x-vac.com/x-12-hydro-excavator/",
+   "citation": "X-12 1450 Hydro Excavator",
+   "specs_vues": {
+    "Capacite debris/eau": "12 yards waste capacity / 1450 gallons"
+   },
+   "note": "La page nomme aussi le modèle « X-12 1450 »"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "X-Vac (Hi-Vac Corporation)",
+   "modele": "X-13 Hydro Excavator",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.x-vac.com/x-13-hydro-excavator/",
+   "citation": "With 13 yards of debris and 1150 gallons of water, X-13 will keep you on the jobsite",
+   "specs_vues": {
+    "Capacite debris/eau": "13 yards / 1150 gallons"
+   },
+   "note": "Un texte d'image dit « CX-13 » : coquille possible"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "X-Vac (Hi-Vac Corporation)",
+   "modele": "X-15 Hydro Excavator",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.x-vac.com/x-15-hydro-excavator/",
+   "citation": "15 yards of debris capacity ... 1,650 gallons of onboard water",
+   "specs_vues": {
+    "Capacite debris/eau": "15 yards / 1,650 gallons"
+   },
+   "note": ""
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Sewer Equipment (SEC) / RAMVAC",
+   "modele": "Model 900 ECO Combination Sewer Cleaner",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sewerequipment.com/model-900-combination-sewer-cleaner/",
+   "citation": "Model 900 ECO Combination Sewer Cleaner",
+   "specs_vues": {
+    "Capacite debris/eau": "6, 9, 12, and 15 yard / 600 to 2,100 gallons"
+   },
+   "note": "« Boom Extension: 10' » publié, longueur totale non publiée"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Sewer Equipment (SEC) / RAMVAC",
+   "modele": "900-CB ECO",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sewerequipment.com/model-900-combination-sewer-cleaner/",
+   "citation": "MODEL 900-CB ECO PHOTOS",
+   "specs_vues": {},
+   "note": "Nommé seulement dans un onglet ; écart avec le 900 ECO non décrit. Variante à confirmer."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Sewer Equipment (SEC) / RAMVAC",
+   "modele": "Model 400 ECO Mini Combination Sewer Cleaner",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sewerequipment.com/model-400-mini-combination-sewer-cleaner/",
+   "citation": "Debris Tank: 4 yard capacity with stainless steel construction",
+   "specs_vues": {
+    "Capacite debris/eau": "4 yard / up to 600 gallon"
+   },
+   "note": "Flèche non mentionnée sur la page : périmètre à confirmer"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Sewer Equipment (SEC) / RAMVAC",
+   "modele": "RAMVAC HX-15 Hydro Excavator Truck",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sewerequipment.com/ramvac-full-size-hydro-excavators/",
+   "citation": "RAMVAC HX-15 Hydro Excavator Truck",
+   "specs_vues": {
+    "Longueur de boom": "21' - 26' reach",
+    "Angle de rotation": "320° working radius",
+    "Capacite debris/eau": "15 yd / 1,300 gallons"
+   },
+   "note": "Le bloc de specs ne nomme pas le modèle : attribution par ordre"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Sewer Equipment (SEC) / RAMVAC",
+   "modele": "RAMVAC HX-12 Hydro Excavator Truck",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sewerequipment.com/ramvac-full-size-hydro-excavators/",
+   "citation": "RAMVAC HX-12 Hydro Excavator Truck",
+   "specs_vues": {
+    "Longueur de boom": "18' - 23' reach",
+    "Angle de rotation": "320° working radius",
+    "Capacite debris/eau": "12 yd / 1,300 gallons"
+   },
+   "note": "Attribution par ordre"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Sewer Equipment (SEC) / RAMVAC",
+   "modele": "RAMVAC HX-12 Quint Axle Hydro Excavator Truck",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sewerequipment.com/ramvac-full-size-hydro-excavators/",
+   "citation": "RAMVAC HX-12 Quint Axle Hydro Excavator Truck",
+   "specs_vues": {
+    "Longueur de boom": "18' - 23' reach",
+    "Angle de rotation": "320° working radius",
+    "Capacite debris/eau": "12 yd / 1,300 gallons"
+   },
+   "note": "Contradiction sur la page : le texte dit « tandem-axle »"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Sewer Equipment (SEC) / RAMVAC",
+   "modele": "RAMVAC HX-9 Hydro Excavator Truck",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sewerequipment.com/ramvac-full-size-hydro-excavators/",
+   "citation": "RAMVAC HX-9 Hydro Excavator Truck",
+   "specs_vues": {
+    "Longueur de boom": "15' - 20' reach",
+    "Angle de rotation": "320° working radius",
+    "Capacite debris/eau": "9 yd / 1,300 gallons"
+   },
+   "note": "Attribution par ordre"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Sewer Equipment (SEC) / RAMVAC",
+   "modele": "RAMVAC HX-6 Hydro Excavation Truck",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sewerequipment.com/mid-size-hydro-excavation-truck/",
+   "citation": "offer 6 cubic yard debris bodies, a boom reach of 13 to 18 feet with a 320-degree working radius",
+   "specs_vues": {
+    "Longueur de boom": "13 to 18 feet reach",
+    "Angle de rotation": "320-degree working radius",
+    "Capacite debris/eau": "6 cubic yard / 650-gallon"
+   },
+   "note": ""
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Sewer Equipment (SEC) / RAMVAC",
+   "modele": "RAMVAC HX-3 Hydro Excavation Truck",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sewerequipment.com/mid-size-hydro-excavation-truck/",
+   "citation": "single axle configuration units offer 3 cubic yard debris bodies and a boom reach of 11 to 16 feet",
+   "specs_vues": {
+    "Longueur de boom": "11 to 16 feet reach",
+    "Angle de rotation": "320° working radius",
+    "Capacite debris/eau": "3 cubic yard / 325-gallon"
+   },
+   "note": ""
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Sewer Equipment (SEC) / RAMVAC",
+   "modele": "TEMPEST Industrial Vacuum Truck",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sewerequipment.com/tempest-industrial-vacuum-truck/",
+   "citation": "Articulating boom with hydraulic movement for maximum hose support",
+   "specs_vues": {
+    "Longueur de boom": "16 ft total working length (4.5 ft extension)",
+    "Angle de rotation": "270 degrees range of motion",
+    "Capacite debris/eau": "18 cubic yards"
+   },
+   "note": "Aussi nommé « RAMVAC TEMPEST Industrial Vacuum Loader »"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Huber (Keith Huber)",
+   "modele": "BARON HX1512",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://keithhuber.com/?post_type=products&p=4222",
+   "citation": "24' Boom Reach with 6' Extension",
+   "specs_vues": {
+    "Longueur de boom": "24' Boom Reach with 6' Extension",
+    "Angle de rotation": "330° Hydraulic Rotation",
+    "Capacite debris/eau": "12 yd³ / 1,500 gal."
+   },
+   "note": "La page ne dit pas à quel organe s'applique le 330°"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Huber (Keith Huber)",
+   "modele": "LANCER SC1512",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://keithhuber.com/?post_type=products&p=2843",
+   "citation": "28' Telescoping Boom, 180° Rotation & Inner Chamber Washout",
+   "specs_vues": {
+    "Longueur de boom": "28'",
+    "Angle de rotation": "180°",
+    "Capacite debris/eau": "12 Yard / 1500 Gallons"
+   },
+   "note": "Revérifié par g5 (WebFetch) le 2026-12-02."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Huber (Keith Huber)",
+   "modele": "LANCER SC1009",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://keithhuber.com/?post_type=products&p=4085",
+   "citation": "28' Telescoping Boom, 180° Rotation & Inner Chamber Washout",
+   "specs_vues": {
+    "Longueur de boom": "28'",
+    "Angle de rotation": "180°",
+    "Capacite debris/eau": "9 Yard / 1000 Gallon"
+   },
+   "note": ""
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Huber (Keith Huber)",
+   "modele": "AMHD",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://keithhuber.com/?post_type=products&p=3775",
+   "citation": "Tank: Top mounted 22 Ft retractable boom",
+   "specs_vues": {
+    "Longueur de boom": "22 Ft (option)"
+   },
+   "note": "Air mover. Flèche en option seulement. La description dit « AM30 HD » : nom à confirmer."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vermeer",
+   "modele": "VXT400 Vacuum Truck",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.vermeer.com/na/vacuum-excavators/vxt400",
+   "citation": "Reach 16 ft - 25 ft (5 m - 7 m)",
+   "specs_vues": {
+    "Longueur de boom": "Reach 16 ft - 25 ft (5 m - 7 m)",
+    "Angle de rotation": "330 degrees",
+    "Capacite debris/eau": "8 cu yd, 10 cu yd, 12 cu yd / 1,000 gal (3,785 L), 1,200 gal (4,542 L)"
+   },
+   "note": "Revérifié par g5. Correspondance réservoir eau / débris non publiée. Date de lancement contradictoire (déc. 2025 vs WWETT 2026)."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vermeer",
+   "modele": "VXT500 Vacuum Truck",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.vermeer.com/na/vacuum-excavators/vxt500",
+   "citation": "Movement 330 degrees",
+   "specs_vues": {
+    "Longueur de boom": "16 ft - 25 ft (4.8 m - 7.6 m) reach",
+    "Angle de rotation": "330 degrees",
+    "Capacite debris/eau": "10 cu yd, 12 cu yd / 1,000 gal, 1,200 gal"
+   },
+   "note": "Métrique incohérente sur la page"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vermeer",
+   "modele": "VXT600 Vacuum Truck",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.vermeer.com/na/vacuum-excavators/vxt600",
+   "citation": "Boom reach 25 ft (7.6 m)",
+   "specs_vues": {
+    "Longueur de boom": "25 ft (7.6 m) reach",
+    "Capacite debris/eau": "12 cu-yd (11 cu-m) / 1200 gal (4542 L)"
+   },
+   "note": "Erreur de conversion sur la page : 12 cu yd ≠ 11 m³"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vermeer",
+   "modele": "HTV873 PTO Vacuum Excavator",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.vermeer.com/na/vacuum-excavators/htv873-pto",
+   "citation": "Truck model Ford F-650",
+   "specs_vues": {
+    "Longueur de boom": "15 ft (4.6 m) reach (option)",
+    "Angle de rotation": "330 deg",
+    "Capacite debris/eau": "800 gal (3028.3 L) / 400 gal (1514 L)"
+   },
+   "note": "Flèche « Optional ». Débris aussi annoncé « 4-yd » : écart sur la page."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vermeer",
+   "modele": "JTV873 PTO Vacuum Excavator",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.vermeer.com/na/vacuum-excavators/jtv873-pto",
+   "citation": "All components are controlled from the truck",
+   "specs_vues": {
+    "Longueur de boom": "15 ft (4.6 m) reach (option)",
+    "Angle de rotation": "330 degrees",
+    "Capacite debris/eau": "800 gal (3028.3 L) / 400 gal (1514 L)"
+   },
+   "note": "Flèche optionnelle."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Westech Vac Systems",
+   "modele": "HVT - Code Hydrovac",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.westechvac.com/code-hydrovac",
+   "citation": "The standard extendable boom",
+   "specs_vues": {
+    "Capacite debris/eau": "Up to 62 barrels / Up to 1,200 US gallons"
+   },
+   "note": "La spec sheet liée date de 2018"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Westech Vac Systems",
+   "modele": "Westech Wolf Hydrovac",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.westechvac.com/westech-wolf",
+   "citation": "manufactured in Canada, for Canada",
+   "specs_vues": {
+    "Capacite debris/eau": "14 cubic yard / 1,500 U.S. gallon"
+   },
+   "note": "Flèche non confirmée sur la page"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Presvac Systems",
+   "modele": "HYDROVAC 6200",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.presvac.com/products/hydroexcavator",
+   "citation": "HYDROVAC 6200",
+   "specs_vues": {
+    "Longueur de boom": "23 ft reach",
+    "Capacite debris/eau": "2900 US gal (2400 Imperial) / 1200 US gal (1000 Imperial)"
+   },
+   "note": "Option « 8” 25’ Two Stage Power Rotation Boom »"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Presvac Systems",
+   "modele": "HYDROVAC 5300",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.presvac.com/products/hydroexcavator",
+   "citation": "HYDROVAC 5300",
+   "specs_vues": {
+    "Longueur de boom": "23 ft reach",
+    "Capacite debris/eau": "2900 US gal (2400 Imperial) / 1200 US gal (1000 Imperial)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Presvac Systems",
+   "modele": "HYDROVAC 1600",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.presvac.com/products/hydroexcavator",
+   "citation": "HYDROVAC 1600",
+   "specs_vues": {
+    "Capacite debris/eau": "4200 US gal (3500 Imperial) / 700 US gal (580 Imperial)"
+   },
+   "note": "Portée non publiée"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Transway Systems",
+   "modele": "Terra-Vex",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.transwaysystems.com/",
+   "citation": "Transway Terra-Vex",
+   "specs_vues": {},
+   "note": "Sur mesure. « 7-13 Yard Debris Tanks » selon la configuration. Flèche en option."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Rival Hydrovac",
+   "modele": "Rival T12 Hydrovac",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rivalhydrovac.com/rival-t12-hydrovac/",
+   "citation": "Rival T12 Hydrovac",
+   "specs_vues": {
+    "Capacite debris/eau": "12-yard debris tank / 1200-gallon water system"
+   },
+   "note": ""
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Rival Hydrovac",
+   "modele": "Rival T10 Hydrovac",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rivalhydrovac.com/rival-t10-hydrovac/",
+   "citation": "The T10 offers larger capacities, a larger blower, a larger boom",
+   "specs_vues": {},
+   "note": ""
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Rival Hydrovac",
+   "modele": "Rival T7 Hydrovac",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rivalhydrovac.com/rival-t7-hydrovac/",
+   "citation": "Rival T7 Hydrovac",
+   "specs_vues": {},
+   "note": "Longueur « just over 30' », hauteur 11 pi"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "KOKS",
+   "modele": "KOKS CycloVac",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://koks.com/us/pressure-vacuum/vacuum-truck-for-dry-wet-substances-liquids-and-hazardous-waste",
+   "citation": "such as can be seen on the KOKS CycloVac",
+   "specs_vues": {},
+   "note": "Flèche non mentionnée : périmètre à confirmer"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "KOKS",
+   "modele": "KOKS CycloVac Pro",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.koks.com/",
+   "citation": "KOKS CycloVac Pro",
+   "specs_vues": {},
+   "note": "Site NL (« grondzuiger »). Lien avec l'offre US non établi."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "KOKS",
+   "modele": "KOKS CycloVac Pro Skytipper",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.koks.com/",
+   "citation": "KOKS CycloVac Pro Skytipper",
+   "specs_vues": {},
+   "note": "Flèche non confirmée."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "MTS (Mobile Tiefbau Saugsysteme)",
+   "modele": "Dino Vario",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.saugbagger.com/en/models",
+   "citation": "Dino Vario",
+   "specs_vues": {
+    "Capacite debris/eau": "4.5–12 m³"
+   },
+   "note": "« Range approx. 5.4–6.3 m » = support de tuyau, pas la flèche"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "MTS (Mobile Tiefbau Saugsysteme)",
+   "modele": "Dino City",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.saugbagger.com/en/models",
+   "citation": "Dino City",
+   "specs_vues": {
+    "Capacite debris/eau": "3.5 m³"
+   },
+   "note": "« Range approx. 5.2 m » (support de tuyau)"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "MTS (Mobile Tiefbau Saugsysteme)",
+   "modele": "DINO T-REX",
+   "statut": "vu",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.saugbagger.com/en/models",
+   "citation": "DINO T-REX",
+   "specs_vues": {},
+   "note": "Annoncé comme modèle futur : ne pas ajouter avant sa sortie"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Foremost (Vac Trucks)",
+   "modele": "Hydrovac 2000",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.heavyequipmentguide.ca/product/640/hydrovac-2000-from-foremost",
+   "citation": "",
+   "specs_vues": {},
+   "note": "Source tierce : « 26-foot rear-mounted extendable boom ». Site fabricant introuvable."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Foremost (Vac Trucks)",
+   "modele": "FVS1000",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.cleaner.com/g/product-focus/2016/03/hydroexcavation_foremost_fvs1000_hydrovac",
+   "citation": "",
+   "specs_vues": {},
+   "note": "Source tierce de 2016"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Foremost (Vac Trucks)",
+   "modele": "1200 Non-Code Hydrovac",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://pumper.com/g/wwett-preview/2016/12/foremost_1200_non_code_hydrovac",
+   "citation": "",
+   "specs_vues": {},
+   "note": "Source tierce de 2016"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Fast-Vac (M & W Shops)",
+   "modele": "H-Series",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.environmental-expert.com/products/hydro-excavator-industrial-vacuum-loader-909129",
+   "citation": "",
+   "specs_vues": {},
+   "note": "Source tierce. Domaine fabricant à vendre."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "DISAB",
+   "modele": "Futurion™ Q10 MultiFLEX",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://disab.com/products/vacuum-trucks/suction-excavator/",
+   "citation": "DISAB Futurion™ Q10 MultiFLEX is specially designed to handle a wide range of assignments",
+   "specs_vues": {},
+   "note": "Mondial seulement. Flèche non publiée."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "DISAB",
+   "modele": "Futurion™ Q20 MultiFLEX",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://disab.com/products/vacuum-trucks/suction-excavator/",
+   "citation": "Futurion™ Q20 MultiFLEX",
+   "specs_vues": {},
+   "note": "Mondial seulement"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Wiedemann Enviro-Tec (ex-Wiedemann & Reichhardt)",
+   "modele": "Super 1000",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://wiedemann-enviro-tec.de/super-1000/",
+   "citation": "SPACER FRONT ... ca. 270° schwenkbar",
+   "specs_vues": {
+    "Longueur de boom": "ca. 6.700 mm ab Drehpunkt",
+    "Angle de rotation": "ca. 270°",
+    "Capacite debris/eau": "8.000 Ltr. Schlamm / 4.000 Ltr. Wasser"
+   },
+   "note": "Mondial seulement"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Wiedemann Enviro-Tec (ex-Wiedemann & Reichhardt)",
+   "modele": "SUPER 1000 e-tec",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://wiedemann-enviro-tec.de/super-1000-e-tec/",
+   "citation": "SUPER 1000 e-tec",
+   "specs_vues": {},
+   "note": "Menu de la page d'accueil seulement"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Wiedemann Enviro-Tec (ex-Wiedemann & Reichhardt)",
+   "modele": "Super 2000",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://wiedemann-enviro-tec.de/super-2000/",
+   "citation": "Super 2000",
+   "specs_vues": {},
+   "note": "Menu seulement"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Wiedemann Enviro-Tec (ex-Wiedemann & Reichhardt)",
+   "modele": "Super 3000",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://wiedemann-enviro-tec.de/super-3000-2/",
+   "citation": "Super 3000",
+   "specs_vues": {},
+   "note": "Menu seulement"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Wiedemann Enviro-Tec (ex-Wiedemann & Reichhardt)",
+   "modele": "City 2000",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://wiedemann-enviro-tec.de/city-2000/",
+   "citation": "City 2000",
+   "specs_vues": {},
+   "note": "Menu seulement"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Wiedemann Enviro-Tec (ex-Wiedemann & Reichhardt)",
+   "modele": "Eco Cat 1000 Cityline",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://wiedemann-enviro-tec.de/eco-cat-1000-cityline/",
+   "citation": "Eco Cat 1000 Cityline",
+   "specs_vues": {},
+   "note": "Combiné. Flèche non confirmée."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Wiedemann Enviro-Tec (ex-Wiedemann & Reichhardt)",
+   "modele": "Eco VAC Cityline",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://wiedemann-enviro-tec.de/eco-vac-cityline/",
+   "citation": "Eco VAC Cityline",
+   "specs_vues": {},
+   "note": "Combiné. Flèche non confirmée."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Wiedemann Enviro-Tec (ex-Wiedemann & Reichhardt)",
+   "modele": "POWER VAC",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://wiedemann-enviro-tec.de/power-vac/",
+   "citation": "POWER VAC",
+   "specs_vues": {},
+   "note": "Menu seulement. Type non confirmé."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Wiedemann Enviro-Tec (ex-Wiedemann & Reichhardt)",
+   "modele": "POWER VAC e-tec",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://wiedemann-enviro-tec.de/power-vac-e-tec/",
+   "citation": "POWER VAC e-tec",
+   "specs_vues": {},
+   "note": "Menu seulement"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Cappellotto",
+   "modele": "Capvac",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.cappellotto.com/it/prodotti/capvac/",
+   "citation": "Capvac",
+   "specs_vues": {},
+   "note": "Menu de la page d'accueil. Type et flèche non confirmés."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Cappellotto",
+   "modele": "Capcombi",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.cappellotto.com/it/prodotti/capcombi/",
+   "citation": "Capcombi",
+   "specs_vues": {},
+   "note": "Menu seulement"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Cappellotto",
+   "modele": "Caprecy",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.cappellotto.com/it/prodotti/caprecy/",
+   "citation": "Caprecy",
+   "specs_vues": {},
+   "note": "Menu seulement (recycleur probable, non confirmé)"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "KROLL Fahrzeugbau",
+   "modele": "Saug-Spülfahrzeug",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.kroll-fahrzeugbau.com/",
+   "citation": "Saug-Spülfahrzeug",
+   "specs_vues": {},
+   "note": "Nom générique ; flèche télescopique ou pivotante selon la page."
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "KROLL Fahrzeugbau",
+   "modele": "Saug-Spülfahrzeug mit Wasserrückgewinnung WRS 1",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.kroll-fahrzeugbau.com/",
+   "citation": "Saug-Spülfahrzeug mit Wasserrückgewinnung WRS 1",
+   "specs_vues": {},
+   "note": "Flèche non précisée"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vorstrom",
+   "modele": "Vormaxx10000",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://vorstrom.com.au/product/vormaxx-10000/",
+   "citation": "6 inch suction boom (hydraulic/air)",
+   "specs_vues": {
+    "Capacite debris/eau": "10,000L / Water Tank 1,200L or 2,400L"
+   },
+   "note": "Le titre de la page dit TRD3500B-10000 : nom à confirmer"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vorstrom",
+   "modele": "TRD1600B-8000-3000WP",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://vorstrom.com.au/product/trd1600b-8000-3000wp/",
+   "citation": "TRD1600B-8000 Hydro Excavation Truck",
+   "specs_vues": {
+    "Capacite debris/eau": "8,000L / 3000L"
+   },
+   "note": "« 6 inch suction boom »"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vorstrom",
+   "modele": "HRD1600B-10000",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://vorstrom.com.au/product/hrd1600b-10000/",
+   "citation": "HRD1600B-10000 1,600 CFM / 10,000L",
+   "specs_vues": {},
+   "note": "Catégorie de la page d'accueil seulement"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vorstrom",
+   "modele": "TRD1600B-7000-2000WP",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://vorstrom.com.au/product/trd1600b-7000-2000wp/",
+   "citation": "TRD1600B-7000-2000WP 1,600 CFM / 7,000L",
+   "specs_vues": {},
+   "note": "Catégorie seulement"
+  },
+  {
+   "type": "Camion Vacuum",
+   "marque": "Vorstrom",
+   "modele": "TRD1600B-4000-2000WP",
+   "statut": "vu",
+   "annees": [
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://vorstrom.com.au/product/trd1600b-4000-2000wp/",
+   "citation": "TRD1600B-4000-2000WP 1,600 CFM / 4,000L",
+   "specs_vues": {},
+   "note": "Catégorie seulement"
+  }
+ ],
+ "marques_considerees_presentes": [
+  "Tracteur: Antonio Carraro",
+  "Tracteur: Bad Boy Tractors",
+  "Tracteur: Bobcat",
+  "Tracteur: Branson",
+  "Tracteur: CLAAS",
+  "Tracteur: Case IH",
+  "Tracteur: Challenger",
+  "Tracteur: Deutz-Fahr",
+  "Tracteur: Farmtrac",
+  "Tracteur: Fendt",
+  "Tracteur: JCB",
+  "Tracteur: John Deere",
+  "Tracteur: Kioti",
+  "Tracteur: Kubota",
+  "Tracteur: LS Tractor",
+  "Tracteur: Mahindra",
+  "Tracteur: Massey Ferguson",
+  "Tracteur: McCormick",
+  "Tracteur: Monarch Tractor",
+  "Tracteur: New Holland Agriculture",
+  "Tracteur: RK Tractors",
+  "Tracteur: Solectrac",
+  "Tracteur: Solis",
+  "Tracteur: TYM",
+  "Tracteur: Versatile",
+  "Tracteur: Yanmar",
+  "Tracteur: Zetor",
+  "Camion Vacuum: GapVax",
+  "Camion Vacuum: KAISER Premier",
+  "Camion Vacuum: Super Products (Camel, Mud Dog, Supersucker)",
+  "Camion Vacuum: Vac-Con",
+  "Camion Vacuum: Vacall",
+  "Camion Vacuum: Vactor (= TRUVAC pour APXX/HXX/FLXX/Paradigm/TRXX)",
+  "Camion Vacuum: Tornado Global Hydrovacs",
+  "Camion Vacuum: Supervac",
+  "Camion Vacuum: Badger",
+  "Camion Vacuum: LCVS",
+  "Camion Vacuum: Ditch Witch",
+  "Camion Vacuum: RSP GmbH"
+ ]
+}

@@ -1,0 +1,3095 @@
+{
+ "perimetre": "g3 : Grue Mobile, Pompe a Beton",
+ "marques_recensees": [
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "classe": "na_douteux",
+   "preuve_na": "Filiale SENNEBOGEN LLC, Stanley NC (https://www.sennebogen-na.com/ ouverte) - sa page d'accueil n'offre que « Equilibrium Balance Crane » et « Fallbach Felling Crane », aucune grue telescopique/chenilles.",
+   "page_gamme": "https://www.sennebogen.com/en/products/telescopic-crane ; https://www.sennebogen.com/en/products/crawler-crane",
+   "page_ouverte": true,
+   "nb_modeles": 22,
+   "commentaire": "Gamme mondiale : 9 telescopiques, 5 chenilles treillis, 8 cycle intensif. Vente NA des grues non demontree."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "classe": "mondial_seulement",
+   "preuve_na": "Essaye : https://www.kato-works.co.jp/eng/ (aucun distributeur nomme), /eng/network/ (404), recherche web « Kato Works cranes North America distributor » : aucun.",
+   "page_gamme": "https://kato-works.co.jp/eng/products/ (403) - pages modeles ouvertes",
+   "page_ouverte": true,
+   "nb_modeles": 18,
+   "commentaire": "18 modeles nommes (AT 3, RT 6, chenilles 6, city 3) ; categorie camions-grues sans modele nomme."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Terex Franna",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.terex.com/franna/en/ - « The below pick and carrry cranes are availble in North America »",
+   "page_gamme": "https://www.terex.com/franna/en/",
+   "page_ouverte": true,
+   "nb_modeles": 3,
+   "commentaire": "Terex est en BD (BT, Crossover, RT, T, TRT...) mais aucun Franna. Gamme « Rest of World » non listee."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Valla (Manitex)",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.manitex.com/products/pick-carry-cranes/ (Manitex, logo Tadano)",
+   "page_gamme": "https://www.manitex.com/products/pick-carry-cranes/",
+   "page_ouverte": true,
+   "nb_modeles": 5,
+   "commentaire": "Marque mere Manitex en BD, mais la gamme pick and carry est absente -> traitee comme absente pour ce type. Valla Manipulator (ventouses) exclu."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.spydercrane.com/ - « the exclusive North American distributor of Furukawa UNIC mini crawler cranes » (Smiley Lifting Solutions, Phoenix AZ)",
+   "page_gamme": "https://www.spydercrane.com/",
+   "page_ouverte": true,
+   "nb_modeles": 14,
+   "commentaire": "Site Furukawa UNIC non trouve (unic.co.jp/en : 404). Codes modeles vus seulement dans noms d'images / formulaire ; specs par serie seulement."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Jekko",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.jekkousa.com/ - « Jekko USA », Baltimore MD, footer « Copyright 2026 © Jekko s.r.l. »",
+   "page_gamme": "https://www.jekkousa.com/",
+   "page_ouverte": true,
+   "nb_modeles": 12,
+   "commentaire": "Pas de specs sur la page. Incoherence diaporama « SPX532 » -> lien SPX509.2."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Hoeflon",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.hoeflon.com/en/dealers - « UP Equip », 229 Montee Calixa-Lavallee, Vercheres QC (Dealer et Service) ; aucun concessionnaire E.-U.",
+   "page_gamme": "https://www.hoeflon.com/en/",
+   "page_ouverte": true,
+   "nb_modeles": 7,
+   "commentaire": "Concessionnaire officiel au Quebec."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "JMG Cranes",
+   "classe": "na_douteux",
+   "preuve_na": "https://www.cranetechsolutions.com/ vend la gamme JMG (aucune mention d'exclusivite sur la page) ; titre KHL « Crane Tech named exclusive JMG dealer in U.S. » (article non ouvert). Site JMG : aucun distributeur NA.",
+   "page_gamme": "https://www.jmgcranes.it/en/pick-and-carry-cranes/",
+   "page_ouverte": true,
+   "nb_modeles": 10,
+   "commentaire": "Grues pick and carry electriques."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Galizia",
+   "classe": "na_douteux",
+   "preuve_na": "https://www.galiziacranes.com/en/ : certificat auto-signe, NON ouverte ; reachmaster.com : echec SSL. Presse 2014 : ReachMaster distributeur exclusif NA (ancien, non confirme).",
+   "page_gamme": "https://www.galiziacranes.com/en/",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Aucun modele liste (page impossible a ouvrir)."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Hitachi Sumitomo (HSC Cranes)",
+   "classe": "mondial_seulement",
+   "preuve_na": "Essaye : https://www.hsc-cranes.com/english/ (404), https://www.hsc-crane.com/english/ (DNS), PDF hitachicm.com product-lineup_e.pdf (403). Aucun distributeur NA trouve.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Gamme SCX non listee : aucune page fabricant ouverte (presse seulement)."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Fuwa",
+   "classe": "mondial_seulement",
+   "preuve_na": "Essaye : https://www.fuwacrane.com/ (DNS introuvable). Rien d'autre.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Non verifie."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Shuttlelift",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.shuttlelift.com/ - « 49 E Yew St Sturgeon Bay, WI 54235 »",
+   "page_gamme": "https://www.shuttlelift.com/",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "HORS PERIMETRE : ne fait plus que des portiques mobiles (DB, SB, SL, E Series), aucune grue carry deck. 0 modele retenu."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Potain (Igo)",
+   "classe": "na_officiel",
+   "preuve_na": "Manitowoc (Potain) - https://www.potain.com/en/products/self-erecting-cranes : delai d'attente, non ouverte",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "HORS PERIMETRE probable : grues a tour a montage automatise. Manitowoc deja en BD."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Demag",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "-",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Modeles AC et CC deja en BD sous Tadano."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Tadano Mantis",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "-",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Gamme GTC (telescopiques sur chenilles) deja sous Tadano."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "IHI",
+   "classe": "mondial_seulement",
+   "preuve_na": "Non recherche - classe provisoire, a ne pas retenir sans verification.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Grues chenilles IHI : NON recherche (temps)."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sunward",
+   "classe": "mondial_seulement",
+   "preuve_na": "Non recherche - classe provisoire, a ne pas retenir sans verification.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Grues Sunward : NON recherche."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "LiuGong",
+   "classe": "mondial_seulement",
+   "preuve_na": "Non recherche - classe provisoire, a ne pas retenir sans verification.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Grues LiuGong : NON recherche."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Linden Comansa",
+   "classe": "na_douteux",
+   "preuve_na": "Non recherche - classe provisoire, a ne pas retenir sans verification.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "HORS PERIMETRE : grues a tour. NON recherche."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Bauer",
+   "classe": "na_douteux",
+   "preuve_na": "Non recherche - classe provisoire, a ne pas retenir sans verification.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "HORS PERIMETRE probable : grues a cycle intensif MC pour fondations (type Foreuse). NON recherche."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.reedpumps.com/ - fabricant americain ; sa page de pompes a mat vend des Liebherr (« Liebherr boom pumps are available with boom sizes from 17M to 58M »).",
+   "page_gamme": "https://www.reedpumps.com/concretepumps.htm",
+   "page_ouverte": true,
+   "nb_modeles": 18,
+   "commentaire": "Pompes a LIGNE seulement : 18 modeles A/B/C (« 16 different line pump models » selon la page chenilles). Series G et T sans modele nomme. La page ne mentionne pas Schwing : lien Schwing non verifie."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Mayco (Multiquip)",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.multiquip.com/multiquip/concrete-masonry-pumps.htm (Multiquip, E.-U.)",
+   "page_gamme": "https://www.multiquip.com/multiquip/concrete-masonry-pumps.htm",
+   "page_ouverte": true,
+   "nb_modeles": 5,
+   "commentaire": "Pompes a ligne. LS400 et LS500 : export seulement, hors E.-U./Canada."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Olin Pump",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.olinpump.com/ - « 15622 Computer ln Huntington Beach, California 92649 »",
+   "page_gamme": "https://www.olinpump.com/",
+   "page_ouverte": true,
+   "nb_modeles": 6,
+   "commentaire": "Pompes a ligne / fondations profondes ; aucune spec publiee."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.blastcrete.com/ - Anniston AL, « an American-owned manufacturer »",
+   "page_gamme": "https://www.blastcrete.com/products/",
+   "page_ouverte": true,
+   "nb_modeles": 17,
+   "commentaire": "Petites pompes et malaxeurs-pompes : pertinence e-Trak faible. Mecbo compte a part."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Mecbo (via Blastcrete / Mecbo America)",
+   "classe": "na_douteux",
+   "preuve_na": "https://www.blastcrete.com/products/ - « Mecbo America Concrete Pumps »",
+   "page_gamme": "https://www.blastcrete.com/products/",
+   "page_ouverte": true,
+   "nb_modeles": 3,
+   "commentaire": "Seule la Scorpion a un mat (chenilles)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Sermac",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.sermacpumps.com/en/ : aucun distributeur NA (siege Milan, « Dealer WebShop » pieces). Attention : sermac.it est une autre entreprise (fours).",
+   "page_gamme": "https://www.sermacpumps.com/en/",
+   "page_ouverte": true,
+   "nb_modeles": 10,
+   "commentaire": "10 pompes a mat ; SR30 / SR100 (tunnel) et TWINSTAR (malaxeur-pompe) non retenus."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Turbosol",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://turbosol.com/en/dealer/ : seulement le siege en Italie, « A worldwide network to meet customers needs ».",
+   "page_gamme": "https://turbosol.com/en/",
+   "page_ouverte": true,
+   "nb_modeles": 4,
+   "commentaire": "Petites pompes ; chapes, shotcrete et pieux non retenus."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Kyokuto",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.kyokuto.com/en/ - « Overseas Network » : Chine, Inde, Indonesie, Australie seulement.",
+   "page_gamme": "https://www.kyokuto.com/en/",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "Aucun nom de modele sur la page (5 categories seulement) : 0 modele liste."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Fangyuan",
+   "classe": "mondial_seulement",
+   "preuve_na": "Aucun site officiel trouve (recherche web : annuaires made-in-china, bauma CHINA).",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Non verifiable ; FYG5130HB120 vu sur un site tiers seulement - non liste."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Allentown (Putzmeister)",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "Allentown Shotcrete Technology = « Division of Putzmeister » (presse ; allentownshotcrete.com : socket ferme).",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Putzmeister en BD (mats) ; ses pompes a ligne Thom-Katt ne le sont pas - non listees (page NA Putzmeister : trop de redirections)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Brinkmann",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.brinkmannpumps.com/ (Wixom MI)",
+   "page_gamme": "",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "HORS PERIMETRE : pompes industrielles (immersion, centrifuges), aucune pompe a beton."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Conforms",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.conforms.com/",
+   "page_gamme": "",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "HORS PERIMETRE : accessoires de pompage (boom kits, placeurs), aucune pompe."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Pumpmaster",
+   "classe": "mondial_seulement",
+   "preuve_na": "Recherche web sans resultat.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Introuvable."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Mixcrete",
+   "classe": "mondial_seulement",
+   "preuve_na": "Recherche web sans resultat.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Introuvable."
+  }
+ ],
+ "modeles": [
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "613 E",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/telescopic-crane",
+   "citation": "SENNEBOGEN 613 E - Max. load capacity up to 16 t",
+   "specs_vues": {
+    "Capacite max": "up to 16 t",
+    "Hauteur max": "up to 24 m (hauteur au crochet)",
+    "Puissance moteur": "Diesel: up to 100 kW",
+    "type": "grue telescopique - Crawler, Mobile"
+   },
+   "note": "Le menu ecrit le nom sans « E » (ex. 6133) ; les fiches ecrivent « 6133 E »."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "643 E",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/telescopic-crane",
+   "citation": "SENNEBOGEN 643 E - Max. load capacity up to 40 t",
+   "specs_vues": {
+    "Capacite max": "up to 40 t",
+    "Hauteur max": "up to 43 m (hauteur au crochet)",
+    "Puissance moteur": "Diesel: up to 129 kW",
+    "type": "grue telescopique - Crawler, Mobile"
+   },
+   "note": "Le menu ecrit le nom sans « E » (ex. 6133) ; les fiches ecrivent « 6133 E »."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "653 E",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/telescopic-crane",
+   "citation": "SENNEBOGEN 653 E - Max. load capacity up to 50 t",
+   "specs_vues": {
+    "Capacite max": "up to 50 t",
+    "Hauteur max": "up to 43 m (hauteur au crochet)",
+    "Puissance moteur": "Diesel: up to 129 kW; Electro Battery: up to 130 kW with 210 kWh",
+    "type": "grue telescopique - Crawler, Mobile"
+   },
+   "note": "Le menu ecrit le nom sans « E » (ex. 6133) ; les fiches ecrivent « 6133 E »."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "673 E",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/telescopic-crane",
+   "citation": "SENNEBOGEN 673 E - Max. load capacity up to 70 t",
+   "specs_vues": {
+    "Capacite max": "up to 70 t",
+    "Hauteur max": "up to 51 m (hauteur au crochet)",
+    "Puissance moteur": "Diesel: up to 168 kW",
+    "type": "grue telescopique - Crawler"
+   },
+   "note": "Le menu ecrit le nom sans « E » (ex. 6133) ; les fiches ecrivent « 6133 E »."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "683 E",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/telescopic-crane",
+   "citation": "SENNEBOGEN 683 E - Max. load capacity up to 80 t",
+   "specs_vues": {
+    "Capacite max": "up to 80 t",
+    "Hauteur max": "up to 57 m (hauteur au crochet)",
+    "Puissance moteur": "Diesel: up to 186 kW",
+    "type": "grue telescopique - Crawler, Mobile"
+   },
+   "note": "Le menu ecrit le nom sans « E » (ex. 6133) ; les fiches ecrivent « 6133 E »."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "6103 E",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/telescopic-crane",
+   "citation": "SENNEBOGEN 6103 E - Max. load capacity up to 100 t",
+   "specs_vues": {
+    "Capacite max": "up to 100 t",
+    "Hauteur max": "up to 46.8 + 15 m (hauteur au crochet)",
+    "Puissance moteur": "Diesel: up to 186 kW",
+    "type": "grue telescopique - Crawler"
+   },
+   "note": "Le menu ecrit le nom sans « E » (ex. 6133) ; les fiches ecrivent « 6133 E »."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "6113 E",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/telescopic-crane",
+   "citation": "SENNEBOGEN 6113 E - Max. load capacity up to 120 t",
+   "specs_vues": {
+    "Capacite max": "up to 120 t",
+    "Hauteur max": "up to 67 m (hauteur au crochet)",
+    "Puissance moteur": "Diesel: up to 186 kW",
+    "type": "grue telescopique - Crawler, Mobile"
+   },
+   "note": "Le menu ecrit le nom sans « E » (ex. 6133) ; les fiches ecrivent « 6133 E »."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "6133 E",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/telescopic-crane",
+   "citation": "SENNEBOGEN 6133 E - Max. load capacity up to 130 t",
+   "specs_vues": {
+    "Capacite max": "up to 130 t",
+    "Hauteur max": "up to 67 m (hauteur au crochet)",
+    "Puissance moteur": "Diesel: up to 186 kW",
+    "type": "grue telescopique - Crawler"
+   },
+   "note": "Le menu ecrit le nom sans « E » (ex. 6133) ; les fiches ecrivent « 6133 E »."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "6203 E",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/telescopic-crane",
+   "citation": "SENNEBOGEN 6203 E - Max. load capacity up to 200 t",
+   "specs_vues": {
+    "Capacite max": "up to 200 t",
+    "Hauteur max": "up to 78 m (hauteur au crochet)",
+    "Puissance moteur": "Diesel: up to 194 kW",
+    "type": "grue telescopique - Crawler"
+   },
+   "note": "Le menu ecrit le nom sans « E » (ex. 6133) ; les fiches ecrivent « 6133 E »."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "1100 G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/crawler-crane",
+   "citation": "SENNEBOGEN 1100 G - capacity up to 50 t",
+   "specs_vues": {
+    "Capacite max": "up to 50 t",
+    "Hauteur max": "up to 51 m (hauteur au crochet)",
+    "Puissance moteur": "up to 129 kW",
+    "type": "chenilles (treillis)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "2200 G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/crawler-crane",
+   "citation": "SENNEBOGEN 2200 G - capacity up to 80 t",
+   "specs_vues": {
+    "Capacite max": "up to 80 t",
+    "Hauteur max": "up to 59.7 m (hauteur au crochet)",
+    "Puissance moteur": "up to 186 kW",
+    "type": "chenilles (treillis)"
+   },
+   "note": "Incoherence page : aussi appele « 2200 E » / « 7700 E » dans le texte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "4400 G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/crawler-crane",
+   "citation": "SENNEBOGEN 4400 G - capacity up to 130 t",
+   "specs_vues": {
+    "Capacite max": "up to 130 t",
+    "Hauteur max": "up to 93 m (hauteur au crochet)",
+    "Puissance moteur": "up to 186 kW",
+    "type": "chenilles (treillis)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "5500 G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/crawler-crane",
+   "citation": "SENNEBOGEN 5500 G - capacity up to 180 / 200 t",
+   "specs_vues": {
+    "Capacite max": "up to 180 / 200 t",
+    "Hauteur max": "up to 104 m (hauteur au crochet)",
+    "Puissance moteur": "up to 283 kW",
+    "type": "chenilles (treillis)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "7700 G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/products/crawler-crane",
+   "citation": "SENNEBOGEN 7700 G - capacity up to 300 t",
+   "specs_vues": {
+    "Capacite max": "up to 300 t",
+    "Hauteur max": "up to 154 m (hauteur au crochet)",
+    "Puissance moteur": "up to 313 kW",
+    "type": "chenilles (treillis)"
+   },
+   "note": "Incoherence page : aussi appele « 2200 E » / « 7700 E » dans le texte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "630",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/",
+   "citation": "Menu « Duty cycle crane » : 630",
+   "specs_vues": {
+    "type": "chenilles - grue a cycle intensif / dragline"
+   },
+   "note": "Grue de manutention a cycle intensif (dragline, benne) : pertinence pour le type Grue Mobile a trancher."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "640",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/",
+   "citation": "Menu « Duty cycle crane » : 640",
+   "specs_vues": {
+    "type": "chenilles - grue a cycle intensif / dragline"
+   },
+   "note": "Grue de manutention a cycle intensif (dragline, benne) : pertinence pour le type Grue Mobile a trancher."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "655",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/",
+   "citation": "Menu « Duty cycle crane » : 655",
+   "specs_vues": {
+    "type": "chenilles - grue a cycle intensif / dragline"
+   },
+   "note": "Grue de manutention a cycle intensif (dragline, benne) : pertinence pour le type Grue Mobile a trancher."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "670",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/",
+   "citation": "Menu « Duty cycle crane » : 670",
+   "specs_vues": {
+    "type": "chenilles - grue a cycle intensif / dragline"
+   },
+   "note": "Grue de manutention a cycle intensif (dragline, benne) : pertinence pour le type Grue Mobile a trancher."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "6100",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/",
+   "citation": "Menu « Duty cycle crane » : 6100",
+   "specs_vues": {
+    "type": "chenilles - grue a cycle intensif / dragline"
+   },
+   "note": "Grue de manutention a cycle intensif (dragline, benne) : pertinence pour le type Grue Mobile a trancher."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "6140",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/",
+   "citation": "Menu « Duty cycle crane » : 6140",
+   "specs_vues": {
+    "type": "chenilles - grue a cycle intensif / dragline"
+   },
+   "note": "Grue de manutention a cycle intensif (dragline, benne) : pertinence pour le type Grue Mobile a trancher."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "6220",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/",
+   "citation": "Menu « Duty cycle crane » : 6220",
+   "specs_vues": {
+    "type": "chenilles - grue a cycle intensif / dragline"
+   },
+   "note": "Grue de manutention a cycle intensif (dragline, benne) : pertinence pour le type Grue Mobile a trancher."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Sennebogen",
+   "modele": "6300",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sennebogen.com/en/",
+   "citation": "Menu « Duty cycle crane » : 6300",
+   "specs_vues": {
+    "type": "chenilles - grue a cycle intensif / dragline"
+   },
+   "note": "Grue de manutention a cycle intensif (dragline, benne) : pertinence pour le type Grue Mobile a trancher."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "KA-1100RX",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/allterr/ka3000rx.html",
+   "citation": "Navigation produits Kato : « KA-1100RX »",
+   "specs_vues": {
+    "type": "tout-terrain (AT)"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "KA-1300RX",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/allterr/ka3000rx.html",
+   "citation": "Navigation produits Kato : « KA-1300RX »",
+   "specs_vues": {
+    "type": "tout-terrain (AT)"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "KA-3000RX",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/allterr/ka3000rx.html",
+   "citation": "Navigation produits Kato : « KA-3000RX »",
+   "specs_vues": {
+    "type": "tout-terrain (AT)",
+    "Capacite max": "300t x 2.5m",
+    "Fleche telescopique": "14.4 - 55.0m, 5 sections"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "SR-300LX",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/roughter/sr500l.html",
+   "citation": "Navigation produits Kato : « SR-300LX »",
+   "specs_vues": {
+    "type": "terrain accidente (RT)"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "SR-500L",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/roughter/sr500l.html",
+   "citation": "Navigation produits Kato : « SR-500L »",
+   "specs_vues": {
+    "type": "terrain accidente (RT)",
+    "Capacite max": "51t x 2.5m",
+    "Fleche telescopique": "10.7 - 35.0m, 4 sections"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "SR-500LX",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/roughter/sr500l.html",
+   "citation": "Navigation produits Kato : « SR-500LX »",
+   "specs_vues": {
+    "type": "terrain accidente (RT)"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "SR-700LⅡ",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/roughter/sr500l.html",
+   "citation": "Navigation produits Kato : « SR-700LⅡ »",
+   "specs_vues": {
+    "type": "terrain accidente (RT)"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "SR-800L",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/roughter/sr500l.html",
+   "citation": "Navigation produits Kato : « SR-800L »",
+   "specs_vues": {
+    "type": "terrain accidente (RT)"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "SR-300R",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/roughter/sr500l.html",
+   "citation": "Navigation produits Kato : « SR-300R »",
+   "specs_vues": {
+    "type": "terrain accidente (RT)"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "CCH550-3Ⅱ",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/crawler_crane/cch550t.html",
+   "citation": "Navigation produits Kato : « CCH550-3Ⅱ »",
+   "specs_vues": {
+    "type": "chenilles"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "CCH550T / CCH550T-3",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/crawler_crane/cch550t.html",
+   "citation": "Navigation produits Kato : « CCH550T / CCH550T-3 »",
+   "specs_vues": {
+    "type": "chenilles"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "CCH700",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/crawler_crane/cch550t.html",
+   "citation": "Navigation produits Kato : « CCH700 »",
+   "specs_vues": {
+    "type": "chenilles"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "CCH1000-6",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/crawler_crane/cch550t.html",
+   "citation": "Navigation produits Kato : « CCH1000-6 »",
+   "specs_vues": {
+    "type": "chenilles"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "CCH1400-6",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/crawler_crane/cch550t.html",
+   "citation": "Navigation produits Kato : « CCH1400-6 »",
+   "specs_vues": {
+    "type": "chenilles"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "CCH2500-6",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/crawler_crane/cch550t.html",
+   "citation": "Navigation produits Kato : « CCH2500-6 »",
+   "specs_vues": {
+    "type": "chenilles"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "CR-130RV",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/cityrange/cr250rv.html",
+   "citation": "Navigation produits Kato : « CR-130RV »",
+   "specs_vues": {
+    "type": "city (cityrange)"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "CR-200Rf",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/cityrange/cr250rv.html",
+   "citation": "Navigation produits Kato : « CR-200Rf »",
+   "specs_vues": {
+    "type": "city (cityrange)"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Kato",
+   "modele": "CR-250RV",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://kato-works.co.jp/eng/products/cityrange/cr250rv.html",
+   "citation": "Navigation produits Kato : « CR-250RV »",
+   "specs_vues": {
+    "type": "city (cityrange)"
+   },
+   "note": "Marque mondiale sans distributeur NA trouve."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Terex Franna",
+   "modele": "AT44 US",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.terex.com/franna/en/",
+   "citation": "« The below pick and carrry cranes are availble in North America » - AT44 US",
+   "specs_vues": {
+    "Capacite max": "44 USt / 40 t",
+    "Fleche telescopique": "65 ft / 19 m 80 cm (max main boom length)",
+    "type": "pick and carry"
+   },
+   "note": "Page modele : https://www.terex.com/franna/en/product/pick-and-carry-cranes/at44-us (non ouverte)."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Terex Franna",
+   "modele": "FR19 US",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.terex.com/franna/en/",
+   "citation": "« The below pick and carrry cranes are availble in North America » - FR19 US",
+   "specs_vues": {
+    "Capacite max": "19 USt / 17 t",
+    "Fleche telescopique": "59 ft 90 in / 18 m 20 cm (max main boom length)",
+    "type": "pick and carry"
+   },
+   "note": "Page modele : https://www.terex.com/franna/en/product/pick-and-carry-cranes/fr19-us (non ouverte)."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Terex Franna",
+   "modele": "AT24 US",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.terex.com/franna/en/",
+   "citation": "« The below pick and carrry cranes are availble in North America » - AT24 US",
+   "specs_vues": {
+    "Capacite max": "24 USt / 22 t",
+    "Fleche telescopique": "58 ft 80 in / 17 m 90 cm (max main boom length)",
+    "type": "pick and carry"
+   },
+   "note": "Page modele : https://www.terex.com/franna/en/product/pick-and-carry-cranes/at24-us (non ouverte)."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Valla (Manitex)",
+   "modele": "19E Series",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.manitex.com/products/pick-carry-cranes/",
+   "citation": "Pick & Carry Cranes - 19E Series",
+   "specs_vues": {
+    "type": "pick and carry (electrique/industrielle)",
+    "Capacite max": "1,990 lbs",
+    "Hauteur max": "Max tip height 15 feet"
+   },
+   "note": "Manitex est en BD mais pas sa gamme pick and carry (fichiers image « valla »)."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Valla (Manitex)",
+   "modele": "25E Series",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.manitex.com/products/pick-carry-cranes/",
+   "citation": "Pick & Carry Cranes - 25E Series",
+   "specs_vues": {
+    "type": "pick and carry (electrique/industrielle)",
+    "Capacite max": "4,950 lbs (25EL); 5,500 lbs (25E)",
+    "Hauteur max": "Max tip height 15 feet"
+   },
+   "note": "Manitex est en BD mais pas sa gamme pick and carry (fichiers image « valla »)."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Valla (Manitex)",
+   "modele": "V40R",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.manitex.com/products/pick-carry-cranes/",
+   "citation": "Pick & Carry Cranes - V40R",
+   "specs_vues": {
+    "type": "pick and carry (electrique/industrielle)",
+    "Capacite max": "8,000 lbs",
+    "Hauteur max": "Tip height 25 feet"
+   },
+   "note": "Manitex est en BD mais pas sa gamme pick and carry (fichiers image « valla »)."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Valla (Manitex)",
+   "modele": "V90R",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.manitex.com/products/pick-carry-cranes/",
+   "citation": "Pick & Carry Cranes - V90R",
+   "specs_vues": {
+    "type": "pick and carry (electrique/industrielle)",
+    "Capacite max": "18,000 lbs",
+    "Hauteur max": "Max working height 32'"
+   },
+   "note": "Manitex est en BD mais pas sa gamme pick and carry (fichiers image « valla »)."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Valla (Manitex)",
+   "modele": "V120R",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.manitex.com/products/pick-carry-cranes/",
+   "citation": "Pick & Carry Cranes - V120R",
+   "specs_vues": {
+    "type": "pick and carry (electrique/industrielle)"
+   },
+   "note": "Manitex est en BD mais pas sa gamme pick and carry (fichiers image « valla »). Aucune spec publiee pour le V120R."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "PC094",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele PC094 (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "pick and carry"
+   },
+   "note": "Rattachement a la serie « Pick & Carry » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 5,070 lbs, Boom 18.1 ft - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "PC295",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele PC295 (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "pick and carry"
+   },
+   "note": "Rattachement a la serie « Pick & Carry » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 5,070 lbs, Boom 18.1 ft - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "URW094",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele URW094 (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Rattachement a la serie « 090 Series » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 1,990 lbs, Boom 18.0 ft - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "URW095",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele URW095 (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Rattachement a la serie « 090 Series » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 1,990 lbs, Boom 18.0 ft - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "URW205",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele URW205 (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Rattachement a la serie « 200 Series » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 6,450 lbs, Boom 28.4 ft - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "URW295",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele URW295 (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Rattachement a la serie « 200 Series » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 6,450 lbs, Boom 28.4 ft - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "URW306(T)",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele URW306(T) (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Rattachement a la serie « 300 Series » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 6,680 lbs, Boom 47.8 ft - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "URW306",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele URW306 (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Rattachement a la serie « 300 Series » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 6,680 lbs, Boom 47.8 ft - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "URW376",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele URW376 (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Rattachement a la serie « 300 Series » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 6,680 lbs, Boom 47.8 ft - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "URW506",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele URW506 (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Rattachement a la serie « 500 Series » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 8,920 lbs, Boom 59.1 ft - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "URW547",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele URW547 (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Rattachement a la serie « 500 Series » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 8,920 lbs, Boom 59.1 ft - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "UM445",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele UM445 (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Rattachement a la serie « 400 Series » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 8,880 lbs, Tip height 57.4 ft (w/ jib) - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "URW706",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele URW706 (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Rattachement a la serie « 700 Series » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 13,300 lbs, Tip height 81 ft - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "UNIC (Furukawa) / SPYDERCRANE",
+   "modele": "URW1006",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.spydercrane.com/",
+   "citation": "Code modele URW1006 (liste de location / noms d'images) ; « exclusive North American distributor of Furukawa UNIC mini crawler cranes »",
+   "specs_vues": {
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Rattachement a la serie « 1006 Series » DEDUIT du code, non ecrit sur la page ; specs publiees au niveau serie seulement : 22,350 lbs, Tip height 99 ft (w/ jib) - non reportees au modele."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Jekko",
+   "modele": "SPX328EVO",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jekkousa.com/",
+   "citation": "Jekko USA - SPX328EVO",
+   "specs_vues": {
+    "type": "mini-grue chenilles"
+   },
+   "note": "Aucune spec publiee sur la page ouverte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Jekko",
+   "modele": "SPX509.2",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jekkousa.com/",
+   "citation": "Jekko USA - SPX509.2",
+   "specs_vues": {
+    "type": "mini-grue chenilles"
+   },
+   "note": "Aucune spec publiee sur la page ouverte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Jekko",
+   "modele": "SPX532.2",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jekkousa.com/",
+   "citation": "Jekko USA - SPX532.2",
+   "specs_vues": {
+    "type": "mini-grue chenilles"
+   },
+   "note": "Aucune spec publiee sur la page ouverte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Jekko",
+   "modele": "SPX650",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jekkousa.com/",
+   "citation": "Jekko USA - SPX650",
+   "specs_vues": {
+    "type": "mini-grue chenilles"
+   },
+   "note": "Aucune spec publiee sur la page ouverte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Jekko",
+   "modele": "SPX1280",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jekkousa.com/",
+   "citation": "Jekko USA - SPX1280",
+   "specs_vues": {
+    "type": "mini-grue chenilles"
+   },
+   "note": "Aucune spec publiee sur la page ouverte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Jekko",
+   "modele": "MPK06.2",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jekkousa.com/",
+   "citation": "Jekko USA - MPK06.2",
+   "specs_vues": {
+    "type": "pick and carry electrique"
+   },
+   "note": "Aucune spec publiee sur la page ouverte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Jekko",
+   "modele": "MPK10.2",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jekkousa.com/",
+   "citation": "Jekko USA - MPK10.2",
+   "specs_vues": {
+    "type": "pick and carry electrique"
+   },
+   "note": "Aucune spec publiee sur la page ouverte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Jekko",
+   "modele": "MPK20.2",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jekkousa.com/",
+   "citation": "Jekko USA - MPK20.2",
+   "specs_vues": {
+    "type": "pick and carry electrique"
+   },
+   "note": "Aucune spec publiee sur la page ouverte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Jekko",
+   "modele": "MPK50",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jekkousa.com/",
+   "citation": "Jekko USA - MPK50",
+   "specs_vues": {
+    "type": "pick and carry electrique"
+   },
+   "note": "Aucune spec publiee sur la page ouverte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Jekko",
+   "modele": "JF235",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jekkousa.com/",
+   "citation": "Jekko USA - JF235",
+   "specs_vues": {
+    "type": "grue articulee chenilles"
+   },
+   "note": "Aucune spec publiee sur la page ouverte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Jekko",
+   "modele": "JF545.2",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jekkousa.com/",
+   "citation": "Jekko USA - JF545.2",
+   "specs_vues": {
+    "type": "grue articulee chenilles"
+   },
+   "note": "Aucune spec publiee sur la page ouverte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Jekko",
+   "modele": "JF1050",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jekkousa.com/",
+   "citation": "Jekko USA - JF1050",
+   "specs_vues": {
+    "type": "grue articulee chenilles"
+   },
+   "note": "Aucune spec publiee sur la page ouverte."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Hoeflon",
+   "modele": "C1e Gen 2",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.hoeflon.com/en/",
+   "citation": "Hoeflon C1e Gen 2 - 750 kg",
+   "specs_vues": {
+    "Capacite max": "750 kg",
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Hauteur affichee 6.3 m sans libelle (hauteur max non confirmee) : non reportee."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Hoeflon",
+   "modele": "C1e",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.hoeflon.com/en/",
+   "citation": "Hoeflon C1e - 550 kg",
+   "specs_vues": {
+    "Capacite max": "550 kg",
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Hauteur affichee 5.6 m sans libelle (hauteur max non confirmee) : non reportee."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Hoeflon",
+   "modele": "C4e",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.hoeflon.com/en/",
+   "citation": "Hoeflon C4e - 2350 kg",
+   "specs_vues": {
+    "Capacite max": "2350 kg",
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Hauteur affichee 14.6 m sans libelle (hauteur max non confirmee) : non reportee."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Hoeflon",
+   "modele": "C6e",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.hoeflon.com/en/",
+   "citation": "Hoeflon C6e - 3000 kg",
+   "specs_vues": {
+    "Capacite max": "3000 kg",
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Hauteur affichee 16 m sans libelle (hauteur max non confirmee) : non reportee."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Hoeflon",
+   "modele": "C10e",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.hoeflon.com/en/",
+   "citation": "Hoeflon C10e - 4000 kg",
+   "specs_vues": {
+    "Capacite max": "4000 kg",
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Hauteur affichee 22 m sans libelle (hauteur max non confirmee) : non reportee."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Hoeflon",
+   "modele": "C30e",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.hoeflon.com/en/",
+   "citation": "Hoeflon C30e - 9000 kg",
+   "specs_vues": {
+    "Capacite max": "9000 kg",
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Hauteur affichee 22 m sans libelle (hauteur max non confirmee) : non reportee."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "Hoeflon",
+   "modele": "C30eL",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.hoeflon.com/en/",
+   "citation": "Hoeflon C30eL - 7000 kg",
+   "specs_vues": {
+    "Capacite max": "7000 kg",
+    "type": "mini-grue araignee (chenilles)"
+   },
+   "note": "Hauteur affichee 30.5 m sans libelle (hauteur max non confirmee) : non reportee."
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "JMG Cranes",
+   "modele": "MC750TC",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jmgcranes.it/en/pick-and-carry-cranes/",
+   "citation": "MC750TC - 0.75 t",
+   "specs_vues": {
+    "Capacite max": "0.75 t",
+    "type": "pick and carry electrique"
+   },
+   "note": ""
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "JMG Cranes",
+   "modele": "GREENLIFTER",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jmgcranes.it/en/pick-and-carry-cranes/",
+   "citation": "GREENLIFTER - 0.9 t",
+   "specs_vues": {
+    "Capacite max": "0.9 t",
+    "type": "pick and carry electrique"
+   },
+   "note": ""
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "JMG Cranes",
+   "modele": "MC25S",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jmgcranes.it/en/pick-and-carry-cranes/",
+   "citation": "MC25S - 2.5 t",
+   "specs_vues": {
+    "Capacite max": "2.5 t",
+    "type": "pick and carry electrique"
+   },
+   "note": ""
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "JMG Cranes",
+   "modele": "MC45SB",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jmgcranes.it/en/pick-and-carry-cranes/",
+   "citation": "MC45SB - 4.5 t",
+   "specs_vues": {
+    "Capacite max": "4.5 t",
+    "type": "pick and carry electrique"
+   },
+   "note": ""
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "JMG Cranes",
+   "modele": "MC130S",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jmgcranes.it/en/pick-and-carry-cranes/",
+   "citation": "MC130S - 13 t",
+   "specs_vues": {
+    "Capacite max": "13 t",
+    "type": "pick and carry electrique"
+   },
+   "note": ""
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "JMG Cranes",
+   "modele": "MC160",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jmgcranes.it/en/pick-and-carry-cranes/",
+   "citation": "MC160 - 16 t",
+   "specs_vues": {
+    "Capacite max": "16 t",
+    "type": "pick and carry electrique"
+   },
+   "note": ""
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "JMG Cranes",
+   "modele": "MC180S",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jmgcranes.it/en/pick-and-carry-cranes/",
+   "citation": "MC180S - 18 t",
+   "specs_vues": {
+    "Capacite max": "18 t",
+    "type": "pick and carry electrique"
+   },
+   "note": ""
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "JMG Cranes",
+   "modele": "MC250",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jmgcranes.it/en/pick-and-carry-cranes/",
+   "citation": "MC250 - 25 t",
+   "specs_vues": {
+    "Capacite max": "25 t",
+    "type": "pick and carry electrique"
+   },
+   "note": ""
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "JMG Cranes",
+   "modele": "MC400S",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jmgcranes.it/en/pick-and-carry-cranes/",
+   "citation": "MC400S - 40 t",
+   "specs_vues": {
+    "Capacite max": "40 t",
+    "type": "pick and carry electrique"
+   },
+   "note": ""
+  },
+  {
+   "type": "Grue Mobile",
+   "marque": "JMG Cranes",
+   "modele": "MC650S",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.jmgcranes.it/en/pick-and-carry-cranes/",
+   "citation": "MC650S - 65 t",
+   "specs_vues": {
+    "Capacite max": "65 t",
+    "type": "pick and carry electrique"
+   },
+   "note": ""
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "A30",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/aseriesspecs.htm",
+   "citation": "REED A Series specifications - A30",
+   "specs_vues": {
+    "Type": "remorque (menu « Trailer Pumps ») - pompe a ligne, sans mat"
+   },
+   "note": "Puissance publiee : Perkins Tier 3 : 82 hp (61 kW)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "A30 HP",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/aseriesspecs.htm",
+   "citation": "REED A Series specifications - A30 HP",
+   "specs_vues": {
+    "Type": "remorque (menu « Trailer Pumps ») - pompe a ligne, sans mat"
+   },
+   "note": "Puissance publiee : Perkins Tier 3 : 82 hp (61 kW) / Stage 5 : 74 hp (55 kW)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "Mine 30",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/aseriesspecs.htm",
+   "citation": "REED A Series specifications - Mine 30",
+   "specs_vues": {
+    "Type": "remorque (menu « Trailer Pumps ») - pompe a ligne, sans mat"
+   },
+   "note": "Puissance publiee : 50 hp (37 kW) electric motor."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "A40 HP",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/aseriesspecs.htm",
+   "citation": "REED A Series specifications - A40 HP",
+   "specs_vues": {
+    "Type": "remorque (menu « Trailer Pumps ») - pompe a ligne, sans mat"
+   },
+   "note": "Puissance publiee : Perkins Tier 3 : 82 hp (61 kW) / Stage 5 : 74 hp (55 kW)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "B20",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/bseriesspecs.htm",
+   "citation": "REED B Series specifications - B20",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": ""
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "B20HP",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/bseriesspecs.htm",
+   "citation": "REED B Series specifications - B20HP",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": ""
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "B50",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/bseriesspecs.htm",
+   "citation": "REED B Series specifications - B50",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": ""
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "B50HP",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/bseriesspecs.htm",
+   "citation": "REED B Series specifications - B50HP",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": ""
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "B50HPS",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/bseriesspecs.htm",
+   "citation": "REED B Series specifications - B50HPS",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": ""
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "B60",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/bseriesspecs.htm",
+   "citation": "REED B Series specifications - B60",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": ""
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "B60HP",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/bseriesspecs.htm",
+   "citation": "REED B Series specifications - B60HP",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": ""
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "B70",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/bseriesspecs.htm",
+   "citation": "REED B Series specifications - B70",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": ""
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "B70HPS",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/bseriesspecs.htm",
+   "citation": "REED B Series specifications - B70HPS",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": ""
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "C50S",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/cseriesspecs.htm",
+   "citation": "REED C Series specifications - C50S",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": "Colonnes du tableau mal alignees sur la page (6 valeurs pour 5 modeles + « H.V. », « H.P. »)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "C50SS",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/cseriesspecs.htm",
+   "citation": "REED C Series specifications - C50SS",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": "Colonnes du tableau mal alignees sur la page (6 valeurs pour 5 modeles + « H.V. », « H.P. »)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "C70S",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/cseriesspecs.htm",
+   "citation": "REED C Series specifications - C70S",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": "Colonnes du tableau mal alignees sur la page (6 valeurs pour 5 modeles + « H.V. », « H.P. »)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "C70SS",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/cseriesspecs.htm",
+   "citation": "REED C Series specifications - C70SS",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": "Colonnes du tableau mal alignees sur la page (6 valeurs pour 5 modeles + « H.V. », « H.P. »)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "REED",
+   "modele": "C90S",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.reedpumps.com/cseriesspecs.htm",
+   "citation": "REED C Series specifications - C90S",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": "Colonnes du tableau mal alignees sur la page (6 valeurs pour 5 modeles + « H.V. », « H.P. »)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Mayco (Multiquip)",
+   "modele": "C30HDGA",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.multiquip.com/multiquip/concrete-masonry-pumps.htm",
+   "citation": "Mayco C30HDGA - Ball-Valve ; « Zenith Z416 Gamma 45 HP Gasoline Engine »",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat (remorque/patins non precise)"
+   },
+   "note": "Ball-Valve ; « Zenith Z416 Gamma 45 HP Gasoline Engine »"
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Mayco (Multiquip)",
+   "modele": "LS300GK",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.multiquip.com/multiquip/concrete-masonry-pumps.htm",
+   "citation": "Mayco LS300GK - « 30 yd/hr, Kubota WG-3800 85HP Gasoline Engine »",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat (remorque/patins non precise)"
+   },
+   "note": "« 30 yd/hr, Kubota WG-3800 85HP Gasoline Engine »"
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Mayco (Multiquip)",
+   "modele": "LS450",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.multiquip.com/multiquip/concrete-masonry-pumps.htm",
+   "citation": "Mayco LS450 - « 45 yd/hr, Hatz 4H50 74.5HP Turbo Diesel »",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat (remorque/patins non precise)"
+   },
+   "note": "« 45 yd/hr, Hatz 4H50 74.5HP Turbo Diesel »"
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Mayco (Multiquip)",
+   "modele": "LS400",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.multiquip.com/multiquip/concrete-masonry-pumps.htm",
+   "citation": "Mayco LS400 - EXPORT SEULEMENT : « only available for export outside the US and Canada »",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat (remorque/patins non precise)"
+   },
+   "note": "EXPORT SEULEMENT : « only available for export outside the US and Canada »"
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Mayco (Multiquip)",
+   "modele": "LS500",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.multiquip.com/multiquip/concrete-masonry-pumps.htm",
+   "citation": "Mayco LS500 - EXPORT SEULEMENT : « only available for export outside the US and Canada »",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat (remorque/patins non precise)"
+   },
+   "note": "EXPORT SEULEMENT : « only available for export outside the US and Canada »"
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Olin Pump",
+   "modele": "5 200CA Deep Foundation Ball Valve pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.olinpump.com/",
+   "citation": "« 5 200CA Deep Foundation Ball Valve pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": "Nom tel qu'affiche (le libelle descriptif fait partie du titre de la page ; nom court a confirmer)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Olin Pump",
+   "modele": "5 70 Small Line Ball Valve pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.olinpump.com/",
+   "citation": "« 5 70 Small Line Ball Valve pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": "Nom tel qu'affiche (le libelle descriptif fait partie du titre de la page ; nom court a confirmer)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Olin Pump",
+   "modele": "5 75 Small Line Ball Valve pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.olinpump.com/",
+   "citation": "« 5 75 Small Line Ball Valve pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": "Nom tel qu'affiche (le libelle descriptif fait partie du titre de la page ; nom court a confirmer)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Olin Pump",
+   "modele": "5 170CA Deep Foundation Ball Valve pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.olinpump.com/",
+   "citation": "« 5 170CA Deep Foundation Ball Valve pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": "Nom tel qu'affiche (le libelle descriptif fait partie du titre de la page ; nom court a confirmer)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Olin Pump",
+   "modele": "15 30 S-Tube pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.olinpump.com/",
+   "citation": "« 15 30 S-Tube pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": "Nom tel qu'affiche (le libelle descriptif fait partie du titre de la page ; nom court a confirmer)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Olin Pump",
+   "modele": "SC 25 Shotcrete S-Tube pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.olinpump.com/",
+   "citation": "« SC 25 Shotcrete S-Tube pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne, sans mat"
+   },
+   "note": "Nom tel qu'affiche (le libelle descriptif fait partie du titre de la page ; nom court a confirmer)."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Sermac",
+   "modele": "3Z24",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sermacpumps.com/en/",
+   "citation": "Sermac - 3Z24 (diaporama / section « TRUCK MOUNTED PUMP (20 > 65) »)",
+   "specs_vues": {
+    "Type": "camion (mat)",
+    "Nombre de sections": "3 (deduit du code)",
+    "Type de pliage": "Z (deduit du code)"
+   },
+   "note": "Sections/pliage DEDUITS du code, pas publies en clair ; portee non publiee. 6RZ60 affiche « 6RZ60 NEW »."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Sermac",
+   "modele": "4Z28",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sermacpumps.com/en/",
+   "citation": "Sermac - 4Z28 (diaporama / section « TRUCK MOUNTED PUMP (20 > 65) »)",
+   "specs_vues": {
+    "Type": "camion (mat)",
+    "Nombre de sections": "4 (deduit du code)",
+    "Type de pliage": "Z (deduit du code)"
+   },
+   "note": "Sections/pliage DEDUITS du code, pas publies en clair ; portee non publiee. 6RZ60 affiche « 6RZ60 NEW »."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Sermac",
+   "modele": "4Z33 TRIDEM",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sermacpumps.com/en/",
+   "citation": "Sermac - 4Z33 TRIDEM (diaporama / section « TRUCK MOUNTED PUMP (20 > 65) »)",
+   "specs_vues": {
+    "Type": "camion (mat)",
+    "Nombre de sections": "4 (deduit du code)",
+    "Type de pliage": "Z (deduit du code)"
+   },
+   "note": "Sections/pliage DEDUITS du code, pas publies en clair ; portee non publiee. 6RZ60 affiche « 6RZ60 NEW »."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Sermac",
+   "modele": "5Z36",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sermacpumps.com/en/",
+   "citation": "Sermac - 5Z36 (diaporama / section « TRUCK MOUNTED PUMP (20 > 65) »)",
+   "specs_vues": {
+    "Type": "camion (mat)",
+    "Nombre de sections": "5 (deduit du code)",
+    "Type de pliage": "Z (deduit du code)"
+   },
+   "note": "Sections/pliage DEDUITS du code, pas publies en clair ; portee non publiee. 6RZ60 affiche « 6RZ60 NEW »."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Sermac",
+   "modele": "5Z38",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sermacpumps.com/en/",
+   "citation": "Sermac - 5Z38 (diaporama / section « TRUCK MOUNTED PUMP (20 > 65) »)",
+   "specs_vues": {
+    "Type": "camion (mat)",
+    "Nombre de sections": "5 (deduit du code)",
+    "Type de pliage": "Z (deduit du code)"
+   },
+   "note": "Sections/pliage DEDUITS du code, pas publies en clair ; portee non publiee. 6RZ60 affiche « 6RZ60 NEW »."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Sermac",
+   "modele": "5RZ46",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sermacpumps.com/en/",
+   "citation": "Sermac - 5RZ46 (diaporama / section « TRUCK MOUNTED PUMP (20 > 65) »)",
+   "specs_vues": {
+    "Type": "camion (mat)",
+    "Nombre de sections": "5 (deduit du code)",
+    "Type de pliage": "RZ (deduit du code)"
+   },
+   "note": "Sections/pliage DEDUITS du code, pas publies en clair ; portee non publiee. 6RZ60 affiche « 6RZ60 NEW »."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Sermac",
+   "modele": "5RZ51",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sermacpumps.com/en/",
+   "citation": "Sermac - 5RZ51 (diaporama / section « TRUCK MOUNTED PUMP (20 > 65) »)",
+   "specs_vues": {
+    "Type": "camion (mat)",
+    "Nombre de sections": "5 (deduit du code)",
+    "Type de pliage": "RZ (deduit du code)"
+   },
+   "note": "Sections/pliage DEDUITS du code, pas publies en clair ; portee non publiee. 6RZ60 affiche « 6RZ60 NEW »."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Sermac",
+   "modele": "6RZ56",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sermacpumps.com/en/",
+   "citation": "Sermac - 6RZ56 (diaporama / section « TRUCK MOUNTED PUMP (20 > 65) »)",
+   "specs_vues": {
+    "Type": "camion (mat)",
+    "Nombre de sections": "6 (deduit du code)",
+    "Type de pliage": "RZ (deduit du code)"
+   },
+   "note": "Sections/pliage DEDUITS du code, pas publies en clair ; portee non publiee. 6RZ60 affiche « 6RZ60 NEW »."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Sermac",
+   "modele": "6RZ60",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sermacpumps.com/en/",
+   "citation": "Sermac - 6RZ60 (diaporama / section « TRUCK MOUNTED PUMP (20 > 65) »)",
+   "specs_vues": {
+    "Type": "camion (mat)",
+    "Nombre de sections": "6 (deduit du code)",
+    "Type de pliage": "RZ (deduit du code)"
+   },
+   "note": "Sections/pliage DEDUITS du code, pas publies en clair ; portee non publiee. 6RZ60 affiche « 6RZ60 NEW »."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Sermac",
+   "modele": "6RZ65",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.sermacpumps.com/en/",
+   "citation": "Sermac - 6RZ65 (diaporama / section « TRUCK MOUNTED PUMP (20 > 65) »)",
+   "specs_vues": {
+    "Type": "camion (mat)",
+    "Nombre de sections": "6 (deduit du code)",
+    "Type de pliage": "RZ (deduit du code)"
+   },
+   "note": "Sections/pliage DEDUITS du code, pas publies en clair ; portee non publiee. 6RZ60 affiche « 6RZ60 NEW »."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Turbosol",
+   "modele": "TB 30",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://turbosol.com/en/",
+   "citation": "Categorie « Concrete » - TB 30",
+   "specs_vues": {
+    "Type": "pompe a beton compacte, sans mat"
+   },
+   "note": "Petites pompes ; pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Turbosol",
+   "modele": "TB 30 Citypump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://turbosol.com/en/",
+   "citation": "Categorie « Concrete » - TB 30 Citypump",
+   "specs_vues": {
+    "Type": "pompe a beton compacte, sans mat"
+   },
+   "note": "Petites pompes ; pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Turbosol",
+   "modele": "TB 50",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://turbosol.com/en/",
+   "citation": "Categorie « Concrete » - TB 50",
+   "specs_vues": {
+    "Type": "pompe a beton compacte, sans mat"
+   },
+   "note": "Petites pompes ; pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Turbosol",
+   "modele": "TB 70E",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://turbosol.com/en/",
+   "citation": "Categorie « Concrete » - TB 70E",
+   "specs_vues": {
+    "Type": "pompe a beton compacte, sans mat"
+   },
+   "note": "Petites pompes ; pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "X-40D Concrete Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « X-40D Concrete Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "MX-10 Mixer-Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « MX-10 Mixer-Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "MX-20 Refractory Mixer-Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « MX-20 Refractory Mixer-Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "MX-20MT Mixer-Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « MX-20MT Mixer-Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "RD6536 Skid Steer Concrete Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « RD6536 Skid Steer Concrete Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "RS180 Mixer-Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « RS180 Mixer-Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "X-10 Shotcrete Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « X-10 Shotcrete Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "RMX-5000 Shotcrete Mixer-Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « RMX-5000 Shotcrete Mixer-Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "D3522 Concrete Mixer-Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « D3522 Concrete Mixer-Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "D3522 Concrete Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « D3522 Concrete Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "D6528 Concrete Mixer-Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « D6528 Concrete Mixer-Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "D6528 Concrete Pump Attachment",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « D6528 Concrete Pump Attachment »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "RS-60 Mixer-Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « RS-60 Mixer-Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "X-20 Refractory/Shotcrete Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « X-20 Refractory/Shotcrete Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "Mason Mate Mixer-Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « Mason Mate Mixer-Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "Mine Mate Mixer-Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « Mine Mate Mixer-Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Blastcrete",
+   "modele": "RD6536 Concrete Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "Blastcrete products - « RD6536 Concrete Pump »",
+   "specs_vues": {
+    "Type": "pompe a ligne / malaxeur-pompe, sans mat"
+   },
+   "note": "Petites pompes (refractaire, shotcrete, malaxeur) : pertinence e-Trak faible."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Mecbo (via Blastcrete / Mecbo America)",
+   "modele": "Mecbo Scorpion Concrete Crawler Boom",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "« Mecbo Scorpion Concrete Crawler Boom »",
+   "specs_vues": {
+    "Type": "chenilles avec mat"
+   },
+   "note": "Vu chez Blastcrete (« Mecbo America Concrete Pumps ») ; site Mecbo non ouvert."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Mecbo (via Blastcrete / Mecbo America)",
+   "modele": "Mecbo Cartrack Concrete Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "« Mecbo Cartrack Concrete Pump »",
+   "specs_vues": {
+    "Type": "chenilles, sans mat"
+   },
+   "note": "Vu chez Blastcrete (« Mecbo America Concrete Pumps ») ; site Mecbo non ouvert."
+  },
+  {
+   "type": "Pompe a Beton",
+   "marque": "Mecbo (via Blastcrete / Mecbo America)",
+   "modele": "Mecbo Beton Cap Concrete Mixer-Pump",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.blastcrete.com/products/",
+   "citation": "« Mecbo Beton Cap Concrete Mixer-Pump »",
+   "specs_vues": {
+    "Type": "malaxeur-pompe"
+   },
+   "note": "Vu chez Blastcrete (« Mecbo America Concrete Pumps ») ; site Mecbo non ouvert."
+  }
+ ],
+ "marques_considerees_presentes": [
+  "Grue Mobile: Grove (Manitowoc)",
+  "Grue Mobile: Liebherr",
+  "Grue Mobile: Link-Belt",
+  "Grue Mobile: SANY",
+  "Grue Mobile: Tadano (inclut Demag AC/CC et Mantis GTC)",
+  "Grue Mobile: Terex",
+  "Grue Mobile: Manitex",
+  "Grue Mobile: Broderson",
+  "Grue Mobile: Maeda",
+  "Grue Mobile: National Crane",
+  "Grue Mobile: Elliott",
+  "Grue Mobile: Altec",
+  "Grue Mobile: Manitowoc",
+  "Grue Mobile: XCMG",
+  "Grue Mobile: Zoomlion",
+  "Grue Mobile: Kobelco",
+  "Pompe a Beton: Alliance",
+  "Pompe a Beton: Concord",
+  "Pompe a Beton: Liebherr",
+  "Pompe a Beton: Putzmeister",
+  "Pompe a Beton: SANY",
+  "Pompe a Beton: Schwing",
+  "Pompe a Beton: XCMG",
+  "Pompe a Beton: Zoomlion",
+  "Pompe a Beton: CIFA",
+  "Pompe a Beton: Everdigm",
+  "Pompe a Beton: KCP",
+  "Pompe a Beton: Junjin",
+  "Pompe a Beton: Betonstar",
+  "Pompe a Beton: DY"
+ ],
+ "note": "DY, Junjin, Everdigm, KCP, CIFA : decision du 2026-10-23, non re-proposes."
+}

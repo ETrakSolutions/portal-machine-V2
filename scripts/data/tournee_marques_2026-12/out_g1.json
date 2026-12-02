@@ -1,0 +1,3272 @@
+{
+ "perimetre": "g1 : Excavatrice",
+ "marques_recensees": [
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "classe": "na_douteux",
+   "preuve_na": "Aucun distributeur NA officiel. Essayes : yuchaicm.com (aucun concessionnaire nomme ; etude de cas « Yuchai U35 Mini Excavator in Canada », client non nomme) ; seule entite NA connue = YC Machinery & Equipment Inc., annonce de 2008 (rermag.com/news-analysis/supply-side/article/20936618/yuchai-group-enters-north-american-market), statut actuel inconnu ; annonces machinerytrader.com de U35 2025 (Cecilia, KY) — 403, non ouvertes.",
+   "page_gamme": "https://www.yuchaicm.com/ (categories 1-27t-mini-excavators, 3-6t-mini-excavators, 8-15t-small-excavators, 20-50t-large-excavators, wheel-excavator)",
+   "page_ouverte": true,
+   "nb_modeles": 24,
+   "commentaire": "Demande du DG. Site officiel = Guangxi Yuchai Equipment Technology Co., Ltd. 20 pelles sur chenilles (1 050 kg a 51 000 kg) + 4 sur pneus. Si quelques U35 vendus aux E.-U. ne suffisent pas, la marque tombe sous la decision du 2026-10-23 (equivalent mondial_seulement) : au DG de trancher."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sunward",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.sunwardca.com/ — Sunward Canada, Calgary AB (2055 Pegasus Rd NE) et Puslinch ON ; « ships equipment and parts throughout Canada ». Sunward N.A. LLC (Ogden UT) cite en 2016 (CEG), non reverifie.",
+   "page_gamme": "https://sunwardca.com/product-category/excavators/",
+   "page_ouverte": true,
+   "nb_modeles": 12,
+   "commentaire": "12 modeles, 1,8 a 33,6 t."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Zoomlion",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.zoomlion-na.com/ — site NA (262-835-1828, sales@zoomlion-na.com), categorie Earthmoving > Excavator. Succursale de Vancouver + 4 concessionnaires (Edmonton, Kamloops, Toronto) selon heavyequipmentguide.ca/article/45142.",
+   "page_gamme": "https://www.zoomlion-na.com/product/earthmoving",
+   "page_ouverte": true,
+   "nb_modeles": 10,
+   "commentaire": "10 modeles ZE18GU a ZE500G (liste chargee par AJAX ; voir notes)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "classe": "na_officiel",
+   "preuve_na": "https://katoces.com/ — « KATO Compact Excavator Sales (KATO CES) ... North American distributor for KATO Works », Elizabethtown KY.",
+   "page_gamme": "https://katoces.com/product-category/excavators/mini-excavators/ ; .../electric-mini-excavators/ ; https://katoces.com/product-category/large-excavators/",
+   "page_ouverte": true,
+   "nb_modeles": 18,
+   "commentaire": "18 modeles. Kato a repris IHI Compact Excavator en 2016 : le parc IHI est la meme lignee."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.gradall.com/ — fabricant americain (Ohio), pelles a fleche telescopique.",
+   "page_gamme": "https://www.gradall.com/products/highway-speed-wheel-excavators.php ; /products/wheeled.php ; /products/crawlers.php ; /products/mining.php",
+   "page_ouverte": true,
+   "nb_modeles": 19,
+   "commentaire": "19 modeles, tres presents dans les parcs municipaux et DOT. Dont 7 ecailleuses de mine (a trancher). Cle « Type de boom » mono/2 parties sans objet (telescopique)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Hydrema",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.hydrema.com/en-us/machines/excavators/ — Contact de la version US : « 4515 Hemingway Trail, Cumming, GA, 30041 », +1 404 614 1747.",
+   "page_gamme": "https://www.hydrema.com/en-us/machines/excavators/",
+   "page_ouverte": true,
+   "nb_modeles": 5,
+   "commentaire": "5 pelles sur pneus MX ; aucun poids ni puissance publies."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "classe": "na_douteux",
+   "preuve_na": "Seul concessionnaire US connu : Pacific Tractor, « the first dealer of Eurocomach compact excavators and loaders in the United States » (capitalpress.com, 2019-05-16). Site officiel sans concessionnaire NA. eurocomach.com : certificat TLS invalide ; site lu = eurocomach.sampierana.com.",
+   "page_gamme": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "page_ouverte": true,
+   "nb_modeles": 27,
+   "commentaire": "27 modeles 1,2 a 10 t (poids publie = poids de transport)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "classe": "na_douteux",
+   "preuve_na": "Vente en ligne : rippa.com affiche un « US Phone » +1 877-747-7280 et un « warehouse near you » sans adresse ; page Find a Dealer sans concessionnaire NA.",
+   "page_gamme": "https://rippa.com/products/mini-excavator/ ; https://rippa.com/products/large-excavator/ (+ page/2/)",
+   "page_ouverte": true,
+   "nb_modeles": 21,
+   "commentaire": "16 modeles marque Rippa (747 a 50 800 kg) + 5 de la ligne OEM."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "AGT Industrial",
+   "classe": "na_douteux",
+   "preuve_na": "Vente en ligne aux E.-U. : agtequipment.com, entrepots Santa Ana CA, Chicago IL, Houston TX ; pas de concessionnaires.",
+   "page_gamme": "https://agtequipment.com/collections/mini-excavators/Mini-Excavators",
+   "page_ouverte": false,
+   "nb_modeles": 7,
+   "commentaire": "Collection en HTTP 429 : 6 modeles vus sur la page d'accueil + QH12 non verifie. Liste a completer."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "SDLG",
+   "classe": "na_douteux",
+   "preuve_na": "Reseau NA 2013-2015 (CEG, chargeuses d'abord) ; annonces 2026 d'E660H neuves (machinerytrader, Caroline du Nord) ; aucun site NA trouve.",
+   "page_gamme": "https://sdlg.com/product?category=2",
+   "page_ouverte": false,
+   "nb_modeles": 4,
+   "commentaire": "sdlg.com illisible (certificat TLS) : gamme non verifiable, 4 modeles cites a titre indicatif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Lonking",
+   "classe": "na_douteux",
+   "preuve_na": "ICP (International Construction Products), vente en ligne NA annoncee 2014-2016 (khl.com, CEG) ; IronDirect (forconstructionpros, 403) ; annonces 2026 de vendeurs de Shanghai. Site officiel introuvable (lonking.com = autre societe ; en.lonking.cn inexistant).",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 9,
+   "commentaire": "Gamme non verifiable."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "MIVA",
+   "classe": "na_douteux",
+   "preuve_na": "Annonces et encans aux E.-U. (TractorHouse, Purple Wave, Vantage Auctions CA) ; aucun site ni distributeur officiel trouve.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 3,
+   "commentaire": "Mini-pelles d'importation ~1 t ; gamme non verifiable."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Shantui",
+   "classe": "mondial_seulement",
+   "preuve_na": "Shantui en NA = bouteurs seulement (brochure 2015, Equipment World). Aucun site officiel en anglais trouve.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 4,
+   "commentaire": "Gamme non verifiable ; 4 modeles d'un catalogue tiers."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Airman",
+   "classe": "mondial_seulement",
+   "preuve_na": "Airman USA = compresseurs/generatrices (ANA distributeur 2020, rermag.com) ; annonces d'excavatrices AX hors NA. airman.co.jp : ECONNREFUSED.",
+   "page_gamme": "https://www.airman.co.jp/en/",
+   "page_ouverte": false,
+   "nb_modeles": 8,
+   "commentaire": "Hokuetsu renomme AIRMAN CORPORATION en 2025 (resume de recherche)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gehl",
+   "classe": "mondial_seulement",
+   "preuve_na": "https://www.gehl.com/en-US — categories actuelles : Utility, Skid, Track, Articulated Loaders, Telescopic Handlers ; AUCUNE excavatrice.",
+   "page_gamme": "https://www.gehl.com/en-US",
+   "page_ouverte": true,
+   "nb_modeles": 0,
+   "commentaire": "Marque ABANDONNEE pour l'excavatrice mais presente dans les parcs (Z17/Z27/Z35/Z45/Z80, M08/M100, ex-Yanmar et ex-Wacker Neuson, sources tierces). Aucun modele actuel."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Mustang (Manitou)",
+   "classe": "mondial_seulement",
+   "preuve_na": "mustangequipment.com : page vide pour WebFetch ; manitou.com NA : 403. Excavatrices Mustang = Yanmar rebadgees depuis 2012 (forconstructionpros) ; statut actuel non confirme.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Parc ancien ; aucun modele actuel vu."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sumitomo",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "En Amerique du Nord, les excavatrices Sumitomo se vendent sous Link-Belt (LBX), present en BD (40 modeles).",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Ne pas ajouter Sumitomo comme marque distincte."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "IHI",
+   "classe": "deja_en_bd_autre_nom",
+   "preuve_na": "IHI Compact Excavator repris par Kato en 2016 ; continuite = Kato CES.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Attention : Kato lui-meme est ABSENT de la BD. Ancien parc IHI a rattacher a Kato."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Terex / Schaeff",
+   "classe": "mondial_seulement",
+   "preuve_na": "Aucune gamme actuelle trouvee ; non recherche en detail.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Parc ancien seulement."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Huddig",
+   "classe": "mondial_seulement",
+   "preuve_na": "Non recherche en detail : Huddig fabrique des chargeuses-pelleteuses articulees, hors type Excavatrice.",
+   "page_gamme": "",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Hors type (Retrocaveuse)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sennebogen",
+   "classe": "na_officiel",
+   "preuve_na": "https://www.sennebogen-na.com/ — SENNEBOGEN LLC, 1957 Sennebogen Trail, Stanley NC.",
+   "page_gamme": "https://sennebogen-na.com/products/material-handlers/",
+   "page_ouverte": false,
+   "nb_modeles": 0,
+   "commentaire": "Manutentionnaires (material handlers), pas des excavatrices : gamme non listee. A trancher si le portail les traite comme excavatrices."
+  }
+ ],
+ "modeles": [
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "U10",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/1-27t-mini-excavators/",
+   "citation": "Yuchai U10 Mini Excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie 1-2.7T Mini Excavators)",
+    "Poids operationnel": "1050 kg",
+    "Puissance moteur": "10.2/2500 kW/rpm"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "U17",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/1-27t-mini-excavators/",
+   "citation": "Yuchai U17 Mini Excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie 1-2.7T Mini Excavators)",
+    "Poids operationnel": "1720 kg",
+    "Puissance moteur": "11.8/2300 kW/rpm"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "U18",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/1-27t-mini-excavators/",
+   "citation": "Yuchai U18 Mini Excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie 1-2.7T Mini Excavators)",
+    "Poids operationnel": "1800 kg",
+    "Puissance moteur": "14.5/2400 / 15.2/2500 kW/rpm"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "U20",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/1-27t-mini-excavators/",
+   "citation": "Yuchai U20 Mini Excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie 1-2.7T Mini Excavators)",
+    "Poids operationnel": "2000kg",
+    "Puissance moteur": "14.5/2400 / 15.2/2500 kW/rpm"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "Y20E",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/1-27t-mini-excavators/",
+   "citation": "Yuchai Y20E Electric Excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie 1-2.7T Mini Excavators)",
+    "Poids operationnel": "1980 kg"
+   },
+   "note": "Electrique (autonomie 6~8 h). Poids contradictoire sur la page : carte 1980 kg, tableau 2,080 kg (Canopy) / 2,200 kg (Cabin)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "U27",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/1-27t-mini-excavators/",
+   "citation": "Yuchai U27 Mini Excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie 1-2.7T Mini Excavators)",
+    "Poids operationnel": "2600/ 2740kg",
+    "Puissance moteur": "15.2/2500 kW/rpm"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "U35",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/3-6t-mini-excavators/",
+   "citation": "Yuchai U35 Mini Excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie 3-6T Mini Excavators)",
+    "Poids operationnel": "3,860 kg",
+    "Puissance moteur": "18.2/2200 20.4/2200 kW/rpm"
+   },
+   "note": "Etude de cas sur le site : « Yuchai U35 Mini Excavator in Canada: Customer Case with Hydraulic Thumb » (client non nomme)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "U60",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/3-6t-mini-excavators/",
+   "citation": "Yuchai U60 Zero Tail Compact Excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie 3-6T Mini Excavators)",
+    "Poids operationnel": "5,600 kg",
+    "Puissance moteur": "35/2200 / 30.7/2200 kW/rpm"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "Y60E",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/3-6t-mini-excavators/",
+   "citation": "Yuchai Y60E Electric Excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie 3-6T Mini Excavators)",
+    "Poids operationnel": "5,950 kg"
+   },
+   "note": "Electrique a batterie."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC60",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/3-6t-mini-excavators/",
+   "citation": "Yuchai YC60 mini excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie 3-6T Mini Excavators)",
+    "Poids operationnel": "5,700 kg",
+    "Puissance moteur": "30.7/2200 35/2200 kW/rpm"
+   },
+   "note": "Poids contradictoire sur la page : 5,700 kg (fiche) vs 6,000 kg (liste)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC80",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/8-15t-small-excavators/",
+   "citation": "Yuchai YC80 small excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "small (categorie 8-15T Small Excavators)",
+    "Poids operationnel": "7800kg",
+    "Puissance moteur": "44.4/2100 / 42.4/2000 kW/rpm"
+   },
+   "note": "7800 kg publie alors que la categorie dit 8-15T."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC135",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/8-15t-small-excavators/",
+   "citation": "Yuchai YC135 excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "small (categorie 8-15T Small Excavators)",
+    "Poids operationnel": "13800 / 14580 (with dozer blade) kg",
+    "Puissance moteur": "90/2200 kW/rpm"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "Y90-2PB",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/8-15t-small-excavators/",
+   "citation": "Yuchai Y90-2PB",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "small (categorie 8-15T Small Excavators)",
+    "Poids operationnel": "9200kg",
+    "Puissance moteur": "53.7 kW / 2100 rpm"
+   },
+   "note": "Suffixe 2PB = fleche 2 pieces selon l'usage courant, non ecrit sur la page : Type de boom non rempli."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC215",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/20-50t-large-excavators/",
+   "citation": "Yuchai YC215 Midi Excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "large (categorie 20-50T Large Excavators)",
+    "Poids operationnel": "22300 kg",
+    "Puissance moteur": "140/2200 kW/rpm"
+   },
+   "note": "Une etude de cas du site le nomme « YC215-9 »."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC230",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/20-50t-large-excavators/",
+   "citation": "Yuchai YC230 excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "large (categorie 20-50T Large Excavators)",
+    "Poids operationnel": "23100 kg",
+    "Puissance moteur": "124/2050 kW/rpm"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC330",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/20-50t-large-excavators/",
+   "citation": "Yuchai YC330 excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "large (categorie 20-50T Large Excavators)",
+    "Poids operationnel": "31380kg",
+    "Puissance moteur": "169/2050 kW/rpm"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC380",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/20-50t-large-excavators/",
+   "citation": "Yuchai YC380 excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "large (categorie 20-50T Large Excavators)",
+    "Poids operationnel": "37300kg"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC390",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/20-50t-large-excavators/",
+   "citation": "Yuchai YC390 excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "large (categorie 20-50T Large Excavators)",
+    "Poids operationnel": "38700 kg",
+    "Puissance moteur": "232/1900 kW/rpm"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC485",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/20-50t-large-excavators/",
+   "citation": "Yuchai YC485 Hydraulic excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "large (categorie 20-50T Large Excavators)",
+    "Poids operationnel": "47000kg",
+    "Puissance moteur": "280/2100 kW/rpm"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC550",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/20-50t-large-excavators/",
+   "citation": "Yuchai YC550 excavator",
+   "specs_vues": {
+    "Type de traction": "chenille",
+    "Classe machine": "large (categorie 20-50T Large Excavators)",
+    "Poids operationnel": "51000 kg",
+    "Puissance moteur": "300/1800 kW/rpm"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC90W",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/wheel-excavator/",
+   "citation": "Yuchai YC90W wheel excavator",
+   "specs_vues": {
+    "Type de traction": "roues",
+    "Classe machine": "wheel excavator",
+    "Poids operationnel": "6840kg"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC160W",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/wheel-excavator/",
+   "citation": "YC160W Wheel excavator",
+   "specs_vues": {
+    "Type de traction": "roues",
+    "Classe machine": "wheel excavator",
+    "Poids operationnel": "14000kg"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC190W",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/wheel-excavator/",
+   "citation": "Yuchai YC190W wheel excavator",
+   "specs_vues": {
+    "Type de traction": "roues",
+    "Classe machine": "wheel excavator",
+    "Poids operationnel": "18770kg"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Yuchai",
+   "modele": "YC210W",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.yuchaicm.com/wheel-excavator/",
+   "citation": "Yuchai YC210W wheel excavator",
+   "specs_vues": {
+    "Type de traction": "roues",
+    "Classe machine": "wheel excavator",
+    "Poids operationnel": "21450kg"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sunward",
+   "modele": "SWE 18UF",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sunwardca.com/product-category/excavators/",
+   "citation": "SWE 18UF",
+   "specs_vues": {
+    "Puissance moteur": "13.4 kW / 18 HP",
+    "Poids operationnel": "1 880 kg / 4 145 lbs",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sunward",
+   "modele": "SWE 20F",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sunwardca.com/product-category/excavators/",
+   "citation": "SWE 20F",
+   "specs_vues": {
+    "Puissance moteur": "13.4 kW",
+    "Poids operationnel": "1 840 - 1 940 kg",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sunward",
+   "modele": "SWE 25UF",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sunwardca.com/product-category/excavators/",
+   "citation": "SWE 25UF",
+   "specs_vues": {
+    "Puissance moteur": "14.6 kW / 20 HP",
+    "Poids operationnel": "2 550 - 2 650 kg / 5 842 lbs.",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sunward",
+   "modele": "SWE 35UF",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sunwardca.com/product-category/excavators/",
+   "citation": "SWE 35UF",
+   "specs_vues": {
+    "Puissance moteur": "18.2 kW / 24.8 HP",
+    "Poids operationnel": "3 850 ‒ 3 750 kg / 8 490 lbs",
+    "Type de traction": "chenille"
+   },
+   "note": "Plage de poids incoherente sur la page (3 850 ‒ 3 750 kg)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sunward",
+   "modele": "SWE 50UF",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sunwardca.com/product-category/excavators/",
+   "citation": "SWE 50UF",
+   "specs_vues": {
+    "Puissance moteur": "29.7 kw",
+    "Poids operationnel": "5350 kg",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sunward",
+   "modele": "SWE 60UF",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sunwardca.com/product-category/excavators/",
+   "citation": "SWE 60UF",
+   "specs_vues": {
+    "Puissance moteur": "36.5 kW / 49 HP",
+    "Poids operationnel": "5 700 - 5 770 kg / 12 723 lbs",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sunward",
+   "modele": "SWE 90UF",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sunwardca.com/product-category/excavators/",
+   "citation": "SWE 90UF",
+   "specs_vues": {
+    "Puissance moteur": "46.2 kW / 62 HP",
+    "Poids operationnel": "8 750 – 8 900 kg / 19 290 lbs",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sunward",
+   "modele": "SWE 155F",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sunwardca.com/product-category/excavators/",
+   "citation": "SWE 155F",
+   "specs_vues": {
+    "Puissance moteur": "93 kW / 121 HP",
+    "Poids operationnel": "15 600 kg / 33 510 lbs",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sunward",
+   "modele": "SWE 155UF",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sunwardca.com/product-category/excavators/",
+   "citation": "SWE 155UF",
+   "specs_vues": {
+    "Puissance moteur": "93 kW",
+    "Poids operationnel": "15 600 kg",
+    "Type de traction": "chenille",
+    "Classe machine": "Medium EXCAVATOR (page d'accueil sunwardca.com)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sunward",
+   "modele": "SWE 155UF-2PB",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sunwardca.com/product-category/excavators/",
+   "citation": "SWE 155UF-2PB",
+   "specs_vues": {
+    "Puissance moteur": "93 kW",
+    "Poids operationnel": "15 600 kg",
+    "Type de traction": "chenille"
+   },
+   "note": "Suffixe 2PB : fleche 2 pieces probable, non ecrit sur la page."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sunward",
+   "modele": "SWE 215F",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sunwardca.com/product-category/excavators/",
+   "citation": "SWE 215F",
+   "specs_vues": {
+    "Puissance moteur": "129 kW",
+    "Poids operationnel": "21 800 kg",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Sunward",
+   "modele": "SWE 335F",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://sunwardca.com/product-category/excavators/",
+   "citation": "SWE 335F",
+   "specs_vues": {
+    "Puissance moteur": "209 kW",
+    "Poids operationnel": "33600 kg",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Zoomlion",
+   "modele": "ZE18GU",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.zoomlion-na.com/product/pro-detail-269.htm",
+   "citation": "ZE18GU — Excavator (zoomlion-na.com, Earthmoving > Excavator)",
+   "specs_vues": {
+    "Poids operationnel": "3968 (unite non indiquee)"
+   },
+   "note": "Fiche ouverte avec WebFetch."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Zoomlion",
+   "modele": "ZE27GU",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.zoomlion-na.com/product/pro-detail-270.htm",
+   "citation": "ZE27GU — Excavator (zoomlion-na.com, Earthmoving > Excavator)",
+   "specs_vues": {
+    "Poids operationnel": "5940 lb"
+   },
+   "note": "Liste des 10 modeles et poids lus sur le point AJAX officiel zoomlion-na.com/ext/ajax_pro.jsp (sCat=125, tCat=137) par curl, car WebFetch ne fait pas de POST ; fiche individuelle non ouverte avec WebFetch."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Zoomlion",
+   "modele": "ZE36GU",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.zoomlion-na.com/product/pro-detail-271.htm",
+   "citation": "ZE36GU — Excavator (zoomlion-na.com, Earthmoving > Excavator)",
+   "specs_vues": {
+    "Poids operationnel": "8338 lb"
+   },
+   "note": "Liste des 10 modeles et poids lus sur le point AJAX officiel zoomlion-na.com/ext/ajax_pro.jsp (sCat=125, tCat=137) par curl, car WebFetch ne fait pas de POST ; fiche individuelle non ouverte avec WebFetch."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Zoomlion",
+   "modele": "ZE55GU",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.zoomlion-na.com/product/pro-detail-366.htm",
+   "citation": "ZE55GU — Excavator (zoomlion-na.com, Earthmoving > Excavator)",
+   "specs_vues": {},
+   "note": "Fiche ouverte avec WebFetch."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Zoomlion",
+   "modele": "ZE75G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.zoomlion-na.com/product/pro-detail-272.htm",
+   "citation": "ZE75G — Excavator (zoomlion-na.com, Earthmoving > Excavator)",
+   "specs_vues": {
+    "Poids operationnel": "16534.7 lb"
+   },
+   "note": "Liste des 10 modeles et poids lus sur le point AJAX officiel zoomlion-na.com/ext/ajax_pro.jsp (sCat=125, tCat=137) par curl, car WebFetch ne fait pas de POST ; fiche individuelle non ouverte avec WebFetch."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Zoomlion",
+   "modele": "ZE135G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.zoomlion-na.com/product/pro-detail-273.htm",
+   "citation": "ZE135G — Excavator (zoomlion-na.com, Earthmoving > Excavator)",
+   "specs_vues": {
+    "Poids operationnel": "31746.6 lb"
+   },
+   "note": "Liste des 10 modeles et poids lus sur le point AJAX officiel zoomlion-na.com/ext/ajax_pro.jsp (sCat=125, tCat=137) par curl, car WebFetch ne fait pas de POST ; fiche individuelle non ouverte avec WebFetch."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Zoomlion",
+   "modele": "ZE210GLC",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.zoomlion-na.com/product/pro-detail-274.htm",
+   "citation": "ZE210GLC — Excavator (zoomlion-na.com, Earthmoving > Excavator)",
+   "specs_vues": {
+    "Poids operationnel": "50045 lb"
+   },
+   "note": "Liste des 10 modeles et poids lus sur le point AJAX officiel zoomlion-na.com/ext/ajax_pro.jsp (sCat=125, tCat=137) par curl, car WebFetch ne fait pas de POST ; fiche individuelle non ouverte avec WebFetch."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Zoomlion",
+   "modele": "ZE335G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.zoomlion-na.com/product/pro-detail-275.htm",
+   "citation": "ZE335G — Excavator (zoomlion-na.com, Earthmoving > Excavator)",
+   "specs_vues": {
+    "Poids operationnel": "73854.9 lb"
+   },
+   "note": "Liste des 10 modeles et poids lus sur le point AJAX officiel zoomlion-na.com/ext/ajax_pro.jsp (sCat=125, tCat=137) par curl, car WebFetch ne fait pas de POST ; fiche individuelle non ouverte avec WebFetch."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Zoomlion",
+   "modele": "ZE375G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.zoomlion-na.com/product/pro-detail-276.htm",
+   "citation": "ZE375G — Excavator (zoomlion-na.com, Earthmoving > Excavator)",
+   "specs_vues": {
+    "Poids operationnel": "82673.4 lb"
+   },
+   "note": "Liste des 10 modeles et poids lus sur le point AJAX officiel zoomlion-na.com/ext/ajax_pro.jsp (sCat=125, tCat=137) par curl, car WebFetch ne fait pas de POST ; fiche individuelle non ouverte avec WebFetch."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Zoomlion",
+   "modele": "ZE500G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.zoomlion-na.com/product/pro-detail-277.htm",
+   "citation": "ZE500G — Excavator (zoomlion-na.com, Earthmoving > Excavator)",
+   "specs_vues": {
+    "Poids operationnel": "112435.8 lb"
+   },
+   "note": "Liste des 10 modeles et poids lus sur le point AJAX officiel zoomlion-na.com/ext/ajax_pro.jsp (sCat=125, tCat=137) par curl, car WebFetch ne fait pas de POST ; fiche individuelle non ouverte avec WebFetch."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD9V5",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/mini-excavators/",
+   "citation": "HD9V5 Mini Excavator",
+   "specs_vues": {
+    "Puissance moteur": "9.9 HP",
+    "Poids operationnel": "2,400 LBS",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Mini Excavators)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD17V5",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/mini-excavators/",
+   "citation": "HD17V5 Mini Excavator",
+   "specs_vues": {
+    "Puissance moteur": "14.1 HP",
+    "Poids operationnel": "4,261 LBS",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Mini Excavators)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD25V5",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/mini-excavators/",
+   "citation": "HD25V5 Mini Excavator",
+   "specs_vues": {
+    "Puissance moteur": "23.6HP",
+    "Poids operationnel": "5,919 LBS",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Mini Excavators)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD30V5",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/mini-excavators/",
+   "citation": "HD30V5 Mini Excavator",
+   "specs_vues": {
+    "Puissance moteur": "23 HP",
+    "Poids operationnel": "7.084 LBS",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Mini Excavators)"
+   },
+   "note": "Poids publie « 7.084 LBS » (separateur ambigu)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD35N5",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/mini-excavators/",
+   "citation": "HD35N5 Mini Excavator",
+   "specs_vues": {
+    "Puissance moteur": "23HP",
+    "Poids operationnel": "7979 LBS",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Mini Excavators)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD35V5",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/mini-excavators/",
+   "citation": "HD35V5 Mini Excavator",
+   "specs_vues": {
+    "Puissance moteur": "23HP",
+    "Poids operationnel": "8,082 LBS",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Mini Excavators)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD50V5",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/mini-excavators/",
+   "citation": "HD50V5 Mini Excavator",
+   "specs_vues": {
+    "Puissance moteur": "43.5 HP",
+    "Poids operationnel": "10,830 LBS",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Mini Excavators)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD55N4",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/mini-excavators/",
+   "citation": "HD55N4 Mini Excavator",
+   "specs_vues": {
+    "Puissance moteur": "63.8 HP",
+    "Poids operationnel": "12,733 LBS",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Mini Excavators)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD60V5",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/mini-excavators/",
+   "citation": "HD60V5 Mini Excavator",
+   "specs_vues": {
+    "Puissance moteur": "43.5HP",
+    "Poids operationnel": "12,351LBS.",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Mini Excavators)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD85V5",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/mini-excavators/",
+   "citation": "HD85V5 Mini Excavator",
+   "specs_vues": {
+    "Puissance moteur": "57 HP",
+    "Poids operationnel": "19,595 LBS.",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Mini Excavators)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "9VXE",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/electric-mini-excavators/",
+   "citation": "9VXE Electric Mini Excavator",
+   "specs_vues": {
+    "Poids operationnel": "2,060 LBS",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Electric Mini Excavators)"
+   },
+   "note": "Electrique."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "9VXB",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/electric-mini-excavators/",
+   "citation": "9VXB Battery Mini Excavator",
+   "specs_vues": {
+    "Poids operationnel": "2,375 LBS",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Electric Mini Excavators)"
+   },
+   "note": "Electrique."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "17VXB",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/electric-mini-excavators/",
+   "citation": "17VXB Battery Mini Excavator",
+   "specs_vues": {
+    "Poids operationnel": "4,200LBS.",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Electric Mini Excavators)"
+   },
+   "note": "Electrique."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "17VXE",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/excavators/electric-mini-excavators/",
+   "citation": "17VXE Electric Mini Excavator",
+   "specs_vues": {
+    "Poids operationnel": "3,583 LBS",
+    "Type de traction": "chenille",
+    "Classe machine": "mini (categorie Electric Mini Excavators)"
+   },
+   "note": "Electrique."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD308US-7",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/large-excavators/",
+   "citation": "HD308US-7",
+   "specs_vues": {
+    "Puissance moteur": "54.7 HP",
+    "Poids operationnel": "19,750 lbs",
+    "Type de traction": "chenille",
+    "Classe machine": "large (categorie Large Excavators)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD512LC-7",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/large-excavators/",
+   "citation": "HD512LC-7",
+   "specs_vues": {
+    "Puissance moteur": "105HP",
+    "Poids operationnel": "28,429LBS.",
+    "Type de traction": "chenille",
+    "Classe machine": "large (categorie Large Excavators)"
+   },
+   "note": "Texte alternatif de l'image : « KATO HD512-7 Excavator »."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD514MR-7",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/large-excavators/",
+   "citation": "HD514MR-7",
+   "specs_vues": {
+    "Puissance moteur": "105 HP",
+    "Poids operationnel": "31,085 LBS",
+    "Type de traction": "chenille",
+    "Classe machine": "large (categorie Large Excavators)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Kato",
+   "modele": "HD823MR-7",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://katoces.com/product-category/large-excavators/",
+   "citation": "HD823MR-7",
+   "specs_vues": {
+    "Puissance moteur": "172 HP",
+    "Poids operationnel": "54,050 LBS",
+    "Type de traction": "chenille",
+    "Classe machine": "large (categorie Large Excavators)"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 3100 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/highway-speed-wheel-excavators.php",
+   "citation": "XL 3100 V",
+   "specs_vues": {
+    "Puissance moteur": "235 @ 2200 hp@rpm",
+    "Poids operationnel": "40,930 lb (18,566 kg)",
+    "Capacite max de levage": "7,870 lb (3,570 kg)",
+    "Type de traction": "roues (Highway Speed)"
+   },
+   "note": "Fleche TELESCOPIQUE (ni mono ni 2 parties), porteur routier."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 4100 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/highway-speed-wheel-excavators.php",
+   "citation": "XL 4100 V",
+   "specs_vues": {
+    "Puissance moteur": "335 @ 2300 hp@rpm",
+    "Poids operationnel": "49,684 lb (22,539 kg)",
+    "Capacite max de levage": "12,130 lb (5,390 kg)",
+    "Type de traction": "roues (Highway Speed)"
+   },
+   "note": "Fleche TELESCOPIQUE (ni mono ni 2 parties), porteur routier."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 5100 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/highway-speed-wheel-excavators.php",
+   "citation": "XL 5100 V",
+   "specs_vues": {
+    "Puissance moteur": "335 @ 2300 hp@rpm",
+    "Poids operationnel": "57,670 lb (26,159 kg)",
+    "Capacite max de levage": "13,213 lb (5,993 kg)",
+    "Type de traction": "roues (Highway Speed)"
+   },
+   "note": "Fleche TELESCOPIQUE (ni mono ni 2 parties), porteur routier."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XE 4100",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/highway-speed-wheel-excavators.php",
+   "citation": "XE 4100",
+   "specs_vues": {
+    "Puissance moteur": "235 @ 2200 hp@rpm",
+    "Poids operationnel": "44,900 lb (20,366 kg)",
+    "Capacite max de levage": "9,445 lb (4,285 kg)",
+    "Type de traction": "roues (Highway Speed)"
+   },
+   "note": "Fleche TELESCOPIQUE (ni mono ni 2 parties), porteur routier."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "D172",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/highway-speed-wheel-excavators.php",
+   "citation": "D172",
+   "specs_vues": {
+    "Puissance moteur": "300 @ 2600 hp@rpm",
+    "Poids operationnel": "32,200 lb (14,600 kg)",
+    "Capacite max de levage": "5,490 lb (2,400 kg)",
+    "Type de traction": "roues (Highway Speed)"
+   },
+   "note": "Fleche TELESCOPIQUE (ni mono ni 2 parties), porteur routier. Serie Discovery."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "D174",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/highway-speed-wheel-excavators.php",
+   "citation": "D174",
+   "specs_vues": {
+    "Puissance moteur": "300 @ 2600 hp@rpm",
+    "Poids operationnel": "34,500 lb (15,650 kg)",
+    "Capacite max de levage": "5,490 lb (2,400 kg)",
+    "Type de traction": "roues (Highway Speed)"
+   },
+   "note": "Fleche TELESCOPIQUE (ni mono ni 2 parties), porteur routier. Serie Discovery."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 3300 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/wheeled.php",
+   "citation": "XL 3300 V",
+   "specs_vues": {
+    "Puissance moteur": "172/2,000 HP@RPM",
+    "Poids operationnel": "39,294 lb (17,823 kg)",
+    "Capacite max de levage": "8,150 lb (3,695 kg)",
+    "Type de traction": "roues (Rough Terrain Wheeled)"
+   },
+   "note": "Fleche telescopique."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 4300 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/wheeled.php",
+   "citation": "XL 4300 V",
+   "specs_vues": {
+    "Puissance moteur": "173/2,200 HP@RPM",
+    "Poids operationnel": "43,580 lb (19,768 kg)",
+    "Capacite max de levage": "12,540 lb (5,690 kg)",
+    "Type de traction": "roues (Rough Terrain Wheeled)"
+   },
+   "note": "Fleche telescopique."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 5300 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/wheeled.php",
+   "citation": "XL 5300 V",
+   "specs_vues": {
+    "Puissance moteur": "173/2,200 HP@RPM",
+    "Poids operationnel": "51,216 lb (23,231 kg)",
+    "Capacite max de levage": "13,764 lb (6,243 kg)",
+    "Type de traction": "roues (Rough Terrain Wheeled)"
+   },
+   "note": "Fleche telescopique."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 3200 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/crawlers.php",
+   "citation": "XL 3200 V",
+   "specs_vues": {
+    "Puissance moteur": "172 / 2,000 HP@RPM",
+    "Poids operationnel": "39,240 lb (17,799 kg)",
+    "Capacite max de levage": "8,200 lb (3,720 kg)",
+    "Type de traction": "chenille"
+   },
+   "note": "Fleche telescopique."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 4200 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/crawlers.php",
+   "citation": "XL 4200 V",
+   "specs_vues": {
+    "Puissance moteur": "173 / 2,200 HP@RPM",
+    "Poids operationnel": "46,862 lb (21,256 kg)",
+    "Capacite max de levage": "12,590 lb (5,710 kg)",
+    "Type de traction": "chenille"
+   },
+   "note": "Fleche telescopique."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 5200 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/crawlers.php",
+   "citation": "XL 5200 V",
+   "specs_vues": {
+    "Puissance moteur": "173 / 2,200 HP@RPM",
+    "Poids operationnel": "54,452 lb (24,699 kg)",
+    "Capacite max de levage": "13,764 lb (6,243 kg)",
+    "Type de traction": "chenille"
+   },
+   "note": "Fleche telescopique."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 3320 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/mining.php",
+   "citation": "XL 3320 V",
+   "specs_vues": {
+    "Puissance moteur": "172/2000 HP@RPM",
+    "Poids operationnel": "42,294 lb (19,184 kg)",
+    "Type de traction": "roues"
+   },
+   "note": "Ecailleuse de mine (Mine Scaler) sur base Gradall telescopique — a trancher : excavatrice ou hors perimetre."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 4320 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/mining.php",
+   "citation": "XL 4320 V",
+   "specs_vues": {
+    "Puissance moteur": "173/2200 HP@RPM",
+    "Poids operationnel": "46,580 lb (21,128 kg)",
+    "Type de traction": "roues"
+   },
+   "note": "Ecailleuse de mine (Mine Scaler) sur base Gradall telescopique — a trancher : excavatrice ou hors perimetre."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 5320 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/mining.php",
+   "citation": "XL 5320 V",
+   "specs_vues": {
+    "Puissance moteur": "173/2200 HP@RPM",
+    "Poids operationnel": "55,926 lb (25,368 kg)",
+    "Type de traction": "roues"
+   },
+   "note": "Ecailleuse de mine (Mine Scaler) sur base Gradall telescopique — a trancher : excavatrice ou hors perimetre."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 7320 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/mining.php",
+   "citation": "XL 7320 V",
+   "specs_vues": {
+    "Puissance moteur": "215/2200 HP@RPM",
+    "Poids operationnel": "77,500 lb (35,153 kg)",
+    "Type de traction": "roues"
+   },
+   "note": "Ecailleuse de mine (Mine Scaler) sur base Gradall telescopique — a trancher : excavatrice ou hors perimetre."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 3220 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/mining.php",
+   "citation": "XL 3220 V",
+   "specs_vues": {
+    "Puissance moteur": "172/2000 HP@RPM",
+    "Poids operationnel": "44,327 lb (20,106 kg)",
+    "Type de traction": "chenille"
+   },
+   "note": "Ecailleuse de mine (Mine Scaler) sur base Gradall telescopique — a trancher : excavatrice ou hors perimetre."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 4220 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/mining.php",
+   "citation": "XL 4220 V",
+   "specs_vues": {
+    "Puissance moteur": "173/2200 HP@RPM",
+    "Poids operationnel": "48,862 lb (22,163 kg)",
+    "Type de traction": "chenille"
+   },
+   "note": "Ecailleuse de mine (Mine Scaler) sur base Gradall telescopique — a trancher : excavatrice ou hors perimetre."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Gradall",
+   "modele": "XL 5220 V",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.gradall.com/products/mining.php",
+   "citation": "XL 5220 V",
+   "specs_vues": {
+    "Puissance moteur": "173/2200 HP@RPM",
+    "Poids operationnel": "59,162 lb (26,835 kg)",
+    "Type de traction": "chenille"
+   },
+   "note": "Ecailleuse de mine (Mine Scaler) sur base Gradall telescopique — a trancher : excavatrice ou hors perimetre."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Hydrema",
+   "modele": "MX14G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.hydrema.com/en-us/machines/excavators/",
+   "citation": "MX14G — « Cummins B 4.5 L Stage V Engine »",
+   "specs_vues": {},
+   "note": "Page US : aucun poids ni puissance publies. Serie MX = pelles sur pneus (source de recherche ; non ecrit dans l'extrait lu)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Hydrema",
+   "modele": "MX16G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.hydrema.com/en-us/machines/excavators/",
+   "citation": "MX16G — « Cummins B 4.5 L Stage V Engine »",
+   "specs_vues": {},
+   "note": "Page US : aucun poids ni puissance publies. Serie MX = pelles sur pneus (source de recherche ; non ecrit dans l'extrait lu)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Hydrema",
+   "modele": "MX17G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.hydrema.com/en-us/machines/excavators/",
+   "citation": "MX17G — « Cummins B 4.5 L Stage V Engine »",
+   "specs_vues": {},
+   "note": "Page US : aucun poids ni puissance publies. Serie MX = pelles sur pneus (source de recherche ; non ecrit dans l'extrait lu)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Hydrema",
+   "modele": "MX18G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.hydrema.com/en-us/machines/excavators/",
+   "citation": "MX18G — « Cummins B 4.5 L Stage V Engine »",
+   "specs_vues": {},
+   "note": "Page US : aucun poids ni puissance publies. Serie MX = pelles sur pneus (source de recherche ; non ecrit dans l'extrait lu)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Hydrema",
+   "modele": "MX20G",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.hydrema.com/en-us/machines/excavators/",
+   "citation": "MX20G — « Cummins B 4.5 L Stage V Engine »",
+   "specs_vues": {},
+   "note": "Page US : aucun poids ni puissance publies. Serie MX = pelles sur pneus (source de recherche ; non ecrit dans l'extrait lu)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "12ZT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 12ZT",
+   "specs_vues": {
+    "Puissance moteur": "8,8 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator"
+   },
+   "note": "Poids publie = « transport weight » 1.200 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "14SR",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 14SR",
+   "specs_vues": {
+    "Puissance moteur": "8,8 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator"
+   },
+   "note": "Poids publie = « transport weight » 1.255 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "15X",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Electric Mini Excavator 15X 100% Electric",
+   "specs_vues": {
+    "Puissance moteur": "11,0 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator"
+   },
+   "note": "Poids publie = « transport weight » 1.315 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "15ZT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 15ZT",
+   "specs_vues": {
+    "Puissance moteur": "12 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator"
+   },
+   "note": "Poids publie = « transport weight » 1.580 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "18ZT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 18ZT",
+   "specs_vues": {
+    "Puissance moteur": "12 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator"
+   },
+   "note": "Poids publie = « transport weight » 1.720 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "19ZT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 19ZT",
+   "specs_vues": {
+    "Puissance moteur": "13,7 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator"
+   },
+   "note": "Poids publie = « transport weight » 1.770 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "19TR",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 19TR",
+   "specs_vues": {
+    "Puissance moteur": "13,7 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator",
+    "Type de boom": "2 parties (« Two pieces »)"
+   },
+   "note": "Poids publie = « transport weight » 1.900 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "22SR",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 22SR",
+   "specs_vues": {
+    "Puissance moteur": "15,4 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator"
+   },
+   "note": "Poids publie = « transport weight » 2.090 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "25X",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Electric Mini Excavator 25X 100% Electric",
+   "specs_vues": {
+    "Puissance moteur": "23 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator"
+   },
+   "note": "Poids publie = « transport weight » 2.290 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "25ZT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 25ZT",
+   "specs_vues": {
+    "Puissance moteur": "13,7 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator"
+   },
+   "note": "Poids publie = « transport weight » 2.450 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "25TR",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 25TR",
+   "specs_vues": {
+    "Puissance moteur": "15.4 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator",
+    "Type de boom": "triple (« Triple boom »)"
+   },
+   "note": "Poids publie = « transport weight » 2.450 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "30ZT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 30ZT",
+   "specs_vues": {
+    "Puissance moteur": "18,2 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator"
+   },
+   "note": "Poids publie = « transport weight » 3.240 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "35ZT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 35ZT",
+   "specs_vues": {
+    "Puissance moteur": "18,2 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator"
+   },
+   "note": "Poids publie = « transport weight » 3.480 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "38ZT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 38ZT",
+   "specs_vues": {
+    "Puissance moteur": "18,2 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator"
+   },
+   "note": "Poids publie = « transport weight » 3.910 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "42ZT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 42ZT",
+   "specs_vues": {
+    "Puissance moteur": "32,3 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator"
+   },
+   "note": "Poids publie = « transport weight » 4.050 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "45TR",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Mini Excavator 45TR",
+   "specs_vues": {
+    "Puissance moteur": "32,3 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Mini Excavator",
+    "Type de boom": "triple (« Triple boom »)"
+   },
+   "note": "Poids publie = « transport weight » 4.450 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "50ZT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Medium Size Excavator 50ZT",
+   "specs_vues": {
+    "Puissance moteur": "42,6 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Medium Size Excavator"
+   },
+   "note": "Poids publie = « transport weight » 4.800 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "55TR",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Medium Size Excavator 55TR",
+   "specs_vues": {
+    "Puissance moteur": "42,6 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Medium Size Excavator",
+    "Type de boom": "triple (« Triple boom »)"
+   },
+   "note": "Poids publie = « transport weight » 5.250 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "60ZT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Medium Size Excavator 60ZT",
+   "specs_vues": {
+    "Puissance moteur": "44,3 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Medium Size Excavator"
+   },
+   "note": "Poids publie = « transport weight » 5.740 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "65TR",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Medium Size Excavator 65TR",
+   "specs_vues": {
+    "Puissance moteur": "44,3 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Medium Size Excavator",
+    "Type de boom": "3 parties (« Three pieces »)"
+   },
+   "note": "Poids publie = « transport weight » 6.290 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "75ZT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Medium Size Excavator 75ZT",
+   "specs_vues": {
+    "Puissance moteur": "44,3 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Medium Size Excavator"
+   },
+   "note": "Poids publie = « transport weight » 7.020 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "75TR",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Medium Size Excavator 75TR",
+   "specs_vues": {
+    "Puissance moteur": "44,3 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Medium Size Excavator",
+    "Type de boom": "triple articulee"
+   },
+   "note": "Poids publie = « transport weight » 7.310 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "85SB",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Medium Size Excavator 85SB",
+   "specs_vues": {
+    "Puissance moteur": "53,7 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Medium Size Excavator"
+   },
+   "note": "Poids publie = « transport weight » 8.830 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "90ZT",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Medium Size Excavator 90ZT",
+   "specs_vues": {
+    "Puissance moteur": "53,7 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Medium Size Excavator"
+   },
+   "note": "Poids publie = « transport weight » 9.210 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "95UR",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Medium Size Excavator 95UR",
+   "specs_vues": {
+    "Puissance moteur": "53,7 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Medium Size Excavator",
+    "Type de boom": "« Off-set boom »"
+   },
+   "note": "Poids publie = « transport weight » 9.100 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "100TR",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Medium Size Excavator 100TR",
+   "specs_vues": {
+    "Puissance moteur": "53,7 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Medium Size Excavator",
+    "Type de boom": "triple articulee"
+   },
+   "note": "Poids publie = « transport weight » 10.080 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Eurocomach",
+   "modele": "100STR",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://eurocomach.sampierana.com/en/earthmoving-machines/mini-excavators/",
+   "citation": "Excavator 100STR",
+   "specs_vues": {
+    "Puissance moteur": "53,3 kW",
+    "Type de traction": "chenille",
+    "Classe machine": "Excavator",
+    "Type de boom": "2 parties (« Two pieces, no swing »)",
+    "Swing boom": "non"
+   },
+   "note": "Poids publie = « transport weight » 9.780 Kg (pas un poids operationnel). La page contredit parfois ce poids dans son texte descriptif."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R06",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/mini-excavator/",
+   "citation": "R06 Mini Excavator",
+   "specs_vues": {
+    "Poids operationnel": "747 kg",
+    "Puissance moteur": "8.2 kW (« Maximum power »)",
+    "Type de traction": "chenille"
+   },
+   "note": "Menu du site : suffixes ECO/PRO (ex. « R13 PRO »)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R10",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/mini-excavator/",
+   "citation": "Mini Excavator R10",
+   "specs_vues": {
+    "Poids operationnel": "978 kg",
+    "Puissance moteur": "8.2 kW (« Maximum power »)",
+    "Type de traction": "chenille"
+   },
+   "note": "Menu du site : suffixes ECO/PRO (ex. « R13 PRO »)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R13",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/mini-excavator/",
+   "citation": "Mini Excavator R13",
+   "specs_vues": {
+    "Poids operationnel": "1320 kg",
+    "Puissance moteur": "10.2 kW (« Maximum power »)",
+    "Type de traction": "chenille"
+   },
+   "note": "Menu du site : suffixes ECO/PRO (ex. « R13 PRO »)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R15",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/mini-excavator/",
+   "citation": "Mini Excavator R15",
+   "specs_vues": {
+    "Poids operationnel": "1445 kg",
+    "Puissance moteur": "10.2 kW (« Maximum power »)",
+    "Type de traction": "chenille"
+   },
+   "note": "Menu du site : suffixes ECO/PRO (ex. « R13 PRO »)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R18",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/mini-excavator/",
+   "citation": "Mini Excavator R18",
+   "specs_vues": {
+    "Poids operationnel": "1848 kg",
+    "Puissance moteur": "11.8 kW (« Maximum power »)",
+    "Type de traction": "chenille"
+   },
+   "note": "Menu du site : suffixes ECO/PRO (ex. « R13 PRO »)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R22",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/mini-excavator/",
+   "citation": "Mini Excavator R22",
+   "specs_vues": {
+    "Poids operationnel": "2439 kg",
+    "Puissance moteur": "17.1 kW (« Maximum power »)",
+    "Type de traction": "chenille"
+   },
+   "note": "Menu du site : suffixes ECO/PRO (ex. « R13 PRO »)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R32",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/mini-excavator/",
+   "citation": "Mini Excavator R32",
+   "specs_vues": {
+    "Poids operationnel": "3219 kg",
+    "Puissance moteur": "17.1 kW (« Maximum power »)",
+    "Type de traction": "chenille"
+   },
+   "note": "Menu du site : suffixes ECO/PRO (ex. « R13 PRO »)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R57",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/mini-excavator/",
+   "citation": "R57 Small excavator",
+   "specs_vues": {
+    "Poids operationnel": "5775 kg",
+    "Puissance moteur": "35.5 kW (« Maximum power »)",
+    "Type de traction": "chenille"
+   },
+   "note": "Menu du site : suffixes ECO/PRO (ex. « R13 PRO »)."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R60",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/large-excavator/",
+   "citation": "R60 Small Excavator",
+   "specs_vues": {
+    "Poids operationnel": "6000kg",
+    "Puissance moteur": "Output Power: 36.2/51.7/51.5kw",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R82",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/large-excavator/",
+   "citation": "R82 Small Excavator",
+   "specs_vues": {
+    "Poids operationnel": "8275 kg",
+    "Puissance moteur": "Maximum power: 36.2 kW",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R90",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/large-excavator/",
+   "citation": "R90 Small Excavator",
+   "specs_vues": {
+    "Poids operationnel": "8200kg",
+    "Puissance moteur": "Output Power: 45/2100KW/rpm",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R150",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/large-excavator/",
+   "citation": "R150 Large Excavator",
+   "specs_vues": {
+    "Poids operationnel": "15000kg",
+    "Puissance moteur": "Output Power: 75/1900kw",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R230",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/large-excavator/",
+   "citation": "R230 Large Excavator",
+   "specs_vues": {
+    "Poids operationnel": "21500kg",
+    "Puissance moteur": "Output Power: 135/1950kw/rpm",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R320",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/large-excavator/",
+   "citation": "R320 Large Excavator",
+   "specs_vues": {
+    "Poids operationnel": "29600kg",
+    "Puissance moteur": "Output Power: 190/1900kw/rpm",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R420",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/large-excavator/",
+   "citation": "R420 Large Excavator",
+   "specs_vues": {
+    "Poids operationnel": "40000kg",
+    "Puissance moteur": "Output Power: 212kW/1800rpm",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R520",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://rippa.com/products/large-excavator/page/2/",
+   "citation": "R520 Large Excavator",
+   "specs_vues": {
+    "Poids operationnel": "50800kg",
+    "Puissance moteur": "300kW/1800rpm",
+    "Type de traction": "chenille"
+   },
+   "note": ""
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R319",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.rippa.com/?p=13061",
+   "citation": "OEM line: R319, R327, R322L, R330, R350",
+   "specs_vues": {},
+   "note": "Ligne OEM (vendue sous la marque d'un revendeur) ; aucun spec sur la page."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R327",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.rippa.com/?p=13061",
+   "citation": "OEM line: R319, R327, R322L, R330, R350",
+   "specs_vues": {},
+   "note": "Ligne OEM (vendue sous la marque d'un revendeur) ; aucun spec sur la page."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R322L",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.rippa.com/?p=13061",
+   "citation": "OEM line: R319, R327, R322L, R330, R350",
+   "specs_vues": {},
+   "note": "Ligne OEM (vendue sous la marque d'un revendeur) ; aucun spec sur la page."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R330",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.rippa.com/?p=13061",
+   "citation": "OEM line: R319, R327, R322L, R330, R350",
+   "specs_vues": {},
+   "note": "Ligne OEM (vendue sous la marque d'un revendeur) ; aucun spec sur la page."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Rippa",
+   "modele": "R350",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.rippa.com/?p=13061",
+   "citation": "OEM line: R319, R327, R322L, R330, R350",
+   "specs_vues": {},
+   "note": "Ligne OEM (vendue sous la marque d'un revendeur) ; aucun spec sur la page."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "AGT Industrial",
+   "modele": "AGT-H15R",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.agtequipment.com/",
+   "citation": "1 ton, 13.5HP RATO Mini Excavator w/ pilot control system | AGT-H15R.",
+   "specs_vues": {
+    "Puissance moteur": "13.5HP",
+    "Type de traction": "chenille"
+   },
+   "note": "Vu sur la page d'accueil seulement (collection en HTTP 429) : liste possiblement incomplete. Le tonnage du titre est nominal."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "AGT Industrial",
+   "modele": "KX12-CDB",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.agtequipment.com/",
+   "citation": "1 Ton, B&S Engine Mini Small Excavator w/ Retractable Tracks & Hydraulic Thumb | KX12-CDB.",
+   "specs_vues": {
+    "Type de traction": "chenille"
+   },
+   "note": "Vu sur la page d'accueil seulement (collection en HTTP 429) : liste possiblement incomplete. Le tonnage du titre est nominal."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "AGT Industrial",
+   "modele": "AGT-L12",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.agtequipment.com/",
+   "citation": "1 Ton, B&S Engine Mini Excavator | AGT-L12.",
+   "specs_vues": {
+    "Type de traction": "chenille"
+   },
+   "note": "Vu sur la page d'accueil seulement (collection en HTTP 429) : liste possiblement incomplete. Le tonnage du titre est nominal."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "AGT Industrial",
+   "modele": "AGT-NT18",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.agtequipment.com/",
+   "citation": "1.4 ton, Kubota Diesel Engine Mini & Small Excavator w/ Side Swing Boom | AGT-NT18.",
+   "specs_vues": {
+    "Swing boom": "oui",
+    "Type de traction": "chenille"
+   },
+   "note": "Vu sur la page d'accueil seulement (collection en HTTP 429) : liste possiblement incomplete. Le tonnage du titre est nominal."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "AGT Industrial",
+   "modele": "CFG-45UF",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.agtequipment.com/",
+   "citation": "UPGRADED 4 Ton Excavator W/ Kubota Diesel, AC Cab, and Hydraulic Thumb | CFG-45UF",
+   "specs_vues": {
+    "Type de traction": "chenille"
+   },
+   "note": "Vu sur la page d'accueil seulement (collection en HTTP 429) : liste possiblement incomplete. Le tonnage du titre est nominal."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "AGT Industrial",
+   "modele": "MX15RX",
+   "statut": "vu",
+   "annees": [
+    2025,
+    2026
+   ],
+   "annee_lancement": null,
+   "url": "https://www.agtequipment.com/",
+   "citation": "1 Ton, RATO Engine Mini Excavator | MX15RX.",
+   "specs_vues": {
+    "Type de traction": "chenille"
+   },
+   "note": "Vu sur la page d'accueil seulement (collection en HTTP 429) : liste possiblement incomplete. Le tonnage du titre est nominal."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "AGT Industrial",
+   "modele": "AGT-QH12",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.agtequipment.com/products/agt-qh12-mini-excavator-1-ton-bs-engine",
+   "citation": "titre de resultat de recherche « agt qh12 mini excavator 1 ton bs engine »",
+   "specs_vues": {},
+   "note": "Page officielle non ouverte (429). Selon un resume de recherche, remplace par le DM 12X-C."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "SDLG",
+   "modele": "E660H",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.sdlg.com/product/1088",
+   "citation": "titre de resultat de recherche « Excavator E660H » / annonce",
+   "specs_vues": {},
+   "note": "sdlg.com refuse WebFetch (certificat TLS). Gamme SDLG complete NON listee."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "SDLG",
+   "modele": "E6150F",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://sdlg.com/product/642",
+   "citation": "titre de resultat de recherche « Excavator E6150F » / annonce",
+   "specs_vues": {},
+   "note": "sdlg.com refuse WebFetch (certificat TLS). Gamme SDLG complete NON listee."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "SDLG",
+   "modele": "E6210H",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.sdlg.com/product/1090",
+   "citation": "titre de resultat de recherche « Excavator E6210H » / annonce",
+   "specs_vues": {},
+   "note": "sdlg.com refuse WebFetch (certificat TLS). Gamme SDLG complete NON listee."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "SDLG",
+   "modele": "ER655H",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.machinerytrader.com/listing/for-sale/256106059/2026-sdlg-er655h-crawler-excavators",
+   "citation": "titre de resultat de recherche « Excavator ER655H » / annonce",
+   "specs_vues": {},
+   "note": "sdlg.com refuse WebFetch (certificat TLS). Gamme SDLG complete NON listee."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Lonking",
+   "modele": "CDM6010",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://community.b-china.cn/en/exhibition/info/7342",
+   "citation": "liste exposant bauma China 2024 (resume de recherche, page non ouverte)",
+   "specs_vues": {},
+   "note": "Site officiel Lonking introuvable."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Lonking",
+   "modele": "CDM6016",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://community.b-china.cn/en/exhibition/info/7342",
+   "citation": "liste exposant bauma China 2024 (resume de recherche, page non ouverte)",
+   "specs_vues": {},
+   "note": "Site officiel Lonking introuvable."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Lonking",
+   "modele": "CDM6020",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://community.b-china.cn/en/exhibition/info/7342",
+   "citation": "liste exposant bauma China 2024 (resume de recherche, page non ouverte)",
+   "specs_vues": {},
+   "note": "Site officiel Lonking introuvable."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Lonking",
+   "modele": "CDM6060",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://community.b-china.cn/en/exhibition/info/7342",
+   "citation": "liste exposant bauma China 2024 (resume de recherche, page non ouverte)",
+   "specs_vues": {},
+   "note": "Site officiel Lonking introuvable."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Lonking",
+   "modele": "CDM6225",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://community.b-china.cn/en/exhibition/info/7342",
+   "citation": "liste exposant bauma China 2024 (resume de recherche, page non ouverte)",
+   "specs_vues": {},
+   "note": "Site officiel Lonking introuvable."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Lonking",
+   "modele": "CDM6336",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://community.b-china.cn/en/exhibition/info/7342",
+   "citation": "liste exposant bauma China 2024 (resume de recherche, page non ouverte)",
+   "specs_vues": {},
+   "note": "Site officiel Lonking introuvable."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Lonking",
+   "modele": "CDM6490",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://community.b-china.cn/en/exhibition/info/7342",
+   "citation": "liste exposant bauma China 2024 (resume de recherche, page non ouverte)",
+   "specs_vues": {},
+   "note": "Site officiel Lonking introuvable."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Lonking",
+   "modele": "CDM6135",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.machinerytrader.com/listing/for-sale/255824643/2026-lonking-cdm6135-crawler-excavators",
+   "citation": "annonce « 2026 lonking cdm6135 crawler excavators »",
+   "specs_vues": {},
+   "note": "Annonce de revendeur, non ouverte."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Lonking",
+   "modele": "LG6225E",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.tractorhouse.com/listing/for-sale/255816551/2026-lonking-lg6225e-crawler-excavators",
+   "citation": "annonce « 2026 lonking lg6225e crawler excavators »",
+   "specs_vues": {},
+   "note": "Annonce de revendeur, non ouverte."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Shantui",
+   "modele": "SE130",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://pdf.directindustry.com/pdf/shandong-shantui-construction-machinery-imp-exp-co/excavator/57420-137403.html",
+   "citation": "catalogue DirectIndustry non date (resume de recherche)",
+   "specs_vues": {},
+   "note": "Site officiel non trouve."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Shantui",
+   "modele": "SE210",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://pdf.directindustry.com/pdf/shandong-shantui-construction-machinery-imp-exp-co/excavator/57420-137403.html",
+   "citation": "catalogue DirectIndustry non date (resume de recherche)",
+   "specs_vues": {},
+   "note": "Site officiel non trouve."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Shantui",
+   "modele": "SE240",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://pdf.directindustry.com/pdf/shandong-shantui-construction-machinery-imp-exp-co/excavator/57420-137403.html",
+   "citation": "catalogue DirectIndustry non date (resume de recherche)",
+   "specs_vues": {},
+   "note": "Site officiel non trouve."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Shantui",
+   "modele": "SE270",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://pdf.directindustry.com/pdf/shandong-shantui-construction-machinery-imp-exp-co/excavator/57420-137403.html",
+   "citation": "catalogue DirectIndustry non date (resume de recherche)",
+   "specs_vues": {},
+   "note": "Site officiel non trouve."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Airman",
+   "modele": "AX10u",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://pdf.directindustry.com/pdf/airman-hokuetsu-industries-co-ltd/mini-excavator-ax27u-ax30u-ax35u-ax40u-ax50u/40286-83370.html",
+   "citation": "titres de catalogues DirectIndustry « Mini Excavator AX... » (resume de recherche)",
+   "specs_vues": {},
+   "note": "airman.co.jp : ECONNREFUSED. Gamme actuelle non confirmee."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Airman",
+   "modele": "AX17u",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://pdf.directindustry.com/pdf/airman-hokuetsu-industries-co-ltd/mini-excavator-ax27u-ax30u-ax35u-ax40u-ax50u/40286-83370.html",
+   "citation": "titres de catalogues DirectIndustry « Mini Excavator AX... » (resume de recherche)",
+   "specs_vues": {},
+   "note": "airman.co.jp : ECONNREFUSED. Gamme actuelle non confirmee."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Airman",
+   "modele": "AX22u",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://pdf.directindustry.com/pdf/airman-hokuetsu-industries-co-ltd/mini-excavator-ax27u-ax30u-ax35u-ax40u-ax50u/40286-83370.html",
+   "citation": "titres de catalogues DirectIndustry « Mini Excavator AX... » (resume de recherche)",
+   "specs_vues": {},
+   "note": "airman.co.jp : ECONNREFUSED. Gamme actuelle non confirmee."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Airman",
+   "modele": "AX27u",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://pdf.directindustry.com/pdf/airman-hokuetsu-industries-co-ltd/mini-excavator-ax27u-ax30u-ax35u-ax40u-ax50u/40286-83370.html",
+   "citation": "titres de catalogues DirectIndustry « Mini Excavator AX... » (resume de recherche)",
+   "specs_vues": {},
+   "note": "airman.co.jp : ECONNREFUSED. Gamme actuelle non confirmee."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Airman",
+   "modele": "AX30u",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://pdf.directindustry.com/pdf/airman-hokuetsu-industries-co-ltd/mini-excavator-ax27u-ax30u-ax35u-ax40u-ax50u/40286-83370.html",
+   "citation": "titres de catalogues DirectIndustry « Mini Excavator AX... » (resume de recherche)",
+   "specs_vues": {},
+   "note": "airman.co.jp : ECONNREFUSED. Gamme actuelle non confirmee."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Airman",
+   "modele": "AX35u",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://pdf.directindustry.com/pdf/airman-hokuetsu-industries-co-ltd/mini-excavator-ax27u-ax30u-ax35u-ax40u-ax50u/40286-83370.html",
+   "citation": "titres de catalogues DirectIndustry « Mini Excavator AX... » (resume de recherche)",
+   "specs_vues": {},
+   "note": "airman.co.jp : ECONNREFUSED. Gamme actuelle non confirmee."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Airman",
+   "modele": "AX40u",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://pdf.directindustry.com/pdf/airman-hokuetsu-industries-co-ltd/mini-excavator-ax27u-ax30u-ax35u-ax40u-ax50u/40286-83370.html",
+   "citation": "titres de catalogues DirectIndustry « Mini Excavator AX... » (resume de recherche)",
+   "specs_vues": {},
+   "note": "airman.co.jp : ECONNREFUSED. Gamme actuelle non confirmee."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "Airman",
+   "modele": "AX50u",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://pdf.directindustry.com/pdf/airman-hokuetsu-industries-co-ltd/mini-excavator-ax27u-ax30u-ax35u-ax40u-ax50u/40286-83370.html",
+   "citation": "titres de catalogues DirectIndustry « Mini Excavator AX... » (resume de recherche)",
+   "specs_vues": {},
+   "note": "airman.co.jp : ECONNREFUSED. Gamme actuelle non confirmee."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "MIVA",
+   "modele": "VA13C",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.tractorhouse.com/listings/for-sale/miva/va13c/mini-excavators/1033",
+   "citation": "annonces de revendeurs / encans (resume de recherche)",
+   "specs_vues": {},
+   "note": "Aucun site fabricant trouve."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "MIVA",
+   "modele": "VA15",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.tractorhouse.com/listings/for-sale/miva/va13c/mini-excavators/1033",
+   "citation": "annonces de revendeurs / encans (resume de recherche)",
+   "specs_vues": {},
+   "note": "Aucun site fabricant trouve."
+  },
+  {
+   "type": "Excavatrice",
+   "marque": "MIVA",
+   "modele": "VA30",
+   "statut": "non_verifiable",
+   "annees": [],
+   "annee_lancement": null,
+   "url": "https://www.tractorhouse.com/listings/for-sale/miva/va13c/mini-excavators/1033",
+   "citation": "annonces de revendeurs / encans (resume de recherche)",
+   "specs_vues": {},
+   "note": "Aucun site fabricant trouve."
+  }
+ ],
+ "marques_considerees_presentes": [
+  "Bobcat",
+  "Case",
+  "Caterpillar",
+  "Develon (Doosan) — inclut l'ancien parc Daewoo",
+  "Hitachi",
+  "Hyundai",
+  "JCB",
+  "John Deere",
+  "Kobelco",
+  "Komatsu",
+  "Kubota",
+  "Liebherr",
+  "Link-Belt (Sumitomo)",
+  "LiuGong",
+  "Mecalac",
+  "New Holland",
+  "SANY",
+  "Takeuchi",
+  "Volvo CE",
+  "Wacker Neuson",
+  "XCMG",
+  "Yanmar",
+  "TMG Industrial",
+  "Hidromek"
+ ],
+ "limites": "Recensement non exhaustif pour les mini-pelles chinoises vendues en ligne (EGN, Landhero, Bisonte, Kingway non recherchees). Menzi Muck, Badger (Hydro-Scopic, parc ancien) et Terex Fuchs non traites."
+}
