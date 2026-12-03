@@ -262,7 +262,42 @@
     comboSur('f-fab', 'Tous les fabricants — tapez pour filtrer|All manufacturers — type to filter', true, 'fab');
     comboSur('f-modele', 'Tous les modèles — tapez pour filtrer|All models — type to filter', true, 'modele');
     comboSur('e-fab', '— Choisir ou taper —|— Choose or type —', false, 'fab');
-    comboSur('e-modele', '— Choisir ou taper —|— Choose or type —', false, 'modele');
+    comboSur('e-modele', '— Choisir ou taper —|— Choose or type —', false, 'modele');
+
+    // Recherche rapide marque + modele (Steve, 2026-12-03) : moteur commun js/recherche-machine.js.
+    // Filtres : affiche les notes de la machine choisie. Formulaire : remplit Type, Fabricant et
+    // Modele de la note. Les menus de la banque travaillent sur le modele de base (baseModele).
+    var rechBrut = null, rechSrc = null;
+    function rechDonnees() {
+        if (rechSrc !== ETAT.machines) {
+            rechSrc = ETAT.machines; rechBrut = {};
+            Object.keys(ETAT.machines || {}).forEach(function (t) {
+                rechBrut[t] = {};
+                Object.keys(ETAT.machines[t] || {}).forEach(function (f) {
+                    var mm = {}; (ETAT.machines[t][f] || []).forEach(function (m) { mm[m] = 1; });
+                    rechBrut[t][f] = { tous: mm };
+                });
+            });
+        }
+        return rechBrut;
+    }
+    if (typeof creerRechercheMachine === 'function') {
+        creerRechercheMachine({ input: $('f-recherche'), ul: $('f-recherche-resultats'), donnees: rechDonnees,
+            typesPermis: function () { return null; },
+            choisir: function (e) {
+                $('f-type').value = e.t; $('f-fab').value = ''; $('f-modele').value = ''; dessinerFiltres();
+                $('f-fab').value = e.f; dessinerFiltres();
+                $('f-modele').value = baseModele(e.m); dessinerFiltres();
+                dessiner();
+            } });
+        creerRechercheMachine({ input: $('e-recherche'), ul: $('e-recherche-resultats'), donnees: rechDonnees,
+            typesPermis: function () { return null; },
+            choisir: function (e) {
+                $('e-type').value = e.t; $('e-fab').value = ''; $('e-modele').value = ''; dessinerChoixEdition();
+                $('e-fab').value = e.f; dessinerChoixEdition();
+                $('e-modele').value = baseModele(e.m); dessinerChoixEdition();
+            } });
+    }
 
     ['f-type', 'f-fab', 'f-modele', 'f-produit'].forEach(function (id) {
         $(id).addEventListener('change', function () {
