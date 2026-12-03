@@ -262,7 +262,7 @@
     comboSur('f-fab', 'Tous les fabricants — tapez pour filtrer|All manufacturers — type to filter', true, 'fab');
     comboSur('f-modele', 'Tous les modèles — tapez pour filtrer|All models — type to filter', true, 'modele');
     comboSur('e-fab', '— Choisir ou taper —|— Choose or type —', false, 'fab');
-    comboSur('e-modele', '— Choisir ou taper —|— Choose or type —', false, 'modele');
+    comboSur('e-modele', '— Choisir ou taper —|— Choose or type —', false, 'modele');
 
     // Recherche rapide marque + modele (Steve, 2026-12-03) : moteur commun js/recherche-machine.js.
     // Filtres : affiche les notes de la machine choisie. Formulaire : remplit Type, Fabricant et
