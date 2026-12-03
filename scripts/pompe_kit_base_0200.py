@@ -22,8 +22,8 @@ CONFIRMES = {
 }
 A_CONFIRMER = [('DY', '63X-5RZ', ANS), ('Alliance', '61-5 Meter', ANS), ('Betonstar', 'H58-5RZ', ANS),
                ('Concord', '28m 4-section Roll Fold', [str(a) for a in range(2010, 2026)])]
-AVIS = "Kit de base à confirmer : 1500-0200 (avec coffre) ou 1500-0203 (sans coffre). Le 1500-0200 est mis par défaut : valider avec e-Trak avant de finaliser la soumission."
-AVIS_EN = "Base kit to be confirmed: 1500-0200 (with box) or 1500-0203 (without box). 1500-0200 is selected by default: confirm with e-Trak before finalizing the quote."
+AVIS = "Kit de base à confirmer : 1500-0200 (avec coffre) ou 1500-0203 (sans coffre). Le 1500-0200 est mis par défaut : valider avec e-Trak avant de finaliser la soumission. Si vous avez l'information, contacter un admin pour ajuster le portail."
+AVIS_EN = "Base kit to be confirmed: 1500-0200 (with box) or 1500-0203 (without box). 1500-0200 is selected by default: confirm with e-Trak before finalizing the quote. If you have this information, contact an admin to update the portal."
 
 db = json.load(open('data/machines.json', encoding='utf-8'))[T]
 ov = json.load(open(F, encoding='utf-8'))
