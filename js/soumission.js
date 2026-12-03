@@ -4235,6 +4235,68 @@ function majCamEquip(type) {
     });
 })();
 
+// Avis en pop-up (Steve, 2026-12-03) : une note importante d'une tuile s'affiche en premier plan
+// et ne se ferme qu'en cochant « OK, c'est note ». Vue une fois par machine et par note dans la
+// soumission : si la meme note revient pour une autre machine, le pop-up revient aussi.
+// Reutilisable : window.avisPopup(cle, texte, contexte) ; cle = machine + note.
+(function () {
+    var vus = {};
+    var ouvert = null;   // { cle, texteFn, contexte }
+    function machineCle() {
+        try { return [selectType.value, selectFabricant.value, selectAnnee.value, selectModele.value].join('|'); }
+        catch (e) { return ''; }
+    }
+    function fermer() {
+        var v = document.getElementById('avis-popup');
+        if (v) v.parentNode.removeChild(v);
+        document.removeEventListener('keydown', bloquerEchap, true);
+        ouvert = null;
+    }
+    function bloquerEchap(e) { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); } }
+    function dessiner() {
+        var v = document.getElementById('avis-popup');
+        if (!v) {
+            v = document.createElement('div');
+            v.id = 'avis-popup';
+            v.className = 'avis-voile';
+            v.setAttribute('role', 'dialog');
+            v.setAttribute('aria-modal', 'true');
+            document.body.appendChild(v);
+            document.addEventListener('keydown', bloquerEchap, true);
+        }
+        v.innerHTML = '<div class="avis-pop">' +
+            '<div class="avis-tete"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg><span></span></div>' +
+            '<div class="avis-corps"><div class="avis-contexte"></div><div class="avis-texte"></div></div>' +
+            '<div class="avis-pied"><label class="avis-ok"><input type="checkbox" id="avis-ok"> <span></span></label></div></div>';
+        v.querySelector('.avis-tete span').textContent = i18n.t('soumission.avis_titre');
+        v.querySelector('.avis-contexte').textContent = ouvert.contexte || '';
+        v.querySelector('.avis-texte').textContent = ouvert.texteFn();
+        v.querySelector('.avis-ok span').textContent = i18n.t('soumission.avis_ok');
+        var cb = document.getElementById('avis-ok');
+        cb.addEventListener('change', function () {
+            if (!cb.checked) return;
+            vus[ouvert.cle] = true;
+            var c = ouvert.cle;
+            setTimeout(function () { if (ouvert && ouvert.cle === c) fermer(); document.dispatchEvent(new CustomEvent('avisvu', { detail: c })); }, 200);
+        });
+        cb.focus();
+    }
+    // texteFn : fonction qui rend le texte dans la langue courante (retraduit a la bascule FR/EN).
+    window.avisPopup = function (note, texteFn, contexte) {
+        var cle = machineCle() + '#' + note;
+        if (vus[cle]) return false;
+        if (ouvert && ouvert.cle === cle) return true;
+        ouvert = { cle: cle, texteFn: texteFn, contexte: contexte };
+        dessiner();
+        return true;
+    };
+    window.avisVu = function (note) { return !!vus[machineCle() + '#' + note]; };
+    window.avisFermer = function (note) {
+        if (ouvert && (!note || ouvert.cle === machineCle() + '#' + note)) fermer();
+    };
+    window.addEventListener('langchange', function () { if (ouvert) dessiner(); });
+})();
+
 // Guide de creusage sub-options logic (checkboxes — can select both)
 (function() {
     var creusBox = document.getElementById('toggle-creusage');
@@ -4296,6 +4358,21 @@ function majCamEquip(type) {
             else if (cb2d && cb2d.checked && cfg === 'inconnu') msg = i18n.t('soumission.deux_booms_inconnu');
             note2b.textContent = msg;
             note2b.style.display = msg ? '' : 'none';
+            // Notes qui demandent une action : pop-up en premier plan (une fois par machine).
+            var cleNote = '';
+            if (cb2d && cb2d.checked) {
+                if (cfg === 'choix') cleNote = 'deux_booms_choix';
+                else if (cfg === 'inconnu') cleNote = 'deux_booms_inconnu';
+                else if (cfg === 'deux' && cb2b && !cb2b.checked) cleNote = 'deux_booms_retire';
+            }
+            note2b.classList.toggle('note-avis', !!cleNote);
+            note2b.classList.toggle('note-vue', !!cleNote && window.avisVu && window.avisVu(cleNote));
+            if (cleNote && window.avisPopup) {
+                var ctx = i18n.t('soumission.creusage') + ' · ' + [selectFabricant.value, selectModele.value].join(' ');
+                window.avisPopup(cleNote, function () { return i18n.t('soumission.' + cleNote); }, ctx);
+            } else if (window.avisFermer) {
+                ['deux_booms_choix', 'deux_booms_inconnu', 'deux_booms_retire'].forEach(function (k) { window.avisFermer(k); });
+            }
         }
         var parts = [];
         if (cb2d && cb2d.checked) parts.push('2D');
@@ -4317,6 +4394,7 @@ function majCamEquip(type) {
     window.majOption2Booms = function () { updateCreusage(true); };
     // Le message sous la case est genere en JS : le retraduire a la bascule FR/EN.
     window.addEventListener('langchange', function () { updateCreusage(false); });
+    document.addEventListener('avisvu', function () { updateCreusage(false); });
 
 // Re-translate dynamic dropdown content on language change
 window.addEventListener('langchange', function() {
