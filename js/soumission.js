@@ -802,84 +802,10 @@ var comboModele = null, comboFabricant = null;
         compte: ['soum.filter_count_fab', '{n} fabricant(s) contenant « {f} »'], aucun: ['soum.filter_none_fab', 'Aucun fabricant ne contient « {f} »'] });
 })();
 
-// Recherche rapide marque + modele (Steve, 2026-12-03). On tape « cat 42 » : la liste donne les
-// machines de la BD (types permis seulement) avec leur type ; le choix remplit Type, Fabricant et
-// Modele (annee la plus recente, comme le menu Modele). Chaque mot doit se trouver dans
-// « fabricant + modele », sans tenir compte de la casse, des espaces ni des tirets.
+// Recherche rapide marque + modele (Steve, 2026-12-03) : moteur commun dans js/recherche-machine.js.
+// Ici : le choix remplit Type, Fabricant et Modele ; l'annee reste vide, le vendeur doit la choisir.
 (function () {
-    var input = document.getElementById('recherche-machine');
-    var ul = document.getElementById('recherche-machine-resultats');
     var deduit = document.getElementById('type-deduit');
-    if (!input || !ul) return;
-    var MAX = 15, index = -1, trouves = [], idx = null, idxTypes = null;
-    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
-    function indexer() {
-        var cleTypes = JSON.stringify(allowedTypes || []) + Object.keys(machinesData).length;
-        if (idx && idxTypes === cleTypes) return idx;
-        var vus = {}, out = [];
-        Object.keys(machinesData).forEach(function (t) {
-            if (t.charAt(0) === '_') return;
-            if (allowedTypes && allowedTypes.length > 0 && allowedTypes.indexOf(t) === -1) return;
-            Object.keys(machinesData[t] || {}).forEach(function (f) {
-                if (f.charAt(0) === '_') return;
-                Object.keys(machinesData[t][f] || {}).forEach(function (a) {
-                    Object.keys(machinesData[t][f][a] || {}).forEach(function (m) {
-                        var k = t + '|' + f + '|' + m;
-                        if (vus[k]) return;
-                        vus[k] = 1;
-                        out.push({ t: t, f: f, m: m, nf: normFiltre(f), nm: normFiltre(m) });
-                    });
-                });
-            });
-        });
-        idx = out; idxTypes = cleTypes;
-        return out;
-    }
-    function chercher(texte) {
-        var mots = String(texte || '').split(/\s+/).map(normFiltre).filter(Boolean);
-        if (!mots.length) return [];
-        var res = [];
-        indexer().forEach(function (e) {
-            var tout = e.nf + e.nm, score = 0;
-            for (var i = 0; i < mots.length; i++) {
-                var w = mots[i];
-                if (tout.indexOf(w) < 0) return;
-                if (e.nm.indexOf(w) === 0 || e.nf.indexOf(w) === 0) score += 2;
-                else if (e.nm.indexOf(w) >= 0 || e.nf.indexOf(w) >= 0) score += 1;
-            }
-            res.push({ e: e, s: score });
-        });
-        res.sort(function (x, y) {
-            return (y.s - x.s) || x.e.f.localeCompare(y.e.f) ||
-                x.e.m.localeCompare(y.e.m, undefined, { numeric: true, sensitivity: 'base' });
-        });
-        return res.map(function (r) { return r.e; });
-    }
-    function fermer() { ul.hidden = true; ul.innerHTML = ''; index = -1; input.setAttribute('aria-expanded', 'false'); }
-    function surligner() {
-        var items = ul.querySelectorAll('.filtre-item');
-        Array.prototype.forEach.call(items, function (li, i) { li.classList.toggle('actif', i === index); });
-        if (items[index]) items[index].scrollIntoView({ block: 'nearest' });
-    }
-    function ouvrir() {
-        var brut = input.value.trim();
-        if (!brut) { fermer(); return; }
-        var tous = chercher(brut);
-        trouves = tous.slice(0, MAX);
-        var ent = !tous.length ? texteI18n('soum.recherche_aucune', 'Aucune machine trouvée : choisissez étape par étape (le menu Modèle permet de demander un ajout).')
-            : tous.length > MAX ? texteI18n('soum.recherche_trop', '{n} machines : précisez la marque ou le modèle', { n: tous.length })
-            : texteI18n('soum.recherche_compte', '{n} machine(s)', { n: tous.length });
-        var html = '<li class="filtre-entete">' + esc(ent) + '</li>';
-        trouves.forEach(function (e, i) {
-            html += '<li class="filtre-item recherche-item" role="option" data-i="' + i + '"><span>' + esc(e.f + ' ' + e.m) +
-                '</span><span class="recherche-type">' + esc(texteI18n('type.' + e.t, e.t)) + '</span></li>';
-        });
-        ul.innerHTML = html;
-        ul.hidden = false;
-        input.setAttribute('aria-expanded', 'true');
-        index = trouves.length ? 0 : -1;
-        surligner();
-    }
     function appliquer(e) {
         selectType.value = e.t; doTypeChange();
         selectFabricant.value = e.f; doFabChange();
@@ -897,37 +823,21 @@ var comboModele = null, comboFabricant = null;
         memoriserSelection();
         if (deduit) deduit.hidden = false;
     }
-    function choisir(i) {
-        var e = trouves[i];
-        if (!e) return;
-        fermer();
-        input.value = '';
-        input.blur();
-        if (hasActiveOptions()) confirmReset(function () { appliquer(e); }, null);
-        else appliquer(e);
-    }
-    input.addEventListener('input', ouvrir);
-    input.addEventListener('focus', function () { if (input.value.trim()) ouvrir(); });
-    ul.addEventListener('mousedown', function (ev) {
-        var li = ev.target.closest('.filtre-item');
-        ev.preventDefault();
-        if (li) choisir(+li.getAttribute('data-i'));
-    });
-    input.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== input) fermer(); }, 150); });
-    input.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Escape') { ev.preventDefault(); fermer(); return; }
-        var items = ul.querySelectorAll('.filtre-item');
-        if (ul.hidden && (ev.key === 'ArrowDown' || ev.key === 'Enter')) { ev.preventDefault(); ouvrir(); return; }
-        if (!items.length) return;
-        if (ev.key === 'ArrowDown') { ev.preventDefault(); index = Math.min(items.length - 1, index + 1); surligner(); }
-        else if (ev.key === 'ArrowUp') { ev.preventDefault(); index = Math.max(0, index - 1); surligner(); }
-        else if (ev.key === 'Enter') { ev.preventDefault(); if (index >= 0) choisir(index); }
+    if (typeof creerRechercheMachine !== 'function') return;
+    creerRechercheMachine({
+        input: document.getElementById('recherche-machine'),
+        ul: document.getElementById('recherche-machine-resultats'),
+        donnees: function () { return machinesData; },
+        typesPermis: function () { return allowedTypes; },
+        choisir: function (e) {
+            if (hasActiveOptions()) confirmReset(function () { appliquer(e); }, null);
+            else appliquer(e);
+        }
     });
     selectAnnee.addEventListener('change', function () { selectAnnee.classList.remove('annee-a-choisir'); });
     // Le type choisi a la main n'est plus « deduit ».
     selectType.addEventListener('change', function () { if (deduit) deduit.hidden = true; selectAnnee.classList.remove('annee-a-choisir'); });
     if (btnReset) btnReset.addEventListener('click', function () { if (deduit) deduit.hidden = true; selectAnnee.classList.remove('annee-a-choisir'); });
-    window.addEventListener('langchange', function () { if (!ul.hidden) ouvrir(); });
 })();
 
 function construireOptionsModeles() {

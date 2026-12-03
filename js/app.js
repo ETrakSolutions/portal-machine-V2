@@ -372,6 +372,30 @@ selectModele.addEventListener('change', () => {
     showResults(modele, type, fab, annee, specs);
 });
 
+// Recherche rapide marque + modele (Steve, 2026-12-03) : moteur commun js/recherche-machine.js.
+// Fiche machine : le choix remplit Type, Fabricant, Modele et ouvre la fiche (annee la plus recente).
+(function () {
+    var deduit = document.getElementById('type-deduit'), enCours = false;
+    if (typeof creerRechercheMachine !== 'function') return;
+    creerRechercheMachine({
+        input: document.getElementById('recherche-machine'),
+        ul: document.getElementById('recherche-machine-resultats'),
+        donnees: function () { return machinesData; },
+        typesPermis: function () { return null; },
+        choisir: function (e) {
+            enCours = true;
+            selectType.value = e.t; selectType.dispatchEvent(new Event('change'));
+            selectFabricant.value = e.f; selectFabricant.dispatchEvent(new Event('change'));
+            selectModele.value = e.m; selectModele.dispatchEvent(new Event('change'));
+            enCours = false;
+            if (deduit) deduit.hidden = false;
+        }
+    });
+    // Le type choisi a la main n'est plus « deduit ».
+    selectType.addEventListener('change', function () { if (deduit && !enCours) deduit.hidden = true; });
+    if (btnReset) btnReset.addEventListener('click', function () { if (deduit) deduit.hidden = true; });
+})();
+
 // Custom model modal
 function showCustomModelModal(type, fab, annee) {
     const existing = document.getElementById('custom-model-modal');

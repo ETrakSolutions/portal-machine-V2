@@ -1,0 +1,13 @@
+/* Recherche rapide marque + modele (2026-12-03) : soumission.html et machine.html (js/recherche-machine.js). */
+.recherche-machine { margin-bottom: 14px; }
+.recherche-machine > label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.recherche-machine .recherche-champ { cursor: text; padding-left: 2.2rem; font-size: 0.95rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A0A0A0' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+    background-position: 0.7rem center; }
+.recherche-machine .recherche-champ::placeholder { color: #888; }
+.recherche-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.recherche-type { font-size: 0.72rem; color: var(--text-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 1px 9px; white-space: nowrap; }
+.recherche-ou { display: flex; align-items: center; gap: 10px; color: var(--text-secondary); font-size: 0.72rem; margin-top: 12px; }
+.recherche-ou::before, .recherche-ou::after { content: ""; flex: 1; border-top: 1px solid var(--border); }
+.type-deduit { display: block; margin-top: 5px; font-size: 0.72rem; color: #7ED957; }
+.type-deduit[hidden] { display: none; }
