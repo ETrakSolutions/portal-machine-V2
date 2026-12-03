@@ -1309,6 +1309,22 @@ var currentBomOverrides = null;
 var currentProductCodes = [];
 var currentNotes = '';
 var currentWarning = '';
+// Texte d'un avertissement machine (_warning) -> HTML. Une ligne qui commence par « !! » est
+// mise en evidence : separee du reste, en gras, plus grande (Steve, 2026-12-03 : la consigne
+// « contacter un admin » passait inapercue). Meme rendu dans l'encadre et dans le pop-up.
+function htmlAvis(t) {
+    var h = [], courant = [];
+    var fin = function () { if (courant.length) { h.push('<div>' + courant.join('<br>') + '</div>'); courant = []; } };
+    String(t || '').split('\n').forEach(function (l) {
+        var e = l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var m = /^\s*!!\s*(.*)$/.exec(e);
+        if (m) { fin(); if (m[1]) h.push('<div class="avis-fort">' + m[1] + '</div>'); }
+        else courant.push(e);
+    });
+    fin();
+    return h.join('');
+}
+window.htmlAvis = htmlAvis;
 
 // Load BOM overrides — BD = MAITRE : lus directement dans machines.json (entry._bom)
 function loadBomOverrides(fab, modele, annee) {
@@ -1431,7 +1447,7 @@ function loadNotesForModel(fab, modele, annee) {
     if (mw) {
         if (currentWarning) {
             var txt = mw.querySelector('.idc-warning-text');
-            if (txt) txt.innerHTML = currentWarning.replace(/</g, '&lt;').replace(/\n/g, '<br>');
+            if (txt) txt.innerHTML = htmlAvis(currentWarning);
             mw.style.display = 'flex';
         } else {
             mw.style.display = 'none';
@@ -4323,7 +4339,8 @@ function majCamEquip(type) {
         v.querySelector('.avis-contexte').textContent = ouvert.contexte || '';
         var sous = o.sousFn ? o.sousFn() : '';
         var se = v.querySelector('.avis-sous'); se.textContent = sous; se.style.display = sous ? '' : 'none';
-        v.querySelector('.avis-texte').textContent = ouvert.texteFn();
+        var tx = v.querySelector('.avis-texte');
+        if (o.htmlFn) { tx.classList.add('avis-html'); tx.innerHTML = o.htmlFn(); } else tx.textContent = ouvert.texteFn();
         v.querySelector('.avis-ok span').textContent = i18n.t('soumission.avis_ok');
         var cb = document.getElementById('avis-ok');
         cb.addEventListener('change', function () {
@@ -4404,6 +4421,7 @@ function majCamEquip(type) {
         window.avisPopup(note, function () { return texteDe(el).texte; }, machineTxt(), {
             titreFn: function () { return i18n.t('soumission.avis_important'); },
             sousFn: function () { return texteDe(el).sous; },
+            htmlFn: s.id === 'machine-warning' ? function () { return htmlAvis(currentWarning); } : null,
             valide: function () { return visible(el) && texteDe(el).texte === x.texte; }
         });
     }
