@@ -883,7 +883,17 @@ var comboModele = null, comboFabricant = null;
     function appliquer(e) {
         selectType.value = e.t; doTypeChange();
         selectFabricant.value = e.f; doFabChange();
-        selectModele.value = e.m; doModeleChange();
+        selectModele.value = e.m;
+        // Annee laissee vide (Steve, 2026-12-03) : le vendeur doit la choisir. Seules les annees
+        // ou ce modele existe ; le choix de l'annee affiche les options (doAnneeChange).
+        var ans = Object.keys(machinesData[e.t][e.f]).filter(function (y) { return machinesData[e.t][e.f][y] && machinesData[e.t][e.f][y][e.m]; }).sort().reverse();
+        selectAnnee.innerHTML = '';
+        var o0 = document.createElement('option'); o0.value = ''; o0.textContent = texteI18n('common.selectionnez', '-- Selectionnez --'); selectAnnee.appendChild(o0);
+        ans.forEach(function (y) { var o = document.createElement('option'); o.value = y; o.textContent = y; selectAnnee.appendChild(o); });
+        selectAnnee.value = '';
+        selectAnnee.disabled = false;
+        selectAnnee.classList.add('annee-a-choisir');
+        hideOptions();
         memoriserSelection();
         if (deduit) deduit.hidden = false;
     }
@@ -913,9 +923,10 @@ var comboModele = null, comboFabricant = null;
         else if (ev.key === 'ArrowUp') { ev.preventDefault(); index = Math.max(0, index - 1); surligner(); }
         else if (ev.key === 'Enter') { ev.preventDefault(); if (index >= 0) choisir(index); }
     });
+    selectAnnee.addEventListener('change', function () { selectAnnee.classList.remove('annee-a-choisir'); });
     // Le type choisi a la main n'est plus « deduit ».
-    selectType.addEventListener('change', function () { if (deduit) deduit.hidden = true; });
-    if (btnReset) btnReset.addEventListener('click', function () { if (deduit) deduit.hidden = true; });
+    selectType.addEventListener('change', function () { if (deduit) deduit.hidden = true; selectAnnee.classList.remove('annee-a-choisir'); });
+    if (btnReset) btnReset.addEventListener('click', function () { if (deduit) deduit.hidden = true; selectAnnee.classList.remove('annee-a-choisir'); });
     window.addEventListener('langchange', function () { if (!ul.hidden) ouvrir(); });
 })();
 

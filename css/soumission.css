@@ -849,3 +849,4 @@
 .recherche-ou::before, .recherche-ou::after { content: ""; flex: 1; border-top: 1px solid var(--border); }
 .type-deduit { display: block; margin-top: 5px; font-size: 0.72rem; color: #7ED957; }
 .type-deduit[hidden] { display: none; }
+#select-annee.annee-a-choisir { border-color: var(--etrak-blue); box-shadow: 0 0 0 3px rgba(59,130,246,.25); }
