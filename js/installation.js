@@ -1110,7 +1110,11 @@
         api({ action: 'getinst' }).then(function (d) {
             if (d && d.error === 'forbidden') { refuser(); return; }
             if (!d || !d.ok) { $('in-compte').textContent = msgErreur(d); return; }
-            ETAT.notes = (d.notes || []).map(function (n) { n.texte = n.texte || ''; n.photos = n.photos || []; n.pieces = n.pieces || []; n.pieges = n.pieges || ''; return n; });
+            ETAT.notes = (d.notes || []).map(function (n) { n.texte = n.texte || ''; n.photos = n.photos || []; n.pieces = n.pieces || []; n.pieges = n.pieges || '';
+                // « CAT » regroupe sous « Caterpillar » dans la BD (Steve, 2026-12-03) : les fiches deja
+                // enregistrees sous « CAT » suivent ; elles passent a « Caterpillar » a la prochaine sauvegarde.
+                if (/^cat$/i.test(String(n.fabricant || '').trim())) n.fabricant = 'Caterpillar';
+                return n; });
             ETAT.peutValider = !!d.peutValider;
             dessinerFiltres();   // machines hors base des notes
             dessiner();
