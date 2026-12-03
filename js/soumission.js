@@ -4235,24 +4235,36 @@ function majCamEquip(type) {
     });
 })();
 
-// Avis en pop-up (Steve, 2026-12-03) : une note importante d'une tuile s'affiche en premier plan
-// et ne se ferme qu'en cochant « OK, c'est note ». Vue une fois par machine et par note dans la
+// Avis en pop-up (Steve, 2026-12-03) : une note importante s'affiche en premier plan et ne se
+// ferme qu'en cochant « OK, c'est note ». Vue une fois par machine et par note dans la
 // soumission : si la meme note revient pour une autre machine, le pop-up revient aussi.
-// Reutilisable : window.avisPopup(cle, texte, contexte) ; cle = machine + note.
+// window.avisPopup(note, texteFn, contexte, opts) ; opts.titreFn (bandeau), opts.sousFn (ligne
+// en gras), opts.valide (encore d'actualite ?). Plusieurs avis a la fois : file d'attente.
 (function () {
     var vus = {};
-    var ouvert = null;   // { cle, texteFn, contexte }
+    var ouvert = null;     // { cle, mach, texteFn, contexte, opts }
+    var file = [];
     function machineCle() {
         try { return [selectType.value, selectFabricant.value, selectAnnee.value, selectModele.value].join('|'); }
         catch (e) { return ''; }
     }
-    function fermer() {
+    function bloquerEchap(e) { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); } }
+    function retirer() {
         var v = document.getElementById('avis-popup');
         if (v) v.parentNode.removeChild(v);
         document.removeEventListener('keydown', bloquerEchap, true);
         ouvert = null;
     }
-    function bloquerEchap(e) { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); } }
+    function actuel(a) {
+        return a.mach === machineCle() && !vus[a.cle] && (!a.opts.valide || a.opts.valide());
+    }
+    function suivant() {
+        retirer();
+        while (file.length) {
+            var a = file.shift();
+            if (actuel(a)) { ouvert = a; dessiner(); return; }
+        }
+    }
     function dessiner() {
         var v = document.getElementById('avis-popup');
         if (!v) {
@@ -4264,37 +4276,108 @@ function majCamEquip(type) {
             document.body.appendChild(v);
             document.addEventListener('keydown', bloquerEchap, true);
         }
+        var o = ouvert.opts;
         v.innerHTML = '<div class="avis-pop">' +
             '<div class="avis-tete"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg><span></span></div>' +
-            '<div class="avis-corps"><div class="avis-contexte"></div><div class="avis-texte"></div></div>' +
+            '<div class="avis-corps"><div class="avis-contexte"></div><div class="avis-sous"></div><div class="avis-texte"></div></div>' +
             '<div class="avis-pied"><label class="avis-ok"><input type="checkbox" id="avis-ok"> <span></span></label></div></div>';
-        v.querySelector('.avis-tete span').textContent = i18n.t('soumission.avis_titre');
+        v.querySelector('.avis-tete span').textContent = o.titreFn ? o.titreFn() : i18n.t('soumission.avis_titre');
         v.querySelector('.avis-contexte').textContent = ouvert.contexte || '';
+        var sous = o.sousFn ? o.sousFn() : '';
+        var se = v.querySelector('.avis-sous'); se.textContent = sous; se.style.display = sous ? '' : 'none';
         v.querySelector('.avis-texte').textContent = ouvert.texteFn();
         v.querySelector('.avis-ok span').textContent = i18n.t('soumission.avis_ok');
         var cb = document.getElementById('avis-ok');
         cb.addEventListener('change', function () {
-            if (!cb.checked) return;
-            vus[ouvert.cle] = true;
+            if (!cb.checked || !ouvert) return;
             var c = ouvert.cle;
-            setTimeout(function () { if (ouvert && ouvert.cle === c) fermer(); document.dispatchEvent(new CustomEvent('avisvu', { detail: c })); }, 200);
+            vus[c] = true;
+            setTimeout(function () {
+                if (ouvert && ouvert.cle === c) suivant();
+                document.dispatchEvent(new CustomEvent('avisvu', { detail: c }));
+            }, 200);
         });
         cb.focus();
     }
-    // texteFn : fonction qui rend le texte dans la langue courante (retraduit a la bascule FR/EN).
-    window.avisPopup = function (note, texteFn, contexte) {
-        var cle = machineCle() + '#' + note;
+    window.avisPopup = function (note, texteFn, contexte, opts) {
+        var mach = machineCle(), cle = mach + '#' + note;
         if (vus[cle]) return false;
-        if (ouvert && ouvert.cle === cle) return true;
-        ouvert = { cle: cle, texteFn: texteFn, contexte: contexte };
+        var a = { cle: cle, mach: mach, texteFn: texteFn, contexte: contexte, opts: opts || {} };
+        if (ouvert && ouvert.cle === cle) { ouvert = a; return true; }
+        // Un avis reste a l'ecran tant qu'il est d'actualite ; sinon (autre machine, note
+        // disparue) il cede la place.
+        if (ouvert && actuel(ouvert)) {
+            if (!file.some(function (f) { return f.cle === cle; })) file.push(a);
+            return true;
+        }
+        retirer();
+        ouvert = a;
         dessiner();
         return true;
     };
     window.avisVu = function (note) { return !!vus[machineCle() + '#' + note]; };
+    // Retire un avis (ouvert ou en attente) qui n'est plus d'actualite ; note = cle exacte ou
+    // fonction de test sur la note.
     window.avisFermer = function (note) {
-        if (ouvert && (!note || ouvert.cle === machineCle() + '#' + note)) fermer();
+        var test = typeof note === 'function' ? note : function (n) { return !note || n === note; };
+        var pre = machineCle() + '#';
+        file = file.filter(function (f) { return !(f.cle.indexOf(pre) === 0 && test(f.cle.slice(pre.length))); });
+        if (ouvert && ouvert.cle.indexOf(pre) === 0 && test(ouvert.cle.slice(pre.length))) suivant();
+        else if (ouvert && ouvert.mach !== machineCle()) suivant();
     };
-    window.addEventListener('langchange', function () { if (ouvert) dessiner(); });
+    window.addEventListener('langchange', function () { setTimeout(function () { if (ouvert) dessiner(); }, 0); });
+})();
+
+// Avertissements des tuiles passes en pop-up (Steve, 2026-12-03, selon l'inventaire) :
+// chaque encadre surveille est lu au moment ou il devient visible. Le texte fait partie de la
+// cle : un autre texte (autre item a valider, autre note machine) redonne un pop-up.
+(function () {
+    function texteDe(el) {
+        var zone = el.querySelector('.idc-warning-text, .idc-note-text') || el;
+        var fort = zone.querySelector('strong');
+        var t = (zone.innerText || zone.textContent || '');
+        zone.querySelectorAll('a').forEach(function (a) { t = t.replace(a.innerText || a.textContent, ''); });
+        if (fort) t = t.replace(fort.innerText || fort.textContent, '');
+        return { sous: fort ? (fort.innerText || fort.textContent).trim() : '', texte: t.replace(/\n{2,}/g, '\n').trim() };
+    }
+    var SURVEILLES = [
+        { id: 'idc-lockvalve-warning' },
+        { id: 'multiaxe-retro-warning' },
+        { id: 'bom-avalider-warning' },
+        { id: 'machine-warning' },
+        // Nacelle : seulement quand la hauteur n'est pas chiffree (pas « sous reserve »).
+        { id: 'nacelle-recette-warning', si: function (x) { return x.sous === i18n.t('soumission.nac_rec_absente_titre'); } },
+        // IDC : seulement quand le portail a change le choix tout seul.
+        { id: 'idc-hr-note', si: function (x) { return x.texte === i18n.t('soumission.idc_hr_bascule') || x.texte === i18n.t('soumission.idc_hr_retire'); } }
+    ];
+    function machineTxt() {
+        try { return [selectFabricant.value, selectModele.value].join(' ').trim(); } catch (e) { return ''; }
+    }
+    function visible(el) { return el.style.display !== 'none' && !el.hidden; }
+    function verifier(s) {
+        var el = document.getElementById(s.id);
+        if (!el) return;
+        var x = visible(el) ? texteDe(el) : null;
+        var ok = !!(x && (x.texte || x.sous) && (!s.si || s.si(x)));
+        var note = ok ? s.id + '|' + x.sous + '|' + x.texte : '';
+        // L'ancien avis de cet encadre n'est plus d'actualite (masque ou texte change).
+        if (window.avisFermer) window.avisFermer(function (n) { return n.indexOf(s.id + '|') === 0 && n !== note; });
+        if (!ok || !window.avisPopup) return;
+        window.avisPopup(note, function () { return texteDe(el).texte; }, machineTxt(), {
+            titreFn: function () { return i18n.t('soumission.avis_important'); },
+            sousFn: function () { return texteDe(el).sous; },
+            valide: function () { return visible(el) && texteDe(el).texte === x.texte; }
+        });
+    }
+    SURVEILLES.forEach(function (s) {
+        var el = document.getElementById(s.id);
+        if (!el) return;
+        var minuterie = null;
+        new MutationObserver(function () {
+            clearTimeout(minuterie);
+            minuterie = setTimeout(function () { verifier(s); }, 80);
+        }).observe(el, { attributes: true, attributeFilter: ['style', 'hidden'], childList: true, characterData: true, subtree: true });
+    });
 })();
 
 // Guide de creusage sub-options logic (checkboxes — can select both)
