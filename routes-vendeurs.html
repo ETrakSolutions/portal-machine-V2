@@ -598,6 +598,12 @@ function preparerTerritoire(){
   clesVilles = Object.keys(villes);
 }
 let clesVilles = [];
+// Definies ICI (avant les ajouts du vendeur) : villePt/villeDe/villeSeule les utilisent des le
+// chargement des ajouts ; plus bas, un ajout faisait planter la page (Robert, 2026-12-04).
+const memoVille = new Map();
+const PROV_MOTS = /\b(qc|quebec|on|ontario|ab|alberta|bc|british columbia|colombie britannique|mb|manitoba|sk|saskatchewan|nb|new brunswick|nouveau brunswick|ns|nova scotia|nouvelle ecosse|pe|pei|nl|canada)\b/g;
+const estAdresse = nom => /\d/.test(String(nom||""));
+const cleAdr = t => cleVille(t);
 // Regions de la province choisie (ou de tout le territoire)
 function preparerRegions(){
   const dans = RECS.filter(r=>r.t===TERR && r.reg && (!etat.prov || r.prov===etat.prov));
@@ -718,7 +724,6 @@ function majResumes(){
 
 function km(a,b){ const R=6371, t=Math.PI/180, dLa=(b.lat-a.lat)*t, dLo=(b.lon-a.lon)*t;
   const h=Math.sin(dLa/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
-const memoVille = new Map();
 function villeSeule(k){
   if (!k) return null;
   if (villes[k]) return villes[k];
@@ -771,7 +776,6 @@ function brancherVille(id, apres){
 }
 // Adresse civique acceptee (« 125 rue Principale, Drummondville, QC J2B 1A1 ») : on y
 // cherche la ville pour l'estimation et la carte ; Google Maps recoit l'adresse complete.
-const PROV_MOTS = /\b(qc|quebec|on|ontario|ab|alberta|bc|british columbia|colombie britannique|mb|manitoba|sk|saskatchewan|nb|new brunswick|nouveau brunswick|ns|nova scotia|nouvelle ecosse|pe|pei|nl|canada)\b/g;
 function villeDe(nom){
   const k = cleVille(nom); if (!k) return null;
   if (!/\d/.test(String(nom))) { const v = villeSeule(k); if (v) return v; }
@@ -790,14 +794,12 @@ function villeDe(nom){
       if (villes[x] && !/^(rue|chemin|boulevard|avenue|route|rang|montee|place|cote)$/.test(x)) return villes[x]; }
   return null;
 }
-const estAdresse = nom => /\d/.test(String(nom||""));
 // ---------- Adresse exacte (demande de Simon, Jacquot 2026-11-25) : avant, une adresse de
 // depart donnait le CENTRE de sa ville (Laval : toujours le meme point, a ~10 km de
 // Chomedey) ; l'optimisation et les km partaient de la. L'adresse tapee est maintenant
 // geocodee par Nominatim (OpenStreetMap) depuis le navigateur : l'adresse SEULEMENT, jamais
 // un nom de client ni un montant ; une seule fois par adresse. Point a plus de 40 km de la
 // ville = rejete. Sans reponse (hors ligne, service refuse) : centre de la ville, comme avant.
-const cleAdr = t => cleVille(t);
 function villePt(nom){
   const v = villeDe(nom); if (!v || !estAdresse(nom)) return v;
   const g = GEO_ADR[cleAdr(nom)];
