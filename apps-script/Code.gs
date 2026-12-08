@@ -3178,7 +3178,10 @@ function getRoutesData(body) {
 // que tant qu'elle est « attente ».
 var CORR_COLS = ['utilisateur', 'id', 'ts', 'etat', 'compte_sf', 'contact_sf', 'fiche', 'maj', 'donnees', 'resultat'];
 var CORR_COL_ETAT = 4, CORR_COL_DONNEES = 9, CORR_COL_RESULTAT = 10, CORR_COL_MAJ = 8;
-var CORR_ETATS = ['attente', 'faite', 'refusee'];
+var CORR_ETATS = ['attente', 'faite', 'refusee', 'annulee'];
+// v72 (Robert, 2026-12-08) : 'annulee' = retiree par son auteur tant qu'elle etait en attente ;
+// jamais rendue au script du poste. quitte:true = le contact a quitte l'entreprise ; orig = signature
+// du contact corrige (nom|courriel|tel), pour que la page remplace le contact au lieu d'en ajouter un.
 var CORR_MAX = 300;   // par vendeur, toutes epoques confondues
 
 function _corrFeuille(creer) {
@@ -3223,7 +3226,7 @@ function _corrNette(x) {
   var c = { id: id, t: x.t, ts: ts, k: str(x.k, 60), fnom: str(x.fnom, 120), sfa: sfa, sfc: sfc,
             prenom: str(x.prenom, 40), nom: str(x.nom, 80), titre: str(x.titre, 128),
             tel: str(x.tel, 40), cell: str(x.cell, 40), courriel: str(x.courriel, 80).toLowerCase(),
-            note: str(x.note, 300) };
+            note: str(x.note, 300), quitte: x.quitte === true, orig: str(x.orig, 200) };
   if (!sfa) {
     var a = x.a || {};
     c.a = { rue: str(a.rue, 200), ville: str(a.ville, 80), prov: str(a.prov, 40), cp: str(a.cp, 20),
@@ -3232,7 +3235,7 @@ function _corrNette(x) {
   }
   if (!c.nom) return null;                                                          // Salesforce exige le nom
   if (c.courriel && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.courriel)) return null;
-  if (!(c.tel || c.cell || c.courriel || c.titre || c.prenom)) return null;         // rien a ecrire
+  if (!c.quitte && !(c.tel || c.cell || c.courriel || c.titre || c.prenom)) return null;   // rien a ecrire
   return c;
 }
 
@@ -3243,6 +3246,8 @@ function syncCorrections(body) {
   if (a.error) return a;
   var recues = Array.isArray(body.corrections) ? body.corrections : [];
   if (recues.length > 50) return { error: 'too many corrections' };
+  var annuler = Array.isArray(body.annuler) ? body.annuler.map(String) : [];
+  if (annuler.length > 50) return { error: 'too many corrections' };
   return _avecVerrou(function () {
     var sh = _corrFeuille(recues.length > 0);
     var miennes = {}, n = 0, refusees = 0, maj = new Date().toISOString();
@@ -3258,7 +3263,16 @@ function syncCorrections(body) {
       else { sh.appendRow(ligne); n++; }
       miennes[c.id] = { ligne: ex ? ex.ligne : sh.getLastRow(), u: a.moi, c: c, etat: 'attente', resultat: '', maj: maj };
     });
-    return { ok: true, refusees: refusees, corrections: Object.keys(miennes).map(function (id) {
+    // Annulation par l'auteur : seulement ses corrections encore en attente (deja traitee = trop tard).
+    var annulees = 0;
+    annuler.forEach(function (id) {
+      var x = miennes[id];
+      if (!x || x.etat !== 'attente' || !sh) return;
+      sh.getRange(x.ligne, CORR_COL_ETAT, 1, 1).setValues([['annulee']]);
+      sh.getRange(x.ligne, CORR_COL_MAJ, 1, 1).setValues([[maj]]);
+      x.etat = 'annulee'; x.maj = maj; annulees++;
+    });
+    return { ok: true, refusees: refusees, annulees: annulees, corrections: Object.keys(miennes).map(function (id) {
       var x = miennes[id];
       return Object.assign({}, x.c, { etat: x.etat, resultat: x.resultat, maj: x.maj });
     }) };
@@ -3276,7 +3290,10 @@ function getCorrections(body) {
   if (!_corrPin(body)) return { error: 'authentication required' };
   var noms = {};
   _users().forEach(function (u) { noms[_uname(u)] = String(u.name || u.email || u.username || ''); });
-  return { ok: true, corrections: _corrLire(_corrFeuille(false)).filter(function (x) { return x.etat === 'attente'; })
+  // Un « a quitte » n'est rendu qu'au script qui le comprend (quitte_ok:true) : un ancien script
+  // le traiterait comme une correction ordinaire et creerait ou modifierait le contact.
+  var quitteOk = body.quitte_ok === true;
+  return { ok: true, corrections: _corrLire(_corrFeuille(false)).filter(function (x) { return x.etat === 'attente' && (quitteOk || !x.c.quitte); })
     .map(function (x) { return Object.assign({}, x.c, { auteur: x.u, auteur_nom: noms[x.u] || x.u }); }) };
 }
 

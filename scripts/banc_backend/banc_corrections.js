@@ -116,6 +116,30 @@ r = post({ action: 'synccorrections', token: R, corrections: [corr('c1', 9000, {
 check('correction deja faite : plus modifiable', r.corrections.find(x => x.id === 'c1').titre === 'VP Operations');
 check('getcorrections : reste seulement la correction sans compte SF', (g = post({ action: 'getcorrections', pin: 'PINSECRET' }).corrections).length === 1 && g[0].id === 'c10');
 
+// --- v72 (Robert 2026-12-08) : « a quitte l'entreprise », remplacement, annulation ---
+r = post({ action: 'synccorrections', token: R, corrections: [
+  corr('q1', 1000, { prenom: 'Bruce', nom: 'Witwer', titre: '', tel: '', cell: '', courriel: '', quitte: true, orig: 'bruce witwer|bwitwer@gwequipment.com|604-882-5051' }),
+  corr('o1', 1000, { prenom: 'Justin', nom: 'Turris', orig: 'bruce witwer|bwitwer@gwequipment.com|604-882-5051' }),
+  corr('q2', 1000, { quitte: 'oui', titre: '', tel: '', cell: '', courriel: '', prenom: '' })] });
+const q1 = r.corrections.find(x => x.id === 'q1'), o1 = r.corrections.find(x => x.id === 'o1');
+check('a quitte : accepte sans telephone ni courriel', q1 && q1.quitte === true && q1.etat === 'attente');
+check('a quitte : seul le booleen true compte (« oui » = correction vide -> refusee)', r.refusees === 1 && !r.corrections.some(x => x.id === 'q2'));
+check('remplacement : signature du contact d origine gardee', o1 && o1.orig === 'bruce witwer|bwitwer@gwequipment.com|604-882-5051' && o1.quitte === false);
+g = post({ action: 'getcorrections', pin: 'PINSECRET' }).corrections;
+check('getcorrections ancien script : le « a quitte » nest PAS rendu, le remplacement oui', !g.some(x => x.id === 'q1') && g.some(x => x.id === 'o1'));
+g = post({ action: 'getcorrections', pin: 'PINSECRET', quitte_ok: true }).corrections;
+check('getcorrections quitte_ok : le « a quitte » est rendu', g.some(x => x.id === 'q1' && x.quitte === true));
+r = post({ action: 'synccorrections', token: S, corrections: [], annuler: ['o1'] });
+check("annuler : Simon ne peut pas annuler celle de Robert", r.annulees === 0);
+r = post({ action: 'synccorrections', token: R, corrections: [], annuler: ['o1', 'c1', 'inconnu'] });
+check('annuler : seulement la sienne en attente (deja faite / inconnue ignorees)', r.annulees === 1 && r.corrections.find(x => x.id === 'o1').etat === 'annulee' && r.corrections.find(x => x.id === 'c1').etat === 'faite');
+r = post({ action: 'synccorrections', token: R, corrections: [corr('o1', 99999, { prenom: 'Revenu' })] });
+check('annulee : ne revient pas en attente si la page la renvoie', r.corrections.find(x => x.id === 'o1').etat === 'annulee');
+check('annulee : jamais rendue au script', !post({ action: 'getcorrections', pin: 'PINSECRET', quitte_ok: true }).corrections.some(x => x.id === 'o1'));
+check('plus de 50 annulations en un envoi : refuse', post({ action: 'synccorrections', token: R, corrections: [], annuler: Array(51).fill('x') }).error === 'too many corrections');
+s = post({ action: 'setcorrections', pin: 'PINSECRET', resultats: [{ id: 'o1', auteur: 'r@e', etat: 'faite' }] });
+check('setcorrections sur une annulee : ignore', s.maj === 0);
+
 // --- Compte desactive ---
 comptes[2].active = false; store.authorized_users_v2 = JSON.stringify(comptes);
 check('compte desactive : refuse tout de suite', post({ action: 'synccorrections', token: R, corrections: [] }).error === 'authentication required');
