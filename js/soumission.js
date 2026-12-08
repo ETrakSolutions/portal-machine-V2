@@ -1238,6 +1238,13 @@ function applyTypeRestrictions(type) {
                 balLab.textContent = (typeof i18n !== 'undefined') ? i18n.t(balCle)
                                    : (isTracteur ? 'Balance Scale Lite' : 'Balance ST-7');
             }
+            // La Scale-Lite n'a pas d'imprimante : la note ne parle que de la balance (Steve, 2026-12-08).
+            var balNote = balBox.querySelector('.sub-note');
+            if (balNote) {
+                var noteCle = isTracteur ? 'soumission.bal_note_tracteur' : 'soumission.bal_note';
+                balNote.setAttribute('data-i18n', noteCle);
+                if (typeof i18n !== 'undefined') balNote.textContent = i18n.t(noteCle);
+            }
             [['sub-bal-scalelite', 'bal-scalelite', isTracteur],
              ['sub-bal-scalelite-sc', 'bal-scalelite-sc', isTracteur]].concat(
                 [['', 'bal-loader', !isTracteur],
