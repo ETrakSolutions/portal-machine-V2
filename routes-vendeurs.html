@@ -149,6 +149,9 @@ dialog .fermer{float:right}
 .corr-lien{font-size:12.5px;margin-left:6px}
 .corr{background:var(--accent-pale);border-left:3px solid var(--accent);padding:6px 8px;margin:6px 0;font-size:13px}
 .corr.faite{background:#E8F5E9;border-left-color:#2E7D32}.corr.refusee{background:#FFF3E0;border-left-color:#E65100}
+.contacts .ct.corrige{background:var(--accent-pale);border-left:3px solid var(--accent);padding-left:6px}
+.contacts .ct.quitte{color:var(--gris)}.contacts .ct.quitte s{color:var(--gris)}
+.corr-annul{font-size:12.5px;margin-left:6px;color:var(--baisse,#C62828)}
 .corr-form label{display:block;font-size:12.5px;color:var(--gris);margin-top:8px}
 .corr-form .deux{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .notes{margin-top:8px;border-top:1px solid #E0E0E0;padding-top:6px}
@@ -1155,13 +1158,30 @@ function ficheHTML(r, num){
 // (compte du vendeur), puis un script sur le poste de Jacquot l'inscrit dans Salesforce
 // (comptes des vendeurs e-Trak seulement) et renvoie le resultat, visible sur la fiche.
 function mesCorr(){ return store.get("corrections")||[]; }
+// v72 (Robert, 2026-12-08) : une correction d'un contact de la fiche le REMPLACE a l'ecran (au lieu
+// de s'ajouter dessous) ; « A quitte l'entreprise » le retire ; une correction en attente s'annule.
+// Le lien correction -> contact = signature nom|courriel|telephone du contact (orig).
+const sigCt = c => [c[0],c[4],c[2]].map(v=>String(v||"").trim().toLowerCase()).join("|");
+// Une correction faite depuis plus de 14 jours est deja dans la fiche (mise a jour du lundi) : on ne l'affiche plus.
+// Un « a quitte » reste applique tant que le contact est encore dans les donnees.
+const corrVisible = c => c.quitte || !(c.etat==="faite" && c.maj && Date.now()-Date.parse(c.maj) > 14*864e5);
+const CORR_ETATS = {attente:"⏳ En attente — sera inscrit dans Salesforce dans l'heure (jours ouvrables)", faite:"✅ Inscrit dans Salesforce", refusee:"⚠ Refusé par la mise à jour Salesforce"};
+function corrEtatHTML(c){
+  const et = c.etat||"attente";
+  return `${c.quitte?"Contact retiré : a quitté l'entreprise":c.orig||c.sfc?"Correction d'un contact existant":"Nouveau contact"} · ${c.quitte&&et==="attente"?"⏳ En attente — Salesforce suivra au retour de Jacquot":CORR_ETATS[et]||esc(et)}${c.resultat?" : "+esc(c.resultat):""}${c.envoye?"":" · pas encore envoyé au serveur"}${et==="attente"?`<a href="#" class="corr-annul" data-annul="${esc(c.id)}">✖ annuler</a>`:""}`;
+}
+// La correction la plus recente qui vise ce contact de la fiche (ou null).
+function corrDuContact(r, ct){
+  const s = sigCt(ct);
+  return mesCorr().filter(c=>c.k===r.k && c.orig===s && corrVisible(c)).sort((a,b)=>b.ts-a.ts)[0] || null;
+}
 function corrBlocHTML(r){
-  // Une correction faite depuis plus de 14 jours est deja dans la fiche (mise a jour du lundi) : on ne l'affiche plus.
-  const L = mesCorr().filter(c=>c.k===r.k && !(c.etat==="faite" && c.maj && Date.now()-Date.parse(c.maj) > 14*864e5));
-  const etats = {attente:"⏳ En attente — sera inscrit dans Salesforce dans l'heure (jours ouvrables)", faite:"✅ Inscrit dans Salesforce", refusee:"⚠ Refusé par la mise à jour Salesforce"};
-  const lignes = L.map(c=>`<div class="corr ${esc(c.etat||"attente")}"><b>${esc([c.prenom,c.nom].filter(Boolean).join(" "))}</b>${c.titre?" — "+esc(c.titre):""}
+  const sigs = new Set((r.ct||[]).map(sigCt));
+  const L = mesCorr().filter(c=>c.k===r.k && corrVisible(c) && !(c.orig && sigs.has(c.orig)));
+  const etats = CORR_ETATS;
+  const lignes = L.map(c=>`<div class="corr ${esc(c.etat||"attente")}"><b>${c.quitte?"<s>":""}${esc([c.prenom,c.nom].filter(Boolean).join(" "))}${c.quitte?"</s>":""}</b>${c.titre?" — "+esc(c.titre):""}
     <div>${[c.tel?"☎ "+esc(c.tel):"", c.cell?"cell. "+esc(c.cell):"", c.courriel?esc(c.courriel):""].filter(Boolean).join(" · ")}</div>
-    <div class="sous">${c.sfc?"Correction d'un contact existant":"Nouveau contact"} · ${etats[c.etat||"attente"]}${c.resultat?" : "+esc(c.resultat):""}${c.envoye?"":" · pas encore envoyé au serveur"}</div></div>`).join("");
+    <div class="sous">${corrEtatHTML(c)}</div></div>`).join("");
   const bouton = `<div style="margin-top:6px"><button class="btn sec" type="button" data-corr="${esc(r.k)}" data-ci="-1">+ Ajouter un contact</button></div>`;
   return lignes + bouton;
 }
@@ -1187,12 +1207,27 @@ function ouvrirCorr(k, ci){
       <div class="deux"><div><label>Téléphone</label><input type="text" id="cr-tel" value="${v(c&&c[2])}" maxlength="40"></div>
         <div><label>Cellulaire</label><input type="text" id="cr-cell" value="${v(c&&c[3])}" maxlength="40"></div></div>
       <label>Courriel</label><input type="text" id="cr-mail" value="${v(c&&c[4])}" maxlength="80">
+      ${c?`<label style="display:flex;gap:6px;align-items:center;color:inherit;margin-top:12px"><input type="checkbox" id="cr-quitte"> Cette personne a quitté l'entreprise : retirer ce contact</label>`:""}
       <div class="aide" id="cr-err" style="color:var(--baisse,#C62828)"></div>
       <div class="ligne" style="margin-top:12px;flex-wrap:wrap"><button class="btn" id="cr-ok">Envoyer vers Salesforce</button><button class="btn sec" id="cr-ann">Annuler</button></div>
     </div>`;
   $("dlg").open || $("dlg").showModal();
   $("cr-ann").onclick = ()=>fiche(i);
+  const qt = $("cr-quitte");
+  if (qt) qt.onchange = ()=>{ for (const id of ["cr-pre","cr-nom","cr-titre","cr-tel","cr-cell","cr-mail"]) $(id).disabled = qt.checked;
+                             $("cr-ok").textContent = qt.checked ? "Retirer ce contact" : "Envoyer vers Salesforce"; };
   $("cr-ok").onclick = ()=>{
+    if (qt && qt.checked) {   // v72 : le contact d'origine tel quel, marque « a quitte »
+      const L = mesCorr();
+      L.push(Object.assign({id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), t:r.t, ts:Date.now(), k:r.k,
+        fnom:r.nom, sfa:r.sf||"", sfc:(r.sf&&c[6])||"", etat:"attente", envoye:false, quitte:true, orig:sigCt(c),
+        prenom:pre, nom:nm||c[4]||"Sans nom", titre:c[1]||"", tel:c[2]||"", cell:c[3]||"", courriel:String(c[4]||"").toLowerCase()},
+        r.sf ? {} : {a:{rue:r.rue||"", ville:r.ville||"", prov:r.prov||"", cp:r.cp||"", tel:r.tel||"",
+                        pays:r.t==="US"?"United States":"Canada", epicor:String(r.id||""), st:r.st||""}}));
+      store.set("corrections", L);
+      fiche(i); syncCorr(i);
+      return;
+    }
     const x = {prenom:$("cr-pre").value.trim(), nom:$("cr-nom").value.trim(), titre:$("cr-titre").value.trim(),
                tel:$("cr-tel").value.trim(), cell:$("cr-cell").value.trim(), courriel:$("cr-mail").value.trim().toLowerCase()};
     if (!x.nom) { $("cr-err").textContent = "Le nom est obligatoire (Salesforce l'exige)."; return; }
@@ -1201,7 +1236,7 @@ function ouvrirCorr(k, ci){
     if (!r.sf && !(r.ville||r.tel)) { $("cr-err").textContent = "Cette fiche n'a ni ville ni téléphone : impossible de retrouver le compte. Demandez à Luna."; return; }
     const L = mesCorr();
     L.push(Object.assign({id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), t:r.t, ts:Date.now(), k:r.k,
-      fnom:r.nom, sfa:r.sf||"", sfc:(r.sf&&c&&c[6])||"", etat:"attente", envoye:false},
+      fnom:r.nom, sfa:r.sf||"", sfc:(r.sf&&c&&c[6])||"", etat:"attente", envoye:false, orig:c?sigCt(c):""},
       // Sans compte Salesforce (v62) : de quoi le retrouver ou le creer
       r.sf ? {} : {a:{rue:r.rue||"", ville:r.ville||"", prov:r.prov||"", cp:r.cp||"", tel:r.tel||"",
                       pays:r.t==="US"?"United States":"Canada", epicor:String(r.id||""), st:r.st||""}}, x));
@@ -1214,17 +1249,34 @@ document.addEventListener("click", e=>{
   if (!b) return;
   e.preventDefault(); ouvrirCorr(b.dataset.corr, +b.dataset.ci);
 });
+// v72 : annuler une correction encore en attente. Pas encore envoyee : retiree ici seulement ;
+// deja au serveur : retiree ici et l'annulation part a la prochaine synchro (« corr_annuler »).
+document.addEventListener("click", e=>{
+  const b = e.target.closest && e.target.closest("[data-annul]");
+  if (!b) return;
+  e.preventDefault();
+  const id = b.dataset.annul, L = mesCorr(), c = L.find(x=>x.id===id);
+  if (!c || (c.etat||"attente")!=="attente") return;
+  if (!confirm("Annuler cette correction ? Elle ne sera pas inscrite dans Salesforce.")) return;
+  store.set("corrections", L.filter(x=>x.id!==id));
+  if (c.envoye) { const A = store.get("corr_annuler")||[]; if (!A.includes(id)) A.push(id); store.set("corr_annuler", A); }
+  const i = parCle(c.k); if (i>=0 && $("dlg").open) fiche(i);
+  syncCorr(i);
+});
 let corrEnCours = false;
 async function syncCorr(iFiche){
   const jeton = store.get("jeton"); if (!jeton || corrEnCours) return;
   corrEnCours = true;
   try {
     const loc = mesCorr();
-    const d = await appelPortail({action:"synccorrections", token:jeton, corrections:loc.filter(c=>(c.etat||"attente")==="attente")});
+    const annuler = store.get("corr_annuler")||[];
+    const d = await appelPortail({action:"synccorrections", token:jeton, corrections:loc.filter(c=>(c.etat||"attente")==="attente"), annuler});
     if (!d.ok) return;
+    if (annuler.length) store.set("corr_annuler", (store.get("corr_annuler")||[]).filter(id=>!annuler.includes(id)));
     const srv = {}; for (const c of d.corrections||[]) srv[c.id] = c;
-    const L = loc.map(c=> srv[c.id] ? Object.assign({}, c, {etat:srv[c.id].etat, resultat:srv[c.id].resultat||"", envoye:true}) : c);
-    for (const id in srv) if (!L.some(c=>c.id===id)) L.push(Object.assign({}, srv[id], {envoye:true}));   // faites depuis un autre appareil
+    const L = mesCorr().map(c=> srv[c.id] ? Object.assign({}, c, {etat:srv[c.id].etat, resultat:srv[c.id].resultat||"", envoye:true}) : c)
+      .filter(c=>c.etat!=="annulee");
+    for (const id in srv) if (srv[id].etat!=="annulee" && !annuler.includes(id) && !L.some(c=>c.id===id)) L.push(Object.assign({}, srv[id], {envoye:true}));   // faites depuis un autre appareil
     store.set("corrections", L);
     if (iFiche>=0 && $("dlg").open && !$("cr-ok")) fiche(iFiche);   // statut a jour sur la fiche ouverte
   } catch(e) {} finally { corrEnCours = false; }
@@ -1489,10 +1541,19 @@ function contactsHTML(r){
   const a1 = r.a1 ? `<div class="sous">Liste marché A1 : score ${r.a1[0]}/100${r.a1[1]?" · priorité "+esc(r.a1[1]):""}</div>` : "";
   const mail = r.mail ? `<div class="sous">Courriel général : <a href="mailto:${esc(r.mail)}">${esc(r.mail)}</a></div>` : "";
   if (!L.length) return ((mail||a1) ? mail+a1 : `<div class="sous">Aucun contact connu (Epicor, Salesforce, liste marché).</div>`) + corrBlocHTML(r);
-  const fermeC = L.length > PLI_MAX.contacts;
-  return `<div class="contacts pliable${fermeC?" ferme":""}"><b>Contacts (${L.length})</b><button type="button" class="pli-btn" data-pli="contacts" title="${fermeC?"Agrandir la liste des contacts":"Réduire la liste des contacts"}">${fermeC?"+":"−"}</button><div class="pli-corps">${L.map((c,j)=>`<div class="ct">${c[0]?`<b>${esc(c[0])}</b>`:(/\((payables|recevables)\)/.test(c[5])?`<i>Comptabilité (${/recevables/.test(c[5])?"recevables":"payables"})</i>`:"<i>Sans nom</i>")}${c[1]?" — "+esc(c[1]):""}
-    <div>${[c[2]?"☎ "+telLien(c[2]):"", c[3]?"cell. "+telLien(c[3]):"", c[4]?`<a href="mailto:${esc(c[4])}">${esc(c[4])}</a>`:""].filter(Boolean).join(" · ")}
-    <span class="sous"> · source : ${esc(c[5])}</span><a href="#" class="corr-lien" data-corr="${esc(r.k)}" data-ci="${j}">✏️ corriger</a></div></div>`).join("")}</div></div>${mail}${a1}${corrBlocHTML(r)}`;
+  // v72 : chaque contact avec SA correction la plus recente (remplace l'affichage) ou retire s'il a quitte.
+  const V = L.map((c,j)=>({c, j, k:corrDuContact(r, c)})).filter(x=>!(x.k && x.k.quitte && x.k.etat==="faite"));
+  const nb = V.filter(x=>!(x.k && x.k.quitte)).length;
+  const fermeC = V.length > PLI_MAX.contacts;
+  const ligneCt = ({c, j, k})=>{
+    if (k && k.quitte) return `<div class="ct quitte"><s>${esc(c[0]||c[4]||"Sans nom")}</s>${c[1]?" — "+esc(c[1]):""}<div class="sous">${corrEtatHTML(k)}</div></div>`;
+    const nom = k ? [k.prenom,k.nom].filter(Boolean).join(" ") : c[0];
+    const f = k ? [nom, k.titre, k.tel, k.cell, k.courriel] : [c[0], c[1], c[2], c[3], c[4]];
+    return `<div class="ct${k?" corrige":""}">${f[0]?`<b>${esc(f[0])}</b>`:(/\((payables|recevables)\)/.test(c[5])?`<i>Comptabilité (${/recevables/.test(c[5])?"recevables":"payables"})</i>`:"<i>Sans nom</i>")}${f[1]?" — "+esc(f[1]):""}
+    <div>${[f[2]?"☎ "+telLien(f[2]):"", f[3]?"cell. "+telLien(f[3]):"", f[4]?`<a href="mailto:${esc(f[4])}">${esc(f[4])}</a>`:""].filter(Boolean).join(" · ")}
+    <span class="sous"> · source : ${esc(c[5])}</span><a href="#" class="corr-lien" data-corr="${esc(r.k)}" data-ci="${j}">✏️ corriger</a></div>${k?`<div class="sous">${corrEtatHTML(k)}</div>`:""}</div>`;
+  };
+  return `<div class="contacts pliable${fermeC?" ferme":""}"><b>Contacts (${nb})</b><button type="button" class="pli-btn" data-pli="contacts" title="${fermeC?"Agrandir la liste des contacts":"Réduire la liste des contacts"}">${fermeC?"+":"−"}</button><div class="pli-corps">${V.map(ligneCt).join("")}</div></div>${mail}${a1}${corrBlocHTML(r)}`;
 }
 // ---------- Sections repliables de la fiche (Jacquot 2026-11-27) : − / + sur Contacts et Notes.
 // Repliees d'office au-dela de PLI_MAX ; le bouton agit sur la fiche ouverte seulement.
