@@ -42,8 +42,8 @@ var BALANCE_PRODUITS = {
     'Balance loader':       { code: '1200-0010', desc: 'Balance loader' },
     'Imprimante thermique': { code: '1200-0014', desc: 'Imprimante thermique' },
     'Imprimante carbone':   { code: '1200-0015', desc: 'Imprimante carbone' },
-    'Scale Lite avec cabine': { code: '1200-0020', desc: 'Balance Scale Lite avec cabine (tracteur)' },
-    'Scale Lite sans cabine': { code: '1200-0023', desc: 'Balance Scale Lite sans cabine (tracteur)' }
+    'Scale Lite avec cabine': { code: '1200-0020', desc: 'Balance Scale-Lite pour tracteur avec cabine' },
+    'Scale Lite sans cabine': { code: '1200-0023', desc: 'Balance Scale-Lite pour tracteur sans cabine' }
 };
 // Loader HITACHI : l'imprimante thermique est la Z01B-0072 (support tablette et imprimante
 // pour loader Hitachi), au meme prix, et non la 1200-0014 (Steve, 2026-12-01).
@@ -4194,7 +4194,10 @@ function updateAValiderWarning() {
         var imp = balBox.querySelector('input[name="balance-imp"]:checked');
         if (bal || imp) {
             balBox.classList.add('active');
-            status.textContent = bal ? bal.value.toUpperCase() : imp.value.toUpperCase();
+            // Scale-Lite : le libelle affiche (« ... pour tracteur avec cabine », Steve 2026-12-08),
+            // pas la valeur interne « Scale Lite avec cabine », qui reste la cle des produits.
+            var _lbS = bal && /^bal-scalelite/.test(bal.id) && bal.parentNode.querySelector('span');
+            status.textContent = bal ? (_lbS ? _lbS.textContent : bal.value).toUpperCase() : imp.value.toUpperCase();
         } else {
             balBox.classList.remove('active');
             status.textContent = 'OFF';

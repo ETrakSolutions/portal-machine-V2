@@ -36,8 +36,8 @@
     ['optm.bal_imp_carb', '+ Imprimante carbone', '1200-0015']
   ];
   var BAL_TRACTEUR = [
-    ['optm.bal_scalelite', 'Scale Lite avec cabine', '1200-0020'],
-    ['optm.bal_scalelite_sc', 'Scale Lite sans cabine', '1200-0023']
+    ['optm.bal_scalelite', 'Scale-Lite pour tracteur avec cabine', '1200-0020'],
+    ['optm.bal_scalelite_sc', 'Scale-Lite pour tracteur sans cabine', '1200-0023']
   ];
   var BALANCE_TYPES = { 'Loader': true, 'Retrocaveuse': true, 'Tracteur': true };
   var dernier = null;
