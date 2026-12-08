@@ -100,14 +100,21 @@ try:
         'Loader', 'Volvo', '2015', 'L150H', ['bal-loader'], 'ASX-12-GP')
 
     cas('CAS F - aucun PN a la source -> a confirmer a la commande',
-        'Loader', 'Kubota', '2004', 'R420', ['bal-loader'], 'À CONFIRMER')
+        'Loader', 'Kubota', '2004', 'R420', ['bal-loader'], 'FIT-TBD')
 
     # Ajoutes le 2026-09-03 avec la quantite 2 et le filet de securite.
     cas('CAS G - chargeuse SANS AUCUN fitting au dossier (1 906 cas sur 2 022) :'
         ' le filet doit poser la ligne « a confirmer »',
-        'Loader', 'Caterpillar', '2015', '910K', ['bal-loader'], 'À CONFIRMER')
+        'Loader', 'Caterpillar', '2015', '910K', ['bal-loader'], 'FIT-TBD')
 
     cas('CAS H - meme machine, balance NON cochee : aucune ligne de raccord',
-        'Loader', 'Caterpillar', '2015', '910K', [], 'À CONFIRMER')
+        'Loader', 'Caterpillar', '2015', '910K', [], 'FIT-TBD')
+    # Ajoutes le 2026-12-08 (Steve) : la note FIT-TBD sort aussi avec la Scale-Lite
+    # du tracteur, et jamais avec une imprimante seule.
+    cas('CAS I - tracteur avec Scale Lite, sans fitting au dossier : FIT-TBD',
+        'Tracteur', 'John Deere', '2024', '6155M', ['bal-scalelite'], 'FIT-TBD')
+
+    cas('CAS J - chargeuse avec imprimante SEULE : pas de FIT-TBD',
+        'Loader', 'Caterpillar', '2015', '910K', ['bal-imp-therm'], 'FIT-TBD')
 finally:
     dv.quit(); httpd.shutdown()

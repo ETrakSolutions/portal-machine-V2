@@ -1560,9 +1560,19 @@ function getKitSummary(type, fab, modele, specs) {
             });
         });
         if (Array.isArray(ovG._custom)) {
+            var KRc = window.KitRules || {};
             ovG._custom.forEach(function(c) {
                 if (c.status === 'na') return;
                 if (!customItemVisible(c, type)) return;
+                // Les 11 chargeuses dont la source n'avait aucun numero portent la ligne
+                // « À CONFIRMER » (non commandable) : elle sort desormais en FIT-TBD, le
+                // code Epicor de la note « fittings a determiner » (Steve, 2026-12-08).
+                if ((c.pn || c.code) === KRc.CODE_A_CONFIRMER && KRc.ligneRaccordAConfirmer) {
+                    var ft = KRc.ligneRaccordAConfirmer();
+                    kitG.push({ code: ft.code, name: customName(ft), status: 'Obligatoire',
+                                optExplicit: true, optBalance: true });
+                    return;
+                }
                 kitG.push({
                     code: c.pn || c.code,
                     name: customName(c),
@@ -1581,8 +1591,10 @@ function getKitSummary(type, fab, modele, specs) {
         // Regle et libelles dans js/kit-rules.js, la source unique ; elle se retire
         // d'elle-meme des qu'un vrai numero est saisi pour la machine.
         var KRb = window.KitRules || {};
+        // 2026-12-08 : seulement si une BALANCE (Scale-Pro / Scale-Lite) est choisie —
+        // une imprimante seule ne demande pas de fitting.
         if (KRb.raccordBalanceRequis && KRb.raccordBalanceRequis(type)
-            && optionIsSelected('balance')
+            && document.querySelector('#toggle-balance input[name="balance-type"]:checked')
             && !kitG.some(function (it) { return it.optBalance; })) {
             var rc = KRb.ligneRaccordAConfirmer();
             kitG.push({

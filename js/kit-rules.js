@@ -228,7 +228,12 @@
   // Tracteur volontairement ABSENT : on ne sait pas si la Scale Lite demande un
   // raccord, et aucune des 8 708 entrees n'en documente un. A trancher par Jacquot
   // avant de l'ajouter — pas devine.
-  var TYPES_RACCORD_BALANCE = { 'Loader': true };
+  // 2026-12-08 (Steve) : la regle vaut pour toute balance vendue — Scale-Pro (1200-0010,
+  // loader et retrocaveuse) et Scale-Lite (1200-0020/0023, tracteur) —, et la ligne porte
+  // le code Epicor FIT-TBD (« Fittings a determiner selon la machine », 0 $) pour partir
+  // dans « Copier pour Epicor » et s'imprimer sur la soumission du client.
+  var TYPES_RACCORD_BALANCE = { 'Loader': true, 'Retrocaveuse': true, 'Tracteur': true };
+  var CODE_FIT_TBD = 'FIT-TBD';
   function raccordBalanceRequis(type) {
     return !!TYPES_RACCORD_BALANCE[type];
   }
@@ -236,10 +241,10 @@
   // `_custom`, pour traverser l'affichage, le courriel et les prix a l'identique.
   function ligneRaccordAConfirmer() {
     return {
-      code: CODE_A_CONFIRMER, pn: '',
-      desc: 'Raccord hydraulique — numéro à confirmer à la commande',
-      desc_en: 'Hydraulic fitting — part number to be confirmed at order',
-      status: 'r', opt: 'balance', qty: 2
+      code: CODE_FIT_TBD, pn: CODE_FIT_TBD,
+      desc: 'Fittings à déterminer selon la machine',
+      desc_en: 'Fittings to be determined based on the machine',
+      status: 'r', opt: 'balance', qty: 1
     };
   }
 
@@ -248,6 +253,7 @@
     DRAIN_EXCLUS: DRAIN_EXCLUS,
     CODES_NON_COMMANDABLES: CODES_NON_COMMANDABLES,
     CODE_A_CONFIRMER: CODE_A_CONFIRMER,
+    CODE_FIT_TBD: CODE_FIT_TBD,
     estCommandable: estCommandable,
     raccordBalanceRequis: raccordBalanceRequis,
     ligneRaccordAConfirmer: ligneRaccordAConfirmer,
