@@ -1149,6 +1149,8 @@
                 // « CAT » regroupe sous « Caterpillar » dans la BD (Steve, 2026-12-03) : les fiches deja
                 // enregistrees sous « CAT » suivent ; elles passent a « Caterpillar » a la prochaine sauvegarde.
                 if (/^cat$/i.test(String(n.fabricant || '').trim())) n.fabricant = 'Caterpillar';
+                // « Volvo CE » regroupe sous « Volvo » (Steve, 2026-12-09), meme principe.
+                if (/^volvo\s*ce$/i.test(String(n.fabricant || '').trim())) n.fabricant = 'Volvo';
                 return n; });
             ETAT.peutValider = !!d.peutValider;
             dessinerFiltres();   // machines hors base des notes
