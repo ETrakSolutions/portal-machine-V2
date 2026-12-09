@@ -105,7 +105,11 @@
                     var mods = data[ty][f][y];
                     if (!mods || typeof mods !== 'object') return;
                     Object.keys(mods).filter(function (m) { return m.charAt(0) !== '_'; }).forEach(function (m) {
-                        if (cles(m).indexOf(t) < 0) return;
+                        // Une partie du nom du fabricant tapee dans le modele (Steve, 2026-12-09) :
+                        // « Volvo » + « CE EWR130E » = « Volvo CE » + « EWR130E ». On compare alors
+                        // fabricant + modele colles ensemble.
+                        var ks = cles(m), nff = normFab(f);
+                        if (ks.indexOf(t) < 0 && !ks.some(function (k) { return nff + k === nf + t; })) return;
                         if (!vus[m]) { vus[m] = { type: ty, fab: f, modele: m, annees: [] }; res.push(vus[m]); }
                         vus[m].annees.push(y);
                     });
