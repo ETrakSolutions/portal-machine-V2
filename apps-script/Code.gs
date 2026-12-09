@@ -2052,7 +2052,10 @@ var INST_COL_DONNEES = 9;
 var INST_MAX_NOTE = 45000;     // caracteres de JSON par note (une cellule en porte 50 000)
 var INST_MAX_PHOTO = 700000;   // caracteres base64 (~520 Ko) ; la page envoie ~350 Ko
 var INST_PRODUITS = { limiteur: 'Limiteur de portée', godet_avant: 'Limiteur godet avant', idc: 'Indicateur de charge',
-                      creusage: 'Guide de creusage', camera: 'Caméra', nacelle: 'Options nacelle', balance: 'Balance' };
+                      creusage: 'Guide de creusage', camera: 'Caméra', nacelle: 'Options nacelle',
+                      // Balance separee en Scale Pro (loader, retrocaveuse) et Scale Lite (tracteur,
+                      // telescopique) — Steve, 2026-12-09. La cle « balance » reste celle de la Scale Pro.
+                      balance: 'Balance Scale Pro', balance_lite: 'Balance Scale Lite' };
 var INST_SITE = 'https://etraksolutions.github.io/portal-machine-V2/';
 
 function _instFeuille(creer) {
