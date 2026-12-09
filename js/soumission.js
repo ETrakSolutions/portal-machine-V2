@@ -834,6 +834,12 @@ var comboModele = null, comboFabricant = null;
             else appliquer(e);
         }
     });
+    // Curseur dans la recherche rapide a l'ouverture (Steve, 2026-12-09) : ordinateur seulement,
+    // et seulement si aucune machine n'est deja choisie.
+    var champRech = document.getElementById('recherche-machine');
+    if (champRech && !selectType.value && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+        try { champRech.focus({ preventScroll: true }); } catch (e) { champRech.focus(); }
+    }
     selectAnnee.addEventListener('change', function () { selectAnnee.classList.remove('annee-a-choisir'); });
     // Le type choisi a la main n'est plus « deduit ».
     selectType.addEventListener('change', function () { if (deduit) deduit.hidden = true; selectAnnee.classList.remove('annee-a-choisir'); });

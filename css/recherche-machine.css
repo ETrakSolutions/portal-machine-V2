@@ -11,3 +11,16 @@
 .recherche-ou::before, .recherche-ou::after { content: ""; flex: 1; border-top: 1px solid var(--border); }
 .type-deduit { display: block; margin-top: 5px; font-size: 0.72rem; color: #7ED957; }
 .type-deduit[hidden] { display: none; }
+
+/* Soumission : recherche rapide en vedette (Steve, 2026-12-09). Classes posees seulement dans soumission.html. */
+.recherche-vedette { background: linear-gradient(135deg, rgba(0,98,204,0.18), rgba(0,98,204,0.06)); border: 2px solid var(--etrak-orange); border-radius: 12px; padding: 18px 20px 16px; margin-bottom: 0; box-shadow: 0 0 24px rgba(0,98,204,0.25); }
+.recherche-vedette > label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 1.05rem; color: var(--white); margin-bottom: 10px; }
+.recherche-pastille { font-size: 0.66rem; background: var(--etrak-orange); color: var(--white); border-radius: 20px; padding: 3px 10px; letter-spacing: 0.06em; }
+.recherche-vedette .recherche-champ { height: 56px; font-size: 1.15rem; padding-left: 3rem; background-size: 22px; background-position: 1rem center; border-color: var(--etrak-blue); background-color: #141414; }
+.recherche-astuce { font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px; }
+.recherche-vedette + .recherche-ou { margin: 16px 0 12px; }
+.selecteurs-estompes { opacity: 0.55; transition: opacity 0.2s; }
+.selecteurs-estompes:hover, .selecteurs-estompes:focus-within,
+.selecteurs-estompes:has(#filtre-fabricant:not(:disabled)) { opacity: 1; } /* machine en cours : pleine couleur */
+.selecteurs-estompes .label-num { color: #9CC3FF; background: rgba(0,98,204,0.35); }
+@media (max-width: 768px) { .recherche-vedette { padding: 14px; } .recherche-vedette .recherche-champ { height: 50px; font-size: 1.05rem; } }
