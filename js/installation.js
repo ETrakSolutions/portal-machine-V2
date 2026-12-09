@@ -59,7 +59,10 @@
             { k: 'articulee', fr: 'Nacelle articulée', en: 'Articulated boom' }, { k: 'gauche_droite', fr: 'Gestion gauche-droite', en: 'Left-right management' },
             { k: 'drainage', fr: 'Drainage', en: 'Drainage' }, { k: 'pignon', fr: 'Rotation pignon et crémaillère', en: 'Rack-and-pinion rotation' },
             { k: 'fleche', fr: 'Flèche de nacelle', en: 'Boom lift jib' }] },
-        { k: 'balance', fr: 'Balance ST-7', en: 'ST-7 Scale', options: [] }
+        // Balance separee (Steve, 2026-12-09) : Scale Pro (cle « balance », loader et retrocaveuse)
+        // et Scale Lite (cle « balance_lite », tracteur et telescopique). Ancien libelle : Balance ST-7.
+        { k: 'balance', fr: 'Balance Scale Pro', en: 'Scale Pro', options: [] },
+        { k: 'balance_lite', fr: 'Balance Scale Lite', en: 'Scale Lite', options: [] }
     ];
     // Produits et options offerts selon le type de machine : memes regles que la tuile
     // Soumission (applyTypeRestrictions et applyRotationRestriction de soumission.js) —
@@ -72,7 +75,8 @@
         nacelle: function (t) { return t === 'Nacelle'; },
         // Telescopique : Scale Lite offerte dans la banque SEULEMENT (Steve, 2026-11-30) —
         // il y en a d'installees sur le terrain ; la Soumission, elle, n'en vend pas encore.
-        balance: function (t) { return t === 'Loader' || t === 'Retrocaveuse' || t === 'Tracteur' || estTele(t); }
+        balance: function (t) { return t === 'Loader' || t === 'Retrocaveuse'; },
+        balance_lite: function (t) { return t === 'Tracteur' || estTele(t); }
     };
     function estTele(t) { return /telehandler|t[eé]lescopique/i.test(t || ''); }
     var OPT_TYPES = {
@@ -85,7 +89,8 @@
     function produitsPour(t) { return PRODUITS.filter(function (p) { return !typeConnu(t) || !PROD_TYPES[p.k] || PROD_TYPES[p.k](t); }); }
     function optionsPour(p, t) { return p.options.filter(function (o) { return !typeConnu(t) || !OPT_TYPES[o.k] || OPT_TYPES[o.k](t); }); }
     function produit(k) { return PRODUITS.filter(function (p) { return p.k === k; })[0]; }
-    // Sur un tracteur (et un telescopique), la balance est la Scale Lite (meme nom que dans Soumission).
+    // Ancienne fiche « balance » sur un tracteur ou un telescopique (avant la separation du
+    // 2026-12-09) : c'est une Scale Lite.
     function nomProduit(k, t) {
         if (k === 'balance' && (t === 'Tracteur' || estTele(t))) return tx('Balance Scale Lite', 'Scale Lite');
         var p = produit(k); return p ? (enAnglais() ? p.en : p.fr) : k;
