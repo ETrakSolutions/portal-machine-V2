@@ -124,7 +124,8 @@
     // Avant de demander l'ajout : si la machine (ou une machine proche) est deja dans la base,
     // la fenetre `modal` le dit et propose de l'ouvrir. o = { data, type, fab, modele, annee,
     // modal, onChoisir(annee, modele), onContinuer(), onAnnuler(),
-    // onAutreType(type, fab, annee, modele) (facultatif) }.
+    // onAutreType(type, fab, annee, modele) (facultatif),
+    // onDemanderAutreType(type, fab, modele, annee) (facultatif) }.
     // Ordre : 1) meme machine dans ce type ; 2) meme modele dans un AUTRE type ;
     // 3) machines semblables dans ce type ; sinon la demande part.
     function verifierAvantDemande(o) {
@@ -153,6 +154,13 @@
                 var y = s.annees.indexOf(String(o.annee)) >= 0 ? String(o.annee) : s.annees[s.annees.length - 1];
                 html += '<button type="button" class="modal-btn modal-btn-create" style="text-align:left" data-mm="autre" data-type="' + esc(s.type) + '" data-fab="' + esc(s.fab) + '" data-annee="' + esc(y) + '" data-modele="' + esc(s.modele) + '">' +
                     esc(nomType(s.type)) + ' : ' + esc(s.fab) + ' <strong>' + esc(s.modele) + '</strong> — ' + esc(annees(s.annees)) + '</button>';
+                // Annee demandee absente de ce modele (Steve, 2026-12-09 : Volvo EWR130E 2027) :
+                // on offre de demander l'ajout directement dans le bon type, sans tout recommencer.
+                if (o.onDemanderAutreType && o.annee && s.annees.indexOf(String(o.annee)) < 0) {
+                    html += '<button type="button" class="modal-btn" style="text-align:left" data-mm="demander-autre" data-type="' + esc(s.type) + '" data-fab="' + esc(s.fab) + '" data-annee="' + esc(o.annee) + '" data-modele="' + esc(s.modele) + '">' +
+                        esc(t('mm.other_type_request', 'Demander la création : {type} {fab} {modele} — {annee}',
+                            { type: nomType(s.type), fab: s.fab, modele: s.modele, annee: o.annee })) + '</button>';
+                }
             });
             html += '</div><div class="modal-buttons">' +
                 '<button type="button" class="modal-btn modal-btn-cancel" data-mm="annuler">' + esc(t('common.annuler', 'Annuler')) + '</button>' +
@@ -185,6 +193,7 @@
             b.addEventListener('click', function () {
                 var a = b.getAttribute('data-mm');
                 if (a === 'choisir') o.onChoisir(b.getAttribute('data-annee'), b.getAttribute('data-modele'));
+                else if (a === 'demander-autre') o.onDemanderAutreType(b.getAttribute('data-type'), b.getAttribute('data-fab'), b.getAttribute('data-modele'), b.getAttribute('data-annee'));
                 else if (a === 'autre') o.onAutreType(b.getAttribute('data-type'), b.getAttribute('data-fab'), b.getAttribute('data-annee'), b.getAttribute('data-modele'));
                 else if (a === 'continuer') o.onContinuer();
                 // « continuer quand meme » apres l'avertissement d'autre type : on reprend la

@@ -1780,6 +1780,14 @@ function showSoumissionCustomModelModal(type, fab) {
                 selectType.value = ty; doTypeChange();
                 selectFabricant.value = f; doFabChange();
                 ouvrirMachineExistante(ty, f, y, m);
+            },
+            // Le modele existe dans un autre type, mais pas pour l'annee demandee (Steve, 2026-12-09) :
+            // on bascule le type et le fabricant, puis on offre la demande d'ajout de cette annee.
+            onDemanderAutreType: function (ty, f, m, y) {
+                modal.remove();
+                selectType.value = ty; doTypeChange();
+                selectFabricant.value = f; doFabChange();
+                showSoumissionRequestPanel(ty, f, m, y);
             }
         });
     });
