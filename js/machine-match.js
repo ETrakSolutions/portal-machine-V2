@@ -84,12 +84,22 @@
     // de « proche » : PC210 / PC220 d'un autre type ne veut rien dire). « CAT » = « Caterpillar ».
     var ALIAS_FAB = { cat: 'caterpillar' };
     function normFab(f) { var n = norm(f); return ALIAS_FAB[n] || n; }
+    // Meme fabricant sous deux noms selon le type (Steve, 2026-12-09) : Luna a demande un
+    // « Loader Volvo EWR130E », alors que l'EWR130E est une excavatrice rangee sous « Volvo CE »
+    // (les loaders sont sous « Volvo »). Un nom qui commence par l'autre est la meme famille :
+    // Volvo / Volvo CE, Case / Case IH, Terex / Terex Franna, Genie / Genie (Terex). Sans risque :
+    // le nom du modele doit quand meme etre identique, et ce n'est qu'une proposition.
+    function memeFamille(a, b) {
+        if (a === b) return true;
+        if (a.length < 4 || b.length < 4) return false;
+        return a.indexOf(b) === 0 || b.indexOf(a) === 0;
+    }
     // -> [{ type, fab, modele, annees:[...] }]
     function autresTypes(data, type, fab, modele) {
         var t = norm(modele), nf = normFab(fab), res = [];
         if (!t || !nf || !data) return res;
         Object.keys(data).filter(function (ty) { return ty !== type && ty.charAt(0) !== '_'; }).forEach(function (ty) {
-            Object.keys(data[ty] || {}).filter(function (f) { return f.charAt(0) !== '_' && normFab(f) === nf; }).forEach(function (f) {
+            Object.keys(data[ty] || {}).filter(function (f) { return f.charAt(0) !== '_' && memeFamille(normFab(f), nf); }).forEach(function (f) {
                 var vus = {};
                 Object.keys(data[ty][f] || {}).filter(function (y) { return y.charAt(0) !== '_'; }).forEach(function (y) {
                     var mods = data[ty][f][y];
