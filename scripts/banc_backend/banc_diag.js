@@ -227,5 +227,27 @@ panneTraduction = false;
 check('anglais seulement + traduction en panne : brouillon, francais manquant, validation refusee', a4.ok && a4.fiche.bilingue === false
   && a4.fiche.symptome === '' && post({ action: 'validediag', token: K, id: a4.fiche.id }).error === 'traduction incomplete');
 
+// ---- Plusieurs produits par fiche (Steve, 2026-12-09) ----
+check('getdiag annonce multiProduits', post({ action: 'getdiag', token: K }).multiProduits === true);
+let m1 = post({ action: 'savediag', token: K, fiche: { produit: 'Caméras', produits: ['Caméras', 'Balance', '', 'Balance', 'IDC'],
+  symptome: 'Pas d\'image', causes: [{ cause: 'Câble', solution: 'Changer le câble' }] } });
+check('plusieurs produits : principal en tete, vides et doublons retires', m1.ok && m1.fiche.produit === 'Caméras'
+  && JSON.stringify(m1.fiche.produits) === JSON.stringify(['Caméras', 'Balance', 'IDC']));
+let ligneM1 = Object.values(feuilles)[0].rows.filter(r => r[0] === m1.fiche.id)[0];
+check('feuille : colonne produit = liste jointe', ligneM1 && ligneM1[2] === 'Caméras / Balance / IDC');
+let m2 = post({ action: 'savediag', token: K, fiche: { produit: 'Balance', produits: ['Caméras'], symptome: 'Pas d\'image',
+  causes: [{ cause: 'Câble', solution: 'Changer le câble' }] } });
+check('principal ajoute meme s\'il manque dans la liste', m2.ok && JSON.stringify(m2.fiche.produits) === JSON.stringify(['Balance', 'Caméras']));
+let m3 = post({ action: 'savediag', token: K, fiche: { produit: 'Balance', symptome: 'Ancien format', causes: [{ cause: 'c', solution: 's' }] } });
+check('sans produits (ancienne page) : produits = [produit]', m3.ok && JSON.stringify(m3.fiche.produits) === JSON.stringify(['Balance']));
+let beaucoup = []; for (let i = 0; i < 15; i++) beaucoup.push('P' + i);
+let m4 = post({ action: 'savediag', token: K, fiche: { produit: 'Balance', produits: beaucoup, symptome: 'Plafond', causes: [{ cause: 'c', solution: 's' }] } });
+check('plafond de 10 produits', m4.ok && m4.fiche.produits.length === 10 && m4.fiche.produits[0] === 'Balance');
+let pm1 = post({ action: 'savediag', token: T, fiche: { id: m1.fiche.id, produit: 'Caméras', produits: ['Caméras', 'Limiteur'],
+  symptome: m1.fiche.symptome, causes: m1.fiche.causes, en: m1.fiche.en } });
+let vm1 = pm1.ok && post({ action: 'validediag', token: K, id: pm1.fiche.id });
+check('proposition validee : la liste de produits remplace celle de l\'originale', pm1.proposition === true && vm1.ok
+  && vm1.fiche.id === m1.fiche.id && JSON.stringify(vm1.fiche.produits) === JSON.stringify(['Caméras', 'Limiteur']));
+
 console.log(ok + ' OK, ' + ko + ' ECHEC');
 process.exit(ko ? 1 : 0);

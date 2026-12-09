@@ -109,7 +109,7 @@
     function proche(a, b) { return a === b || (a.length >= 3 && b.length >= 3 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)); }
     function points(f, mots) {
         var e = en(f), ec = e.causes || [];
-        var zones = [[racines(f.symptome + ' ' + f.code + ' ' + f.motsCles + ' ' + e.symptome + ' ' + e.motsCles), 3], [racines(f.produit), 2],
+        var zones = [[racines(f.symptome + ' ' + f.code + ' ' + f.motsCles + ' ' + e.symptome + ' ' + e.motsCles), 3], [racines(prods(f).join(' ')), 2],
                      [racines(f.causes.map(function (c, i) { return c.cause + ' ' + c.pieces + ' ' + ((ec[i] || {}).cause || ''); }).join(' ')), 2],
                      [racines(f.causes.map(function (c, i) { return c.solution + ' ' + ((ec[i] || {}).solution || ''); }).join(' ')), 1]];
         var total = 0;
@@ -120,11 +120,13 @@
         });
         return total;
     }
+    // Plusieurs produits par fiche (Steve, 2026-12-09). f.produit = principal ; f.produits = tous.
+    function prods(f) { return (f.produits && f.produits.length) ? f.produits : [f.produit]; }
     function visibles() {
         var prod = $('f-produit').value, mots = racines($('f-q').value), lang = enAnglais() ? 'en' : 'fr';
         var l = ETAT.fiches.filter(function (f) {
             if (ETAT.vue === 'brouillons' && f.statut !== 'brouillon') return false;
-            return !prod || f.produit === prod;
+            return !prod || prods(f).indexOf(prod) >= 0;
         });
         var ordre = function (a, b) { return a.produit === b.produit ? titre(a).localeCompare(titre(b), lang) : a.produit.localeCompare(b.produit, lang); };
         if (!mots.length) return l.sort(ordre);
@@ -135,7 +137,7 @@
     function original(id) { return ETAT.fiches.filter(function (f) { return f.id === id; })[0]; }
     function carte(f) {
         var prop = f.remplace ? original(f.remplace) : null;
-        var tags = '<span class="dg-tag prod">' + esc(nomProd(f.produit)) + '</span>' + (f.code ? ' <span class="dg-tag code">' + esc(enAnglais() ? ((f.en && f.en.code) || codeTxt(f.code)) : f.code) + '</span>' : '') +
+        var tags = prods(f).map(function (p) { return '<span class="dg-tag prod">' + esc(nomProd(p)) + '</span>'; }).join(' ') + (f.code ? ' <span class="dg-tag code">' + esc(enAnglais() ? ((f.en && f.en.code) || codeTxt(f.code)) : f.code) + '</span>' : '') +
             (f.statut === 'brouillon' ? ' <span class="dg-tag brouillon">' + esc(f.remplace ? T('diag.tag_proposition', 'Proposition de modification') : T('diag.tag_brouillon', 'Brouillon à valider')) + '</span>' : '') +
             (f.bilingue === false ? ' <span class="dg-tag en-manque">' + esc(T('diag.tag_trad', 'Traduction incomplète')) + '</span>' : '');
         // Validateur, brouillon : l'autre langue sous chaque ligne, pour reviser la traduction.
@@ -279,6 +281,7 @@
         if (f && ETAT.produits.indexOf(f.produit) < 0) {        // produit retire de la liste depuis
             var o = document.createElement('option'); o.textContent = f.produit; $('e-produit').appendChild(o); $('e-produit').value = f.produit;
         }
+        dessinerAussi(f ? prods(f).filter(function (p) { return p !== f.produit; }) : []);
         $('e-symptome').value = f ? f.symptome : '';
         $('e-code').value = f ? f.code : '';
         $('e-mots').value = f ? f.motsCles : '';
@@ -294,6 +297,21 @@
         $('dg-edit').scrollIntoView({ behavior: 'smooth', block: 'start' });
         $(f ? (enAnglais() ? 'e-symptome-en' : 'e-symptome') : 'e-produit').focus();
     }
+    // « S'applique aussi a » : les autres produits, en cases a cocher (le principal est exclu).
+    function aussiCoches() {
+        return [].filter.call($('e-aussi').querySelectorAll('input'), function (i) { return i.checked; }).map(function (i) { return i.value; });
+    }
+    function dessinerAussi(coches) {
+        $('w-aussi').style.display = ETAT.multi ? '' : 'none';
+        var princ = $('e-produit').value, liste = ETAT.produits.slice();
+        coches.forEach(function (p) { if (liste.indexOf(p) < 0) liste.push(p); });   // produit retire de la liste depuis
+        $('e-aussi').innerHTML = liste.filter(function (p) { return p && p !== princ; }).map(function (p) {
+            var on = coches.indexOf(p) >= 0;
+            return '<label' + (on ? ' class="on"' : '') + '><input type="checkbox" value="' + esc(p) + '"' + (on ? ' checked' : '') + '>' + esc(nomProd(p)) + '</label>';
+        }).join('');
+    }
+    $('e-aussi').addEventListener('change', function (e) { if (e.target.parentNode) e.target.parentNode.classList.toggle('on', e.target.checked); });
+    $('e-produit').addEventListener('change', function () { dessinerAussi(aussiCoches()); });
     function fermerEdition() { $('dg-edit').style.display = 'none'; ETAT.edition = null; }
     $('b-nouvelle').addEventListener('click', function () { ouvrirEdition(null); });
     $('b-annuler').addEventListener('click', fermerEdition);
@@ -302,7 +320,8 @@
         var val = function (d, s) { return d.querySelector(s).value.trim(); };
         var causes = [].map.call($('e-causes').children, function (d) { return { cause: val(d, '.c-cause'), solution: val(d, '.c-sol'), pieces: val(d, '.c-pieces') }; });
         var causesEn = [].map.call($('e-causes').children, function (d) { return { cause: val(d, '.c-cause-en'), solution: val(d, '.c-sol-en') }; });
-        return { produit: $('e-produit').value, symptome: $('e-symptome').value.trim(), code: $('e-code').value.trim(), motsCles: $('e-mots').value.trim(), causes: causes,
+        var princ = $('e-produit').value;
+        return { produit: princ, produits: princ ? [princ].concat(ETAT.multi ? aussiCoches() : []) : [], symptome: $('e-symptome').value.trim(), code: $('e-code').value.trim(), motsCles: $('e-mots').value.trim(), causes: causes,
                  en: { symptome: $('e-symptome-en').value.trim(), motsCles: $('e-mots-en').value.trim(), causes: causesEn } };
     }
     // Obligatoire dans AU MOINS une langue (le serveur traduit l'autre).
@@ -355,6 +374,7 @@
     window.addEventListener('langchange', function () {
         dessinerProduits();
         dessiner();
+        if ($('dg-edit').style.display === 'block') dessinerAussi(aussiCoches());
         traduireZone($('dg-edit'));
         if ($('dg-edit').style.display === 'block') { noteEdition(ETAT.edition); ordonnerLangues($('dg-edit')); numeroter(); }
     });
@@ -366,6 +386,7 @@
             if (!d || !d.ok) { $('dg-compte').textContent = msgErreur(d); return; }
             ETAT.fiches = d.fiches || [];
             ETAT.peutValider = !!d.peutValider;
+            ETAT.multi = !!d.multiProduits;          // serveur v-multi deploye : sinon, un seul produit
             if (d.produits && d.produits.length) ETAT.produits = d.produits;
             dessinerProduits();
             dessiner();

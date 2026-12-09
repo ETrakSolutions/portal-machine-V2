@@ -1792,15 +1792,23 @@ function _diagCellule(s) {
 function _diagEcrire(sh, f) {
   var copie = {};
   Object.keys(f).forEach(function (k) { if (k !== '_ligne') copie[k] = f[k]; });
-  var ligne = [f.id, f.statut, _diagCellule(f.produit), _diagCellule(f.symptome), f.modifieLe,
+  var ligne = [f.id, f.statut, _diagCellule(_diagProduits(f).join(' / ')), _diagCellule(f.symptome), f.modifieLe,
                _diagCellule(f.modifieParNom), JSON.stringify(copie)];
   if (f._ligne) sh.getRange(f._ligne, 1, 1, ligne.length).setValues([ligne]);
   else sh.appendRow(ligne);
 }
 
+// Plusieurs produits par fiche (Steve, 2026-12-09) : un meme trouble peut toucher plusieurs
+// systemes de la meme facon. f.produit reste le premier (produit principal, compatibilite) ;
+// f.produits porte la liste complete. Une ancienne fiche sans f.produits = [f.produit].
+var DIAG_MAX_PRODUITS = 10;
+function _diagProduits(f) {
+  return (f && Array.isArray(f.produits) && f.produits.length) ? f.produits : [f && f.produit ? f.produit : ''];
+}
+
 // Liste blanche de ce qui sort vers la page : jamais un courriel.
 function _diagVue(f, a) {
-  return { id: f.id, statut: f.statut, produit: f.produit, symptome: f.symptome, code: f.code || '',
+  return { id: f.id, statut: f.statut, produit: f.produit, produits: _diagProduits(f), symptome: f.symptome, code: f.code || '',
            motsCles: f.motsCles || '', causes: (f.causes || []).map(function (c) {
              return { cause: c.cause, solution: c.solution, pieces: c.pieces || '' }; }),
            auteurNom: f.auteurNom || '', creeLe: f.creeLe || '', modifieParNom: f.modifieParNom || '',
@@ -1820,6 +1828,11 @@ function _diagContenu(x) {
             motsCles: str(x.motsCles, 200), causes: [],
             enSoumis: { symptome: str(en.symptome, 300), motsCles: str(en.motsCles, 200), causes: [] } };
   if (!c.produit) return { error: 'produit requis' };
+  c.produits = [c.produit];
+  (Array.isArray(x.produits) ? x.produits : []).forEach(function (p) {
+    p = str(p, 80);
+    if (p && c.produits.indexOf(p) < 0 && c.produits.length < DIAG_MAX_PRODUITS) c.produits.push(p);
+  });
   if (!c.symptome && !c.enSoumis.symptome) return { error: 'symptome requis' };
   var l = Array.isArray(x.causes) ? x.causes : [], le = Array.isArray(en.causes) ? en.causes : [];
   for (var i = 0; i < Math.max(l.length, le.length) && c.causes.length < DIAG_MAX_CAUSES; i++) {
@@ -1834,7 +1847,7 @@ function _diagContenu(x) {
   if (!c.causes.length) return { error: 'au moins une cause' };
   return c;
 }
-var DIAG_CHAMPS = ['produit', 'symptome', 'code', 'motsCles', 'causes', 'en', 'src'];
+var DIAG_CHAMPS = ['produit', 'produits', 'symptome', 'code', 'motsCles', 'causes', 'en', 'src'];
 
 // ---- Fiches bilingues (Steve, 2026-10-21) ----
 // On ecrit dans SA langue ; le serveur traduit vers l'autre a l'enregistrement (LanguageApp,
@@ -1906,7 +1919,7 @@ function getDiag(body) {
   try { fiches = _diagLire(_diagFeuille(false)); } catch (e) { return { error: 'diag unreadable' }; }
   var produits = [];
   try { var s = _readSav(); if (s && s.produits) produits = s.produits; } catch (e) {}
-  return { ok: true, peutValider: a.valideur, nom: a.nom, produits: produits,
+  return { ok: true, peutValider: a.valideur, nom: a.nom, produits: produits, multiProduits: true,
            fiches: fiches.filter(function (f) { return f.statut === 'valide' || a.valideur || f.auteur === a.moi; })
                          .map(function (f) { return _diagVue(f, a); }) };
 }
