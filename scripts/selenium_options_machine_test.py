@@ -112,7 +112,7 @@ try:
     print('--- 2) loader LiuGong 835HV (2023) ---')
     check('selection', choisir('Loader', 'LiuGong', '2023', '835HV'))
     e = etat()
-    check('cartes %s' % titres(e), titres(e) == ['Limiteur', 'Balance ST-7', 'Caméra'])
+    check('cartes %s' % titres(e), titres(e) == ['Limiteur', 'Balance Scale Pro', 'Caméra'])
     check('Limiteur : Hauteur seule', [x['lab'] for x in carte(e, 'Limiteur')['l']] == ['Hauteur'])
     bal = carte(e, 'Balance')
     rouges = [x['code'] for x in bal['l'] if x['r']]

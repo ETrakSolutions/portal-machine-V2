@@ -36,7 +36,7 @@ var OPTION_CODES = {
 // modele de balance, puis l'imprimante. La Scale Lite est reservee au tracteur
 // et n'a pas d'imprimante : avec cabine 1200-0020, sans cabine 1200-0023
 // (ajoutee par Jacquot le 2026-10-16).
-// Balance ST-7 : on ne vend plus que la balance loader 1200-0010. La balance en
+// Balance Scale Pro (ancien nom : ST-7) : on ne vend plus que la balance loader 1200-0010. La balance en
 // valise 1200-0011 est retiree du portail (decision de Steve, 2026-09-30).
 var BALANCE_PRODUITS = {
     'Balance loader':       { code: '1200-0010', desc: 'Balance loader' },
@@ -1200,7 +1200,7 @@ function applyTypeRestrictions(type) {
     var isExc = (type === 'Excavatrice');
     var isExcOrBackhoe = (type === 'Excavatrice' || type === 'Retrocaveuse');
 
-    // Balance ST-7 : la balance loader 1200-0010 (la balance en valise 1200-0011
+    // Balance Scale Pro : la balance loader 1200-0010 (la balance en valise 1200-0011
     // est retiree du portail par Steve le 2026-09-30) — plus UNE imprimante au
     // choix : 1200-0014 thermique ou 1200-0015 carbone.
     // Perimetre fixe par Jacquot le 2026-08-05 : LOADER seulement. Elargi par
@@ -1235,14 +1235,14 @@ function applyTypeRestrictions(type) {
             // Tracteur : Scale Lite SEULEMENT (0020 avec cabine / 0023 sans
             // cabine), sans imprimante. Loader : la balance loader 0010 + le
             // choix d'imprimante.
-            // Le titre « Balance ST-7 » melait les vendeurs sur un tracteur
+            // L'ancien titre « Balance ST-7 » melait les vendeurs sur un tracteur
             // (demande de Jacquot, 2026-10-16) : il devient « Balance Scale Lite ».
             var balLab = balBox.querySelector('.toggle-label');
             if (balLab) {
                 var balCle = isTracteur ? 'soumission.balance_tracteur' : 'soumission.balance';
                 balLab.setAttribute('data-i18n', balCle);
                 balLab.textContent = (typeof i18n !== 'undefined') ? i18n.t(balCle)
-                                   : (isTracteur ? 'Balance Scale Lite' : 'Balance ST-7');
+                                   : (isTracteur ? 'Balance Scale Lite' : 'Balance Scale Pro');
             }
             // La Scale-Lite n'a pas d'imprimante : la note ne parle que de la balance (Steve, 2026-12-08).
             var balNote = balBox.querySelector('.sub-note');

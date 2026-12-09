@@ -103,9 +103,9 @@
       cartes.push({ titre: t('optm.f_creusage', 'Guide de creusage'), items: CREUSAGE.map(opt), pieces: pieces(custom, 'creusage', type) });
       cartes.push({ titre: t('optm.f_idc', 'Indicateur de charge'), items: IDC.map(opt), pieces: pieces(custom, 'idc', type) });
     }
-    // 3. Balance : loader, retrocaveuse (ST-7) ; tracteur (Scale Lite, sans imprimante).
+    // 3. Balance : loader, retrocaveuse (Scale Pro, anciennement ST-7) ; tracteur (Scale Lite, sans imprimante).
     if (BALANCE_TYPES[type]) {
-      cartes.push({ titre: isTracteur ? t('soumission.balance_tracteur', 'Balance Scale Lite') : t('soumission.balance', 'Balance ST-7'),
+      cartes.push({ titre: isTracteur ? t('soumission.balance_tracteur', 'Balance Scale Lite') : t('soumission.balance', 'Balance Scale Pro'),
                     items: (isTracteur ? BAL_TRACTEUR : BAL_LOADER).map(opt).map(function (o) {
                       // Loader HITACHI : imprimante thermique = Z01B-0072 (Steve, 2026-12-01).
                       if (o.code === '1200-0014' && type === 'Loader' && /hitachi/i.test(fab || '')) o.code = 'Z01B-0072';

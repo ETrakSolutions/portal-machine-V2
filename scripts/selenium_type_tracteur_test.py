@@ -177,7 +177,7 @@ try:
             "return document.querySelectorAll('input[name=\"balance-type\"]:checked').length;") == 1)
         # retour a une vraie machine Loader : le titre redevient ST-7
         choisir_machine('Loader')
-        check('Loader : titre = Balance ST-7 (%s)' % titre(), titre() == 'Balance ST-7')
+        check('Loader : titre = Balance ST-7 (%s)' % titre(), titre() == 'Balance Scale Pro')
         check('Loader : Scale Lite masquee', not offerte('sub-bal-scalelite') and not offerte('sub-bal-scalelite-sc'))
         check('Loader : balance loader offerte', offerte('bal-loader'))
 
