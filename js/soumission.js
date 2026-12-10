@@ -1512,6 +1512,13 @@ function customItemVisible(c, type) {
     if (BALANCE_TYPES[type]) return optionIsSelected('balance');
     return true;
 }
+// Option rattachee a une ligne du CATALOGUE de base (_bom._opt = {code: cle}), posee dans
+// l'editeur de machine (Steve, 2026-12-10). '' = pas d'option (comportement d'avant).
+function catalogueOpt(code) {
+    var o = currentBomOverrides && currentBomOverrides._opt;
+    var v = (o && typeof o === 'object') ? o[code] : '';
+    return v ? String(v).trim() : '';
+}
 // Nom d'un item custom avec sa quantite (ex. "Raccord hydraulique  ×2").
 function customName(c) {
     var q = parseInt(c && c.qty);
@@ -1531,11 +1538,14 @@ function getKitSummary(type, fab, modele, specs) {
         POMPE_CODES.forEach(function(code) {
             var st = stP[code] || 'na';
             if (st === 'na') return;
+            var optP = catalogueOpt(code);
+            if (optP && !optionIsSelected(optP)) return;
             var info = bomDescInfo(type, code);
             kitP.push({
                 code: (info && info.pn) ? info.pn : ('1500-' + code),
                 name: (info && info.desc) ? info.desc : code,
-                status: st === 'v' ? 'À vérifier' : (st === 'r' ? 'Obligatoire' : 'Optionnel')
+                status: st === 'v' ? 'À vérifier' : (st === 'r' ? 'Obligatoire' : 'Optionnel'),
+                optExplicit: !!optP
             });
         });
         // Lignes custom ajoutees via edit-machine (_custom) — visibles selon leur option (c.opt)
@@ -1566,10 +1576,13 @@ function getKitSummary(type, fab, modele, specs) {
             var ovv = ovG[code];
             var st = (ovv !== undefined && ovv !== null && ovv !== '') ? ovv : (v.def || 'na');
             if (st === 'na') return;
+            var optG = catalogueOpt(code);
+            if (optG && !optionIsSelected(optG)) return;
             kitG.push({
                 code: v.pn || ('1500-' + code),
                 name: v.desc || key.replace(/^[0-9]+\s*/, ''),
-                status: st === 'v' ? 'À vérifier' : (st === 'r' ? 'Obligatoire' : 'Optionnel')
+                status: st === 'v' ? 'À vérifier' : (st === 'r' ? 'Obligatoire' : 'Optionnel'),
+                optExplicit: !!optG
             });
         });
         if (Array.isArray(ovG._custom)) {
@@ -1651,6 +1664,8 @@ function getKitSummary(type, fab, modele, specs) {
     window.KitRules.EXC_CODES.forEach(function(bCode){
         var st = excState[bCode] || 'na';
         if (st === 'na') return;
+        var optE = catalogueOpt(bCode);
+        if (optE && !optionIsSelected(optE)) return;
         // BD maitre : PN + description longue depuis _bom_labels; fallback sur les constantes locales.
         var info = bomDescInfo(type, bCode);
         var fullCode = (info && info.pn) ? info.pn : ((bomCodePrefix[bCode] || '1500-') + bCode);
@@ -1658,7 +1673,8 @@ function getKitSummary(type, fab, modele, specs) {
         kit.push({
             code: fullCode,
             name: nm,
-            status: st === 'v' ? 'À vérifier' : (st === 'r' ? 'Obligatoire' : 'Optionnel')
+            status: st === 'v' ? 'À vérifier' : (st === 'r' ? 'Obligatoire' : 'Optionnel'),
+            optExplicit: !!optE
         });
     });
 

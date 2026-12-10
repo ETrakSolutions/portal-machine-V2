@@ -218,6 +218,11 @@ function courrielMachineAjoutee(p, typeCle) {
   }
   var REMOVED_INITIAL = [], REMOVED_CURRENT = [];   // codes catalogue masques pour cette machine
   var CUSTOM_INITIAL = [], CUSTOM_CURRENT = [];     // lignes custom: [{code, pn, desc, status}]
+  // Option rattachee a une ligne du CATALOGUE de base (stockee dans _bom._opt = {code: cle}).
+  // Meme menu que les lignes custom : la ligne ne sort en soumission que si l'option est
+  // choisie (ex. drain 0009 avec 'lim_rotation' = seulement si la rotation est vendue).
+  // Steve, 2026-12-10.
+  var OPT_INITIAL = {}, OPT_CURRENT = {};
   var ADDING_LINE = false;                          // true quand le formulaire d'ajout est ouvert
   var SCOPE_ALL_CODES = {};                          // {code: true} — codes dont le changement s'applique a toutes les annees
   var OTHER_OVERRIDES = {};                          // {year: overrideObj} — overrides des autres annees (pour merge sur save)
@@ -400,6 +405,24 @@ function courrielMachineAjoutee(p, typeCle) {
     if (a.length !== b.length) return false;
     return JSON.stringify(a) === JSON.stringify(b);
   }
+  // {code: cle} sans les valeurs vides, cles triees -> comparaison stable
+  function optClean(o){
+    var out = {};
+    Object.keys(o || {}).sort().forEach(function(k){ if (o[k]) out[k] = o[k]; });
+    return out;
+  }
+  function optSame(a, b){ return JSON.stringify(optClean(a)) === JSON.stringify(optClean(b)); }
+  // Menu OPTION d'une ligne du catalogue (data-optcode : ne pas confondre avec select[data-code])
+  function stdOptSelectHtml(code, selected){
+    return '<select data-optcode="' + code + '" style="padding:0.25rem 0.45rem;font-size:0.82rem">' +
+      optionsForType(TYPE).map(function(o){
+        return '<option value="' + o.key + '"' + ((o.key === (selected||'')) ? ' selected' : '') + '>' + o.label + '</option>';
+      }).join('') + '</select>';
+  }
+  function stdOptControls(code, selected){
+    return '<div style="margin-top:6px;display:inline-flex;gap:6px;align-items:center;padding:4px 10px;background:rgba(255,255,255,0.045);border-radius:6px">' +
+      '<label style="display:flex;align-items:center;gap:6px;font-size:0.72rem;color:#9fb4c8;margin:0;font-weight:600;letter-spacing:0.02em">' + i18n.t('edit.custom_opt_label') + ' ' + stdOptSelectHtml(code, selected) + '</label></div>';
+  }
 
   function countChanges(){
     var n = 0;
@@ -411,6 +434,7 @@ function courrielMachineAjoutee(p, typeCle) {
     if (WARNING_EN_CURRENT !== WARNING_EN_INITIAL) n++;
     if (!arrSame(REMOVED_CURRENT, REMOVED_INITIAL)) n++;
     if (!customSame(CUSTOM_CURRENT, CUSTOM_INITIAL)) n++;
+    if (!optSame(OPT_CURRENT, OPT_INITIAL)) n++;
     Object.keys(SPECS_CURRENT).forEach(function(k){
       if (SPECS_CURRENT[k] !== SPECS_INITIAL[k]) n++;
     });
@@ -511,6 +535,9 @@ function courrielMachineAjoutee(p, typeCle) {
     if (HARNAIS_CURRENT && HARNAIS_CURRENT !== HARNAIS_DEFAULT) payload.harnais = HARNAIS_CURRENT;
     if (REMOVED_CURRENT.length > 0) payload._removed = REMOVED_CURRENT.slice();
     if (CUSTOM_CURRENT.length > 0) payload._custom = CUSTOM_CURRENT.slice();
+    var optP = {};
+    Object.keys(optClean(OPT_CURRENT)).forEach(function(c){ if (BOM_CODES.indexOf(c) >= 0) optP[c] = OPT_CURRENT[c]; });
+    if (Object.keys(optP).length > 0) payload._opt = optP;
     // Specs override (only the diffs from machines.json base)
     var specsDiff = {};
     Object.keys(SPECS_CURRENT).forEach(function(k){
@@ -524,6 +551,7 @@ function courrielMachineAjoutee(p, typeCle) {
     var changes = { machine: TYPE + ' > ' + FAB + ' > ' + YEAR + ' > ' + MODEL, bom_changes:{}, harnais_change:null, notes_change:null, lignes_retirees:null, lignes_ajoutees:null, specs_changes:{} };
     if (!arrSame(REMOVED_CURRENT, REMOVED_INITIAL)) changes.lignes_retirees = { from: REMOVED_INITIAL, to: REMOVED_CURRENT };
     if (!customSame(CUSTOM_CURRENT, CUSTOM_INITIAL)) changes.lignes_ajoutees = { from: CUSTOM_INITIAL, to: CUSTOM_CURRENT };
+    if (!optSame(OPT_CURRENT, OPT_INITIAL)) changes.options_catalogue = { from: optClean(OPT_INITIAL), to: optClean(OPT_CURRENT) };
     Object.keys(SPECS_CURRENT).forEach(function(k){
       if (SPECS_CURRENT[k] !== SPECS_INITIAL[k]){
         changes.specs_changes[k] = { from: SPECS_INITIAL[k]||'(vide)', to: SPECS_CURRENT[k]||'(vide)' };
@@ -584,6 +612,7 @@ function courrielMachineAjoutee(p, typeCle) {
     var bomChanged = false, harnaisChanged = HARNAIS_CURRENT !== HARNAIS_INITIAL;
     var removedChanged = !arrSame(REMOVED_CURRENT, REMOVED_INITIAL);
     var customChanged = !customSame(CUSTOM_CURRENT, CUSTOM_INITIAL);
+    var optChanged = !optSame(OPT_CURRENT, OPT_INITIAL);
     BOM_CODES.forEach(function(c){ if (BOM_CURRENT[c] !== BOM_INITIAL[c]) bomChanged = true; });
 
     var scopedCodes = Object.keys(SCOPE_ALL_CODES).filter(function(k){ return SCOPE_ALL_CODES[k]; });
@@ -597,7 +626,7 @@ function courrielMachineAjoutee(p, typeCle) {
 
     // 1) Current year: save full override (all changes apply to this year)
     //    Aussi sauvegarder si seul SCOPE est actif (assure que l'override de cette annee est aussi a jour)
-    if (bomChanged || harnaisChanged || removedChanged || customChanged || scopedCodes.length > 0 || masterAllYears){
+    if (bomChanged || harnaisChanged || removedChanged || customChanged || optChanged || scopedCodes.length > 0 || masterAllYears){
       bomItems.push({ annee: YEAR, bomOverride: buildOverridePayload() });
     }
 
@@ -627,6 +656,11 @@ function courrielMachineAjoutee(p, typeCle) {
           if (BOM_CODES.indexOf(code) >= 0){
             if (BOM_CURRENT[code] === BOM_DEFAULTS[code]) delete ov[code];
             else ov[code] = BOM_CURRENT[code];
+            // Option rattachee a la ligne : suit la meme portee
+            ov._opt = ov._opt || {};
+            if (OPT_CURRENT[code]) ov._opt[code] = OPT_CURRENT[code];
+            else delete ov._opt[code];
+            if (!Object.keys(ov._opt).length) delete ov._opt;
           }
           // Removed standard code
           var wasRemoved = REMOVED_INITIAL.indexOf(code) >= 0;
@@ -664,6 +698,13 @@ function courrielMachineAjoutee(p, typeCle) {
         logChange('BOM ' + c + ' → ' + stateLabel(BOM_CURRENT[c]) + sfx, stateLabel(BOM_INITIAL[c]));
       }
     });
+    if (optChanged){
+      BOM_CODES.forEach(function(c){
+        if ((OPT_CURRENT[c]||'') !== (OPT_INITIAL[c]||'')){
+          logChange('Option ligne ' + c + ' → ' + optLabel(OPT_CURRENT[c]||''), optLabel(OPT_INITIAL[c]||''));
+        }
+      });
+    }
     if (harnaisChanged) logChange('Harnais → ' + (HARNAIS_CURRENT||'(aucun)'), HARNAIS_INITIAL||'(aucun)');
     if (removedChanged){
       var added = REMOVED_CURRENT.filter(function(c){return REMOVED_INITIAL.indexOf(c)<0;});
@@ -734,6 +775,7 @@ function courrielMachineAjoutee(p, typeCle) {
       WARNING_EN_INITIAL = WARNING_EN_CURRENT;
       REMOVED_INITIAL = REMOVED_CURRENT.slice();
       CUSTOM_INITIAL = CUSTOM_CURRENT.map(function(r){ return Object.assign({}, r); });
+      OPT_INITIAL = optClean(OPT_CURRENT);
       Object.keys(SPECS_CURRENT).forEach(function(k){ SPECS_INITIAL[k] = SPECS_CURRENT[k]; });
       SCOPE_ALL_CODES = {};
       setSavingState(false);
@@ -800,6 +842,7 @@ function courrielMachineAjoutee(p, typeCle) {
     WARNING_EN_CURRENT = WARNING_EN_INITIAL;
     REMOVED_CURRENT = REMOVED_INITIAL.slice();
     CUSTOM_CURRENT = CUSTOM_INITIAL.map(function(r){ return Object.assign({}, r); });
+    OPT_CURRENT = optClean(OPT_INITIAL);
     Object.keys(SPECS_INITIAL).forEach(function(k){ SPECS_CURRENT[k] = SPECS_INITIAL[k]; });
     SCOPE_ALL_CODES = {};
     ADDING_LINE = false;
@@ -1012,7 +1055,8 @@ function courrielMachineAjoutee(p, typeCle) {
         if (REMOVED_CURRENT.indexOf(code) >= 0) return;
         var current = BOM_CURRENT[code] || 'na';
         var initial = BOM_INITIAL[code] || 'na';
-        var changed = current !== initial;
+        var optCur = OPT_CURRENT[code] || '';
+        var changed = current !== initial || optCur !== (OPT_INITIAL[code] || '');
         var desc = BOM_NAMES[code] || i18n.t('edit.no_name');
         var pn = BOM_PN[code] || '';
 
@@ -1029,7 +1073,7 @@ function courrielMachineAjoutee(p, typeCle) {
         if (stEditing){
           bomRows += '<tr class="row-changed">' +
             '<td><input type="text" class="row-edit-pn" value="' + pcEscAttr(pn) + '" placeholder="' + i18n.t('edit.ph_part_number') + '" style="width:100%;padding:0.3rem 0.5rem;font-size:0.85rem"></td>' +
-            '<td><input type="text" class="row-edit-desc" value="' + pcEscAttr(desc) + '" placeholder="' + i18n.t('edit.ph_description') + '" style="width:100%;padding:0.3rem 0.5rem;font-size:0.85rem"></td>' +
+            '<td><input type="text" class="row-edit-desc" value="' + pcEscAttr(desc) + '" placeholder="' + i18n.t('edit.ph_description') + '" style="width:100%;padding:0.3rem 0.5rem;font-size:0.85rem">' + stdOptControls(code, optCur) + '</td>' +
             '<td>' + stStatusSel + '</td>' +
             stScopeCell +
             '<td style="text-align:center;white-space:nowrap"><button class="row-save" data-code="' + code + '" data-kind="std" title="' + i18n.t('edit.t_save_all_machines') + '" style="padding:0.3rem 0.5rem">✓</button> <button class="row-cancel" title="' + i18n.t('edit.t_cancel') + '" style="padding:0.3rem 0.5rem">✗</button></td>' +
@@ -1037,7 +1081,7 @@ function courrielMachineAjoutee(p, typeCle) {
         } else {
           bomRows += '<tr class="' + (changed?'row-changed':'') + '">' +
             '<td class="pn">' + (pn || '—') + '</td>' +
-            '<td>' + desc + '</td>' +
+            '<td>' + desc + (canEdit ? '<div>' + stdOptControls(code, optCur) + '</div>' : customBadges({opt: optCur})) + '</td>' +
             '<td>' + stStatusSel + '</td>' +
             stScopeCell +
             (canEdit ? '<td style="text-align:center;white-space:nowrap"><button class="row-edit" data-code="' + code + '" data-kind="std" title="' + i18n.t('edit.t_edit_pn') + '">✏️</button> <button class="row-del" data-code="' + code + '" data-kind="std" title="' + i18n.t('edit.t_remove_line') + '">🗑</button></td>' : '<td></td>') +
@@ -1249,6 +1293,14 @@ function courrielMachineAjoutee(p, typeCle) {
           // #13 : drain (0009) jamais jaune en Excavatrice — meme regle qu'a l'affichage (kit-rules.js)
           if (TYPE === 'Excavatrice') v = window.KitRules.coerceExcState(sel.dataset.code, v);
           BOM_CURRENT[sel.dataset.code] = v;
+          render();
+        });
+      });
+      // Menu OPTION des lignes du catalogue
+      document.querySelectorAll('.bom-table select[data-optcode]').forEach(function(sel){
+        sel.addEventListener('change', function(){
+          var c = sel.dataset.optcode;
+          if (sel.value) OPT_CURRENT[c] = sel.value; else delete OPT_CURRENT[c];
           render();
         });
       });
@@ -1626,6 +1678,7 @@ function courrielMachineAjoutee(p, typeCle) {
             if (k === 'harnais') HARNAIS_INITIAL = ov.harnais;
             else if (k === '_removed' && Array.isArray(ov._removed)) REMOVED_INITIAL = ov._removed.slice();
             else if (k === '_custom' && Array.isArray(ov._custom)) CUSTOM_INITIAL = ov._custom.slice();
+            else if (k === '_opt' && ov._opt && typeof ov._opt === 'object') OPT_INITIAL = optClean(ov._opt);
             else if (BOM_CODES.indexOf(k) >= 0) BOM_INITIAL[k] = ov[k];
           });
         }
@@ -1636,6 +1689,7 @@ function courrielMachineAjoutee(p, typeCle) {
         HARNAIS_CURRENT = HARNAIS_INITIAL;
         REMOVED_CURRENT = REMOVED_INITIAL.slice();
         CUSTOM_CURRENT = CUSTOM_INITIAL.map(function(r){ return Object.assign({}, r); });
+        OPT_CURRENT = optClean(OPT_INITIAL);
         NOTES_INITIAL = (typeof notes === 'string') ? notes : (notes || '');
         NOTES_CURRENT = NOTES_INITIAL;
         WARNING_INITIAL = (typeof warning === 'string') ? warning : (warning || '');
