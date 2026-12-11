@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/style.css?v=176">
     <link rel="stylesheet" href="css/admin.css?v=175">
     <link rel="stylesheet" href="css/combo-filtre.css?v=1">
+    <link rel="stylesheet" href="css/recherche-machine.css?v=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -617,6 +618,19 @@
                  seulement, masque s'il n'y a aucune demande active). -->
             <div id="db-requests-box" style="display:none;"></div>
 
+            <!-- Recherche rapide marque + modele (Steve, 2026-12-11) : meme moteur que la Soumission et la
+                 fiche machine (js/recherche-machine.js). Le choix remplit Type et Fabricant, toutes les
+                 annees, et ecrit le modele dans Recherche : le tableau n'affiche que ce modele. -->
+            <div class="recherche-machine db-recherche-rapide">
+                <label for="db-recherche-rapide" data-i18n="soum.recherche_label">Recherche rapide : marque et modèle</label>
+                <div class="combo-modele">
+                    <input type="text" id="db-recherche-rapide" class="filtre-modele recherche-champ" autocomplete="off" spellcheck="false"
+                           role="combobox" aria-controls="db-recherche-rapide-resultats" aria-expanded="false"
+                           data-i18n-placeholder="soum.recherche_ph" placeholder="Ex. : cat 320, case wx140, hiab 192…">
+                    <ul id="db-recherche-rapide-resultats" class="filtre-resultats" role="listbox" hidden></ul>
+                </div>
+            </div>
+
             <div class="db-controls">
                 <div class="db-control-group">
                     <label data-i18n="db.type">Type</label>
@@ -767,6 +781,7 @@
     <script src="js/overrides-loader.js?v=6"></script>
     <script src="js/kit-rules.js?v=17"></script>
     <script src="js/combo-filtre.js?v=1"></script>
+    <script src="js/recherche-machine.js?v=1"></script>
     <script src="js/db-requests-box.js?v=2"></script>
     <script>
     // Token de session (renvoye par l'API au login, stocke dans portal_user).
@@ -2590,6 +2605,24 @@
             document.getElementById('db-fab-resultats'), { vide: true,
             compte: ['soum.filter_count_fab', '{n} fabricant(s) contenant « {f} »'], aucun: ['soum.filter_none_fab', 'Aucun fabricant ne contient « {f} »'] });
         brancherListeRecherche();
+        // Recherche rapide marque + modele (Steve, 2026-12-11) : moteur commun js/recherche-machine.js.
+        if (typeof creerRechercheMachine === 'function') creerRechercheMachine({
+            input: document.getElementById('db-recherche-rapide'),
+            ul: document.getElementById('db-recherche-rapide-resultats'),
+            donnees: function () { return fullData; },
+            typesPermis: function () { return null; },
+            choisir: function (e) {
+                var typeSel = document.getElementById('db-type');
+                if (typeSel.value !== e.t) { typeSel.value = e.t; loadType(); }
+                document.getElementById('db-fab').value = e.f;
+                if (comboFab) comboFab.afficher();
+                document.getElementById('db-annee').value = '';
+                document.getElementById('db-search').value = e.m;
+                applyFilters();
+                var rr = document.getElementById('db-recherche-rapide');
+                rr.value = ''; rr.blur();
+            }
+        });
         document.getElementById('db-prev').addEventListener('click', function() { currentPage--; renderPage(); });
         document.getElementById('db-next').addEventListener('click', function() { currentPage++; renderPage(); });
         }  // fin if (hasAccess) — listeners d'edition/navigation
