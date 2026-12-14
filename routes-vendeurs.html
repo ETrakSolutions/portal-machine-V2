@@ -228,7 +228,7 @@ table.mini{font-size:12.5px;margin:6px 0}table.mini td:nth-child(-n+4){white-spa
   <section class="pan-g">
     <h2><span class="etape">1</span>Choisir le secteur</h2>
     <div id="bloc-trouver">
-      <label class="aide" for="trouver" style="margin-top:0;display:block"><b>Trouver une compagnie</b> — par son nom, dans tous les territoires</label>
+      <label class="aide" for="trouver" style="margin-top:0;display:block"><b>Trouver une compagnie</b> — par son nom : celles du secteur choisi d'abord, puis le reste du territoire, puis les autres onglets</label>
       <input type="text" id="trouver" autocomplete="off" placeholder="Ex. Brandt, Wajax, Pompage…">
     </div>
     <div class="onglets" style="margin-top:12px"><button id="o-reg" class="on">Par province et région</button><button id="o-ray">Autour d'une ville</button></div>
@@ -2257,10 +2257,11 @@ suggestions($("trouver"), q=>{
   const k = cleTxt(q); if (k.length<2) return [];
   const res = [];
   for (const r of RECS) { if (r.st==="supprime") continue; const p = r._n.indexOf(" "+k); if (p<0) continue;
-    res.push([p===0?0:1, r.t===TERR?0:1, -r.prio, r]); }
-  res.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);
-  return res.slice(0,15).map(([, , ,r])=>({lib:r.nom, r,
-    sous:[r.ville, r.prov?nomProv(r.prov):"", ST[r.st].lib, r.t!==TERR?"onglet "+META.terr[r.t].nom:""].filter(Boolean).join(" · ")}));
+    const sec = dansSecteur(r) ? 0 : 1;                       // le secteur choisi (région ou rayon) d'abord (Robert 2026-12-14)
+    res.push([sec, r.t===TERR?0:1, p===0?0:1, -r.prio, r]); }
+  res.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3]);
+  return res.slice(0,15).map(([sec, , , ,r])=>({lib:r.nom, r,
+    sous:[r.ville, r.prov?nomProv(r.prov):"", ST[r.st].lib, r.t!==TERR?"onglet "+META.terr[r.t].nom:(sec?"hors du secteur choisi":"")].filter(Boolean).join(" · ")}));
 }, x=>{ $("trouver").value = ""; fiche(x.r.i);
   if (x.r.t===TERR && x.r.lat && carte) carte.setView([x.r.lat,x.r.lon], 12); });
 maj();
