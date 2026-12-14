@@ -217,7 +217,7 @@ table.mini{font-size:12.5px;margin:6px 0}table.mini td:nth-child(-n+4){white-spa
   <h1>Routes vendeurs</h1>
   <div class="terr" role="tablist" aria-label="Territoire">
     <button data-terr="QC">Québec<small>Simon Tartre</small></button>
-    <button data-terr="CA">Canada hors Québec<small>Robert Desrosiers</small></button>
+    <button data-terr="CA">Canada<small>Robert Desrosiers</small></button>
     <button data-terr="US">États-Unis<small>Robert Desrosiers</small></button>
   </div>
   <div class="meta" id="entete-meta"></div>
@@ -231,6 +231,7 @@ table.mini{font-size:12.5px;margin:6px 0}table.mini td:nth-child(-n+4){white-spa
       <label class="aide" for="trouver" style="margin-top:0;display:block"><b>Trouver une compagnie</b> — par son nom : celles du secteur choisi d'abord, puis le reste du territoire, puis les autres onglets</label>
       <input type="text" id="trouver" autocomplete="off" placeholder="Ex. Brandt, Wajax, Pompage…">
     </div>
+    <label id="lib-avecqc" style="display:none;gap:6px;align-items:flex-start;margin-top:10px;cursor:pointer"><input type="checkbox" id="avecqc" style="margin-top:3px"> <span><b>Inclure le Québec</b> — la carte, la liste, les filtres, les réseaux nationaux et les routes couvrent alors tout le Canada (fiches de Simon Tartre comprises)</span></label>
     <div class="onglets" style="margin-top:12px"><button id="o-reg" class="on">Par province et région</button><button id="o-ray">Autour d'une ville</button></div>
     <div id="p-reg">
       <label class="aide" for="prov" id="lib-prov">Province ou territoire</label>
@@ -564,6 +565,7 @@ $("note-ly").textContent = META.coupure_ly;
 $("note-ex").textContent = "« ex-A » = client qui n'achète plus, classé selon sa meilleure année.";
 
 // ---------- territoire : Quebec (Simon), Canada hors Quebec et Etats-Unis (Robert), jamais meles
+// (sauf la case « Inclure le Québec » de l'onglet Canada, voir AVEC_QC plus bas)
 const cleVille = s => String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
   .replace(/[^a-z0-9]+/g," ").replace(/\bst\b/g,"saint").replace(/\bste\b/g,"sainte").trim();
 let TERR = (store.get("terr")) || TERR_DEFAUT;
@@ -573,14 +575,22 @@ if (META.acces) {
   if (!META.acces.includes(TERR)) TERR = META.acces[0];
   document.querySelectorAll("[data-terr]").forEach(b=>{ if (!META.acces.includes(b.dataset.terr)) b.style.display = "none"; });
 }
+// Canada avec le Quebec (Robert, 2026-12-14) : sur l'onglet Canada, une case ajoute les fiches du
+// Quebec a la carte, la liste, les filtres et les routes. Memorisee ; la page se recharge (comme un
+// changement d'onglet). Simon n'est pas touche : la case n'existe que sur l'onglet Canada.
+const AVEC_QC = TERR==="CA" && !!store.get("avecqc") && RECS.some(r=>r.t==="QC");
+const dansTerr = r => r.t===TERR || (AVEC_QC && r.t==="QC");
+const nomTerr = () => AVEC_QC ? "Canada" : META.terr[TERR].nom;
+{ const l = document.getElementById("lib-avecqc"), c = document.getElementById("avecqc");
+  if (l && c && TERR==="CA" && RECS.some(r=>r.t==="QC")) { l.style.display = "flex"; c.checked = AVEC_QC;
+    c.onchange = ()=>{ if (typeof sauver==="function") sauver(); store.set("avecqc", c.checked); location.reload(); }; } }
 const nomProv = p => (META.noms_prov&&META.noms_prov[p]) || p;
 let villes = {};
 function preparerTerritoire(){
   document.querySelectorAll("[data-terr]").forEach(b=>b.classList.toggle("on", b.dataset.terr===TERR));
-  const T = META.terr[TERR];
-  document.title = "Routes vendeurs e-Trak — "+T.nom;
+  document.title = "Routes vendeurs e-Trak — "+nomTerr();
   // Provinces (ou Etats) du territoire ; le Quebec n'en a qu'une : liste masquee
-  const dans = RECS.filter(r=>r.t===TERR && r.reg);
+  const dans = RECS.filter(r=>dansTerr(r) && r.reg);
   const parProv = {}; for (const r of dans) if (r.prov) parProv[r.prov] = (parProv[r.prov]||0)+1;
   const provs = Object.keys(parProv).sort((a,b)=>nomProv(a).localeCompare(nomProv(b),"fr"));
   $("lib-prov").textContent = TERR==="US" ? "État" : "Province ou territoire";
@@ -590,14 +600,15 @@ function preparerTerritoire(){
   villes = {};
   // Centre des villes : liste GeoNames du territoire (et non l'adresse d'un client).
   // Format compact « nom;lat;lon;n° de region » (une seule chaine, plus de <datalist>).
-  const regs = (META.lieux_reg&&META.lieux_reg[TERR])||[];
-  for (const s of String((META.lieux&&META.lieux[TERR])||"").split("|")) { if (!s) continue;
+  for (const tt of [TERR].concat(AVEC_QC?["QC"]:[])) {
+  const regs = (META.lieux_reg&&META.lieux_reg[tt])||[];
+  for (const s of String((META.lieux&&META.lieux[tt])||"").split("|")) { if (!s) continue;
     const [nom,la,lo,ri] = s.split(";"); const kk=cleVille(nom); if (!kk) continue;
     const v = villes[kk] || (villes[kk]={nom,lat:+la,lon:+lo,reg:regs[+ri]});
     // « Toronto, ON » repond aussi a « toronto » : le plus peuple (liste triee par population)
     const seul = cleVille(nom.replace(/,\s*[A-Z]{2}$/,""));
-    if (seul!==kk && !villes[seul]) villes[seul] = v; }
-  for (const r of RECS) if (r.t===TERR && r.lat && r.ville && r.prec!=="adresse" && r.prec!=="rue") { const kk=cleVille(r.ville); if(kk && !villes[kk]) villes[kk]={nom:r.ville.trim(),lat:r.lat,lon:r.lon,reg:r.reg}; }
+    if (seul!==kk && !villes[seul]) villes[seul] = v; } }
+  for (const r of RECS) if (dansTerr(r) && r.lat && r.ville && r.prec!=="adresse" && r.prec!=="rue") { const kk=cleVille(r.ville); if(kk && !villes[kk]) villes[kk]={nom:r.ville.trim(),lat:r.lat,lon:r.lon,reg:r.reg}; }
   clesVilles = Object.keys(villes);
 }
 let clesVilles = [];
@@ -609,11 +620,13 @@ const estAdresse = nom => /\d/.test(String(nom||""));
 const cleAdr = t => cleVille(t);
 // Regions de la province choisie (ou de tout le territoire)
 function preparerRegions(){
-  const dans = RECS.filter(r=>r.t===TERR && r.reg && (!etat.prov || r.prov===etat.prov));
+  const dans = RECS.filter(r=>dansTerr(r) && r.reg && (!etat.prov || r.prov===etat.prov));
   const par = {}; for (const r of dans) par[r.reg] = (par[r.reg]||0)+1;
-  const regions = Object.keys(par).sort((a,b)=>a.localeCompare(b,"fr"));
-  const lib = g => etat.prov ? g.replace(/^[A-Z]{2} — /,"") : g;
-  const tout = etat.prov ? nomProv(etat.prov) : META.terr[TERR].nom;
+  // Les regions du Quebec n'ont pas de prefixe « QC — » : on l'affiche quand elles se melent aux autres
+  const qcRegs = new Set(AVEC_QC && !etat.prov ? dans.filter(r=>r.t==="QC").map(r=>r.reg) : []);
+  const lib = g => etat.prov ? g.replace(/^[A-Z]{2} — /,"") : (qcRegs.has(g) ? "QC — "+g : g);
+  const regions = Object.keys(par).sort((a,b)=>lib(a).localeCompare(lib(b),"fr"));
+  const tout = etat.prov ? nomProv(etat.prov) : nomTerr();
   const libTout = !etat.prov || TERR==="QC" ? "Tout le territoire" : (TERR==="US" ? "Tout l’État" : "Toute la province");
   $("region").innerHTML = `<option value="">${libTout} : ${esc(tout)} (${dans.length})</option>`
     + regions.map(g=>`<option value="${esc(g)}">${esc(lib(g))} (${par[g]})</option>`).join("");
@@ -638,11 +651,11 @@ function ajouterRec(a){
   preparer(r); RECS.push(r); return r;
 }
 // Les ajouts de l'autre territoire restent gardes, mais ne s'affichent pas ici.
-ajouts.filter(a=>(a.t||"QC")===TERR).forEach(ajouterRec);
-const reps = [...new Set(RECS.filter(r=>r.t===TERR).map(r=>r.rep).filter(Boolean))].sort();
+ajouts.filter(a=>dansTerr({t:a.t||"QC"})).forEach(ajouterRec);
+const reps = [...new Set(RECS.filter(r=>dansTerr(r)).map(r=>r.rep).filter(Boolean))].sort();
 $("rep").innerHTML += reps.map(x=>`<option>${esc(x)}</option>`).join("");
 // Familles presentes dans le territoire, les plus nombreuses d'abord, « Autres » a la fin
-const nFam = {}; RECS.filter(r=>r.t===TERR).forEach(r=>nFam[r.cf]=(nFam[r.cf]||0)+1);
+const nFam = {}; RECS.filter(r=>dansTerr(r)).forEach(r=>nFam[r.cf]=(nFam[r.cf]||0)+1);
 const FAMS = Object.keys(nFam).sort((a,b)=>(a===FAM_AUTRE)-(b===FAM_AUTRE) || nFam[b]-nFam[a] || a.localeCompare(b,"fr"));
 $("cats").innerHTML = FAMS.map((f,j)=>`<label><input type="checkbox" data-cf="${esc(f)}">${esc(f)}<span class="n" id="n-cf-${j}"></span></label>`).join("");
 
@@ -657,7 +670,7 @@ if (etat.tendance) { etat.signaux = Object.assign({}, etat.signaux, {[etat.tenda
 delete etat.tendance; etat.signaux = etat.signaux || {}; etat.cats = etat.cats || {};
 // La route est gardee par CLE stable (pas par numero de ligne, qui change a chaque regeneration).
 const parCle = k => RECS.findIndex(r=>r.k===k);
-etat.route = (etat.routeK||[]).map(parCle).filter(i=>i>=0);
+etat.route = (etat.routeK||[]).map(parCle).filter(i=>i>=0 && dansTerr(RECS[i]));   // un arret du Quebec disparait si la case est decochee
 function sauver(){ const {route, ...reste} = etat; store.set("etat_"+TERR, Object.assign(reste, {routeK: route.map(i=>RECS[i].k)})); }
 document.querySelectorAll("[data-terr]").forEach(b=>b.onclick=()=>{
   if (b.dataset.terr===TERR) return;
@@ -672,7 +685,7 @@ $("classes").innerHTML = ["A","B","C","—"].map(c=>`<label><input type="checkbo
 $("legende").innerHTML = Object.values(ST).map(s=>`<span><span class="pastille" style="background:${s.coul}"></span>${s.lib}</span>`).join("");
 
 function appliquerEtat(){
-  if (etat.prov && !RECS.some(r=>r.t===TERR && r.prov===etat.prov)) etat.prov = "";
+  if (etat.prov && !RECS.some(r=>dansTerr(r) && r.prov===etat.prov)) etat.prov = "";
   $("prov").value = etat.prov||""; preparerRegions();
   $("region").value = etat.region; $("centre").value = etat.centre; $("rayon").value = etat.rayon;
   $("rep").value = etat.rep; $("recherche").value = etat.q;
@@ -852,7 +865,7 @@ function etatVille(id, nom){
 // fiche, soit 2 500 recherches dans 18 000 villes a chaque touche — cause de lenteur).
 let centreCourant = null;
 function dansSecteur(r){
-  if (r.t!==TERR) return false;
+  if (!dansTerr(r)) return false;
   if (etat.mode==="reg") return etat.region ? r.reg===etat.region : (etat.prov ? (r.prov===etat.prov && !!r.reg) : !!r.reg);
   const c = centreCourant; if (!c || !r.lat) return false;
   r._dist = km(c,r); return r._dist <= etat.rayon;
@@ -1005,7 +1018,7 @@ function maj(){
   visibles = filtre();
   majResumes();
   const choisis = new Set(etat.route);
-  $("compte").textContent = visibles.length+" fiche"+(visibles.length>1?"s":"")+((etat.mode==="reg"&&!etat.region)?" — "+(etat.prov?nomProv(etat.prov):META.terr[TERR].nom)+" au complet. Choisissez une région pour monter une route":" dans le secteur");
+  $("compte").textContent = visibles.length+" fiche"+(visibles.length>1?"s":"")+((etat.mode==="reg"&&!etat.region)?" — "+(etat.prov?nomProv(etat.prov):nomTerr())+" au complet. Choisissez une région pour monter une route":" dans le secteur");
   majAlertes();
   if (etat.mode==="ray") etatVille("ok-centre", etat.centre);
   if (!visibles.length) { $("liste").innerHTML = '<div class="vide">'+((etat.mode==="ray"&&!villePt(etat.centre)) ? "Le secteur n'est pas encore choisi (étape 1)." : "Aucune fiche ne correspond aux filtres.")+'</div>'; }
@@ -1064,7 +1077,7 @@ if (carte) carte.on("zoomend", ()=>dessinerRoute());
 
 // ---------- alertes du territoire (a lire le lundi matin)
 function majAlertes(){
-  const T = RECS.filter(r=>r.t===TERR);
+  const T = RECS.filter(r=>dansTerr(r));
   const n = s => T.filter(r=>signal(r,s)).length;
   const ouv = T.filter(r=>r.sqn), vOuv = ouv.reduce((s,r)=>s+r.sqv,0);
   const R = META.rythme[TERR];
@@ -1072,7 +1085,7 @@ function majAlertes(){
                  ["soum","📄 "+ouv.length+" clients avec soumission ouverte"+(SM?"":" ("+fmt$(vOuv)+")")],
                  ["croisee","＋ "+n("croisee")+" ventes croisées possibles"],
                  ["baisse","▼ "+n("baisse")+" clients en baisse"]];
-  $("alertes").innerHTML = "<b>"+esc(META.terr[TERR].nom)+" — "+esc(META.terr[TERR].rep)+"</b>"
+  $("alertes").innerHTML = "<b>"+esc(nomTerr())+" — "+esc(META.terr[TERR].rep)+"</b>"
     + choix.map(([s,l])=>`<button data-sig="${s}" ${etat.signaux[s]?'style="background:var(--accent);color:#fff"':""}>${l}</button>`).join("")
     + (SM ? (R ? `<span class="rythme" title="Toutes les soumissions du territoire (Epicor)">Soumissions : ${R.n4} sur 4 semaines · ${R.n13} sur 13 semaines</span>` : "")
           : `<span class="rythme" title="Toutes les soumissions du territoire, valeur après escompte, avant taxes (Epicor)">Soumissions : ${fmt$(R.v4)} sur 4 semaines (${R.n4}), soit ${fmt$(R.v4/4)} par semaine · ${fmt$(R.v13)} sur 13 semaines</span>`);
@@ -1083,12 +1096,12 @@ function majAlertes(){
 
 // ---------- reseaux nationaux : quelles succursales achetent, lesquelles non
 $("b-reseaux").onclick = ()=>{
-  const T = RECS.filter(r=>r.t===TERR && r.net && r.st!=="supprime");
+  const T = RECS.filter(r=>dansTerr(r) && r.net && r.st!=="supprime");
   const par = {};
   for (const r of T) (par[r.net] = par[r.net] || []).push(r);
   const ordre = Object.entries(par).sort((a,b)=>b[1].length-a[1].length);
   const lib = r => r.st==="actif" ? "achète" : r.st==="perdu" ? "n'achète plus" : "n'a jamais acheté";
-  $("dlg-c").innerHTML = `<h4>Réseaux nationaux — ${esc(META.terr[TERR].nom)}</h4>
+  $("dlg-c").innerHTML = `<h4>Réseaux nationaux — ${esc(nomTerr())}</h4>
     <p class="sous">Succursales rattachées à leur enseigne par le nom. Cochez celles qui n'achètent pas pour les mettre dans la route.</p>`
     + ordre.map(([g,L])=>{ const a=L.filter(r=>r.st==="actif"), v=a.reduce((s,r)=>s+r.vRef,0);
       L.sort((x,y)=>(x.st==="actif")-(y.st==="actif") || (x.ville||"").localeCompare(y.ville||"","fr"));
@@ -1575,7 +1588,7 @@ function plannerHTML(r){
 function fiche(i){
   if ($("dlg").open) $("dlg").close();
   const r = RECS[i]; const dans = etat.route.includes(i);
-  if (r.t!==TERR) {
+  if (!dansTerr(r)) {
     // Trouvee par « Trouver une compagnie » dans un autre territoire : on peut basculer
     $("dlg-c").innerHTML = `<div class="autre-terr">Cette fiche est dans le territoire <b>${esc(META.terr[r.t].nom)}</b> (${esc(META.terr[r.t].rep)}). Pour la mettre dans une route, passez à cet onglet.</div>`
       + ficheHTML(r) + `<button class="btn" id="dlg-terr">Aller à l'onglet ${esc(META.terr[r.t].nom)}</button>`;
@@ -1798,10 +1811,11 @@ function cadrerRoute(){
 $("b-vider").onclick = ()=>{ memoriser(); etat.route=[]; etat.routeId=null; vueEquipe=null; majCarteCadre=false; maj(); };
 $("b-annuler").onclick = ()=>{ if (!histo.length) return; etat.route = histo.pop(); majCarteCadre=false; maj(); };
 const PAYS = () => TERR==="US" ? "USA" : "Canada";
-function adresseGM(r){ return [r.rue, r.ville, r.prov||(TERR==="QC"?"QC":""), r.cp, PAYS()].filter(Boolean).join(", "); }
+function adresseGM(r){ return [r.rue, r.ville, r.prov||(r.t==="QC"?"QC":""), r.cp, PAYS()].filter(Boolean).join(", "); }
 $("b-gmaps").onclick = ()=>{
   const arrets = etat.route.map(i=>RECS[i]);
-  const nomGM = v => v ? v.nom+(TERR==="QC"?", QC":(/,\s*[A-Z]{2}$/.test(v.nom)?"":", "+(v.reg||"").slice(0,2)))+", "+PAYS() : null;
+  const villeQC = v => TERR==="QC" || (AVEC_QC && !/^[A-Z]{2} — /.test(v.reg||""));   // villes du Quebec : region sans prefixe
+  const nomGM = v => v ? v.nom+(villeQC(v)?", QC":(/,\s*[A-Z]{2}$/.test(v.nom)?"":", "+(v.reg||"").slice(0,2)))+", "+PAYS() : null;
   const lieuGM = t => estAdresse(t) && villePt(t) ? t.trim()+(/canada|usa|united states/i.test(t)?"":", "+PAYS()) : nomGM(villePt(t));
   const dep = lieuGM(etat.depart), arr = lieuGM(etat.arrivee) || dep;
   // Google Maps accepte 9 etapes intermediaires par lien : on decoupe en troncons
@@ -1913,14 +1927,14 @@ $("b-ajout").onclick = ()=>{
   $("dlg").showModal(); $("a-nom").focus();
 };
 function majAjouts(){
-  const ici = ajouts.filter(a=>(a.t||"QC")===TERR).length;
+  const ici = ajouts.filter(a=>dansTerr({t:a.t||"QC"})).length;
   $("bloc-ajouts").hidden = !ici; $("n-ajouts").textContent = ici;
   $("msg-ajouts").textContent = absorbes.length ? absorbes.length+" de vos ajouts sont maintenant dans les données (Salesforce) et ont été retirés de vos ajouts locaux." : "";
 }
 // Colonnes reconnues par l'Assistant d'importation de Salesforce (Comptes)
 $("b-ajouts-csv").onclick = ()=> telecharger("ajouts_pour_salesforce.csv",
   [["Account Name","Billing Street","Billing City","Billing State/Province","Billing Zip/Postal Code","Billing Country","Phone","Description"],
-   ...ajouts.filter(a=>(a.t||"QC")===TERR).map(a=>[a.nom,a.rue,a.ville,TERR==="QC"?"QC":"",a.cp,TERR==="US"?"United States":"Canada",a.tel,(a.note?a.note+" — ":"")+"ajouté à la route le "+a.cree])]);
+   ...ajouts.filter(a=>dansTerr({t:a.t||"QC"})).map(a=>[a.nom,a.rue,a.ville,(a.t||"QC")==="QC"?"QC":"",a.cp,TERR==="US"?"United States":"Canada",a.tel,(a.note?a.note+" — ":"")+"ajouté à la route le "+a.cree])]);
 
 // ---------- Mes routes et suggestions (demande Jacquot 2026-11-09)
 // Une route sauvegardee garde ses arrets par CLE stable : a chaque rafraichissement du lundi,
@@ -1968,7 +1982,7 @@ function suggRoute(R, cles){
   const pts = cles.map(parCle).filter(i=>i>=0).map(i=>RECS[i]).filter(r=>r.lat);
   const ajouter = [];
   if (pts.length) for (const r of RECS) {
-    if (r.t!==TERR || !r.lat || r.st==="supprime" || ici.has(r.k) || ign.has(r.k)) continue;
+    if (!dansTerr(r) || !r.lat || r.st==="supprime" || ici.has(r.k) || ign.has(r.k)) continue;
     const why = [];
     if (r.retard) why.push("en retard sur son rythme (achète tous les "+r.cyc[0]+" jours environ, dernier achat il y a "+r.cyc[1]+" jours)");
     if (r.sqn) why.push((r.soumRec?"soumission récente ouverte":"soumission ouverte")+(SM?"":" ("+fmt$(r.sqv)+")"));
@@ -2067,7 +2081,7 @@ function ouvrirRoute(R){
 }
 $("b-mesroutes").onclick = ()=>{
   const L = vivantes().sort((a,b)=>String(b.modif).localeCompare(String(a.modif)));
-  $("dlg-c").innerHTML = `<h4>Mes routes — ${esc(META.terr[TERR].nom)}</h4>
+  $("dlg-c").innerHTML = `<h4>Mes routes — ${esc(nomTerr())}</h4>
     <p class="sous">Gardées dans ce navigateur. Les fiches se mettent à jour toutes seules chaque lundi (ventes, soumissions, contacts). Le chiffre bleu = nombre de suggestions.</p>`
     + (L.length ? L.map(R=>{ const S = suggRoute(R), n = S.ajouter.length+S.revoir.length;
       return `<div class="mr-ligne"><div class="mr-t"><b>${esc(R.nom)}</b>${n?`<span class="badge" title="${S.ajouter.length} à ajouter, ${S.revoir.length} à revoir">${n}</span>`:""}
@@ -2211,9 +2225,9 @@ $("b-equipe").onclick = async ()=>{
   $("dlg-c").innerHTML = `<h4>Routes de l'équipe</h4><p class="sous">Chargement…</p>`; $("dlg").showModal();
   let d; try { d = await appelPortail({action:"getroutesequipe", token:store.get("jeton")}); } catch(e) { d = {error:"hors ligne"}; }
   if (!d.ok) { $("dlg-c").innerHTML = `<h4>Routes de l'équipe</h4><p class="vide">Indisponible (${esc(d.error||"")}).</p>`; return; }
-  const ici = d.routes.filter(R=>R.t===TERR).sort((a,b)=>a.vendeur.localeCompare(b.vendeur,"fr") || String(b.modif).localeCompare(String(a.modif)));
+  const ici = d.routes.filter(R=>dansTerr(R)).sort((a,b)=>a.vendeur.localeCompare(b.vendeur,"fr") || String(b.modif).localeCompare(String(a.modif)));
   const ailleurs = d.routes.length - ici.length;
-  $("dlg-c").innerHTML = `<h4>Routes de l'équipe — ${esc(META.terr[TERR].nom)}</h4>
+  $("dlg-c").innerHTML = `<h4>Routes de l'équipe — ${esc(nomTerr())}</h4>
     <p class="sous">Routes sauvegardées par les vendeurs, en lecture seule. « Voir » l'affiche sur la carte avec ses suggestions du jour ; vos propres routes ne sont pas touchées.</p>`
     + (ici.length ? ici.map((R,j)=>{ const S = suggRoute(R); const n = S.ajouter.length+S.revoir.length;
       return `<div class="mr-ligne"><div class="mr-t"><b>${esc(R.vendeur)}</b> — ${esc(R.nom)}${n?`<span class="badge" title="${S.ajouter.length} à ajouter, ${S.revoir.length} à revoir">${n}</span>`:""}
@@ -2258,12 +2272,12 @@ suggestions($("trouver"), q=>{
   const res = [];
   for (const r of RECS) { if (r.st==="supprime") continue; const p = r._n.indexOf(" "+k); if (p<0) continue;
     const sec = dansSecteur(r) ? 0 : 1;                       // le secteur choisi (région ou rayon) d'abord (Robert 2026-12-14)
-    res.push([sec, r.t===TERR?0:1, p===0?0:1, -r.prio, r]); }
+    res.push([sec, dansTerr(r)?0:1, p===0?0:1, -r.prio, r]); }
   res.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3]);
   return res.slice(0,15).map(([sec, , , ,r])=>({lib:r.nom, r,
-    sous:[r.ville, r.prov?nomProv(r.prov):"", ST[r.st].lib, r.t!==TERR?"onglet "+META.terr[r.t].nom:(sec?"hors du secteur choisi":"")].filter(Boolean).join(" · ")}));
+    sous:[r.ville, r.prov?nomProv(r.prov):"", ST[r.st].lib, !dansTerr(r)?"onglet "+META.terr[r.t].nom:(sec?"hors du secteur choisi":"")].filter(Boolean).join(" · ")}));
 }, x=>{ $("trouver").value = ""; fiche(x.r.i);
-  if (x.r.t===TERR && x.r.lat && carte) carte.setView([x.r.lat,x.r.lon], 12); });
+  if (dansTerr(x.r) && x.r.lat && carte) carte.setView([x.r.lat,x.r.lon], 12); });
 maj();
 // Fiche demandee depuis un autre onglet (bouton « Aller à l'onglet ... »)
 const aOuvrir = store.get("ouvrir");
