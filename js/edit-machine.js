@@ -1010,13 +1010,39 @@ function courrielMachineAjoutee(p, typeCle) {
     document.getElementById('modal-delete').classList.add('show');
   };
 
+  // Suppression : ecriture de machines.json en ligne, plusieurs secondes. Bouton bloque + sablier
+  // pendant l'ecriture pour eviter les clics multiples (Steve, 2026-12-21).
+  var suppressionEnCours = false;
+  function setDeletingState(on){
+    ensureSpinStyle();
+    var spin = '<span class="etrak-spin">⏳</span>';
+    var btn = document.getElementById('del-confirm-btn');
+    var cancel = document.querySelector('#modal-delete button.secondary');
+    var info = document.querySelector('#modal-delete .info');
+    if (btn){
+      btn.disabled = on;
+      btn.style.opacity = on ? '0.7' : '';
+      btn.style.cursor = on ? 'wait' : '';
+      btn.innerHTML = on ? (spin + ' ' + i18n.t('edit.deleting')) : i18n.t('edit.delete_permanent');
+    }
+    if (cancel){ cancel.disabled = on; cancel.style.cursor = on ? 'not-allowed' : ''; }
+    var note = document.getElementById('del-spinner-note');
+    if (on && info && !note) info.insertAdjacentHTML('beforeend', '<div id="del-spinner-note" style="margin-top:0.6rem;color:#888;font-size:0.85rem">' + spin + ' ' + i18n.t('edit.deleting_note') + '</div>');
+    else if (!on && note) note.remove();
+  }
   function doDelete(){
+    if (suppressionEnCours) return;
+    suppressionEnCours = true;
+    setDeletingState(true);
     return deleteMachineEntry().then(function(){
       logChange('Modele supprime', '—');
-      document.getElementById('modal-delete').classList.remove('show');
       showToast(i18n.t('db.deleted', {fab: FAB, modele: MODEL, annee: YEAR}));
-      setTimeout(function(){ location.href = 'database.html'; }, 800);
-    }).catch(function(){ showToast(i18n.t('common.error'), 'var(--rouge)'); });
+      setTimeout(function(){ location.href = 'database.html'; }, 800);   // bouton reste bloque jusqu'au retour
+    }).catch(function(){
+      suppressionEnCours = false;
+      setDeletingState(false);
+      showToast(i18n.t('common.error'), 'var(--rouge)');
+    });
   }
 
   // ===== Render =====
