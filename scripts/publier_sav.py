@@ -231,6 +231,45 @@ def lire_contacts(noms_clients, env_path):
     return out
 
 
+# Pieces ACTIVES d'Epicor ajoutees a la liste (Steve, 2026-12-21) : une piece neuve
+# (ex. E03A-0034, jamais vendue ni soumissionnee) doit sortir dans les suggestions des
+# fiches d'installation et de la demande SAV sans attendre une premiere vente.
+# Classes = pieces qu'un technicien installe ou qu'un client commande : electrique,
+# electronique, quincaillerie, etiquettes, hydraulique, pieces diverses, decoupe/pliage,
+# produits finis achetes, assemblages divers, cameras. Exclues : NO-INV, atelier, bureau,
+# transport, vehicules, interco, installation (main-d'oeuvre) et produits finis limiteurs.
+CLASSES_EPICOR = ('1401', '1402', '1403', '1500', '1501', '1502', '1600', '1700', '1902',
+                  '2102', '2104', '2105', '2800', '3104', '3106', '3701', '3702', '9501', '9555')
+# Fausses pieces Epicor (lettres, charges, notes) : jamais proposees.
+FAUSSES_PIECES = ('SAT01', 'SAT02', 'SAT03', 'DIVERS-F', 'FIT-TBD')
+DESC_EPICOR_MAX = 60      # description coupee : la liste pese sur le quota du portail
+
+
+def lire_pieces_epicor(env_path):
+    from sync_inventaire_epicor import sql_connect
+    conn = sql_connect(env_path)
+    cur = conn.cursor()
+    rows = cur.execute(
+        "SELECT PartNum, PartDescription FROM dbo.Part WHERE Company = 'ETRAK' AND InActive = 0 "
+        "AND ClassID IN (%s)" % ','.join("'%s'" % c for c in CLASSES_EPICOR)).fetchall()
+    conn.close()
+    return [(str(p or '').strip(), ' '.join(str(d or '').split())) for p, d in rows]
+
+
+def fusionner_pieces(pieces, epicor):
+    """Ajoute aux pieces du Master Booking celles d'Epicor qui n'y sont pas encore."""
+    deja = {p[0].upper() for p in pieces}
+    ajout = []
+    for pn, d in epicor:
+        if not pn or pn.upper() in deja or pn.upper() in FAUSSES_PIECES:
+            continue
+        if 'ne pas prendre' in _norm(d) or 'ne pas utiliser' in _norm(d):
+            continue
+        deja.add(pn.upper())
+        ajout.append([pn, d[:DESC_EPICOR_MAX]])
+    return sorted(pieces + ajout, key=lambda x: x[0]), len(ajout)
+
+
 def lire_reglages(fichier):
     r = json.loads(Path(fichier).read_text(encoding='utf-8'))
     for k in ('produits', 'routage'):
@@ -338,6 +377,8 @@ def main():
     # Le 404 recu le matin meme a 70 Ko etait passager (quota : 419 Ko libres, v41) ;
     # depuis la v40, une ecriture refusee laisse l'ancienne liste en place.
     ap.add_argument('--sans-salesforce', action='store_true', help='contacts Epicor seulement')
+    ap.add_argument('--sans-pieces-epicor', action='store_true',
+                    help='pieces du Master Booking seulement (sans les pieces actives d\'Epicor)')
     a = ap.parse_args()
 
     reg_path = Path(a.reglages) if a.reglages else ((dossier_portail() or Path('.')) / 'sav-reglages.json')
@@ -349,6 +390,13 @@ def main():
     if not Path(a.classeur).exists():
         sys.exit('Master Booking introuvable : %s' % a.classeur)
     clients, pieces = construire(lire_classeur(a.classeur))
+    pieces_mb, n_epicor = pieces, 0
+    if not a.sans_pieces_epicor:
+        try:
+            pieces, n_epicor = fusionner_pieces(pieces, lire_pieces_epicor(a.env))
+            print('Pieces Epicor : %d pieces actives ajoutees (absentes du Master Booking)' % n_epicor)
+        except Exception as e:            # Epicor injoignable : pieces du Master Booking seules
+            print('⚠ Pieces Epicor illisibles (%s: %s) — Master Booking seul' % (type(e).__name__, str(e)[:120]))
     try:
         contacts = lire_contacts([c[0] for c in clients], a.env)
     except Exception as e:                # Epicor injoignable : on publie sans contacts
@@ -366,7 +414,14 @@ def main():
     sav = {'clients': clients, 'pieces': pieces, 'produits': reglages['produits'],
            'routage': reglages['routage'], 'cc': reglages.get('cc') or [], 'contacts': contacts}
     import base64, gzip
-    gz = base64.b64encode(gzip.compress(json.dumps(sav, ensure_ascii=False, separators=(',', ':')).encode('utf-8'), 9)).decode('ascii')
+    def comprimer():
+        return base64.b64encode(gzip.compress(json.dumps(sav, ensure_ascii=False, separators=(',', ':')).encode('utf-8'), 9)).decode('ascii')
+    gz = comprimer()
+    if len(gz) > PLAFOND_OCTETS and n_epicor:
+        # Trop lourd avec les pieces Epicor : on publie comme avant plutot que d'echouer.
+        print('⚠ Trop lourd avec les pieces Epicor (%d octets > %d) : publication sans elles' % (len(gz), PLAFOND_OCTETS))
+        sav['pieces'] = pieces = pieces_mb
+        gz = comprimer()
     taille = len(gz)
     nt = collections.Counter(c[3] or '(inconnu)' for c in clients)
     print('Clients : %d (%s)' % (len(clients), ', '.join('%s %d' % kv for kv in nt.most_common())))
