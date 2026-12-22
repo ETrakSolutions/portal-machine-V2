@@ -41,10 +41,10 @@ function utRendre() {
     var clients = utUsers.filter(function(u) { return u.client; });
     var jamais = clients.filter(function(u) { return muJours(u) === null; }).length;
     var actifs = clients.filter(utActif).length;
-    var soum = clients.reduce(function(t, u) { return t + u.stats.mois.soum; }, 0);
-    var tuile = function(v, k) { return '<div><b>' + v + '</b><span>' + escHtml(i18n.t(k)) + '</span></div>'; };
+    var soum = clients.reduce(function(t, u) { return t + u.stats.j30.soum; }, 0);
+    var tuile = function(v, k, t) { return '<div><b>' + v + '</b><span>' + escHtml(i18n.t(k)) + '</span>' + (t || '') + '</div>'; };
     resume.innerHTML = tuile(actifs + ' / ' + clients.length, 'ut.kpi_actifs') + tuile(jamais, 'ut.kpi_jamais') +
-        tuile(clients.length - actifs - jamais, 'ut.kpi_inactifs') + tuile(soum, 'ut.kpi_soum' + muDebut('mois'));
+        tuile(clients.length - actifs - jamais, 'ut.kpi_inactifs') + tuile(soum, 'ut.kpi_soum' + muDebut('j30'), muTendance(clients, 'j30', 'soum'));
     vues.innerHTML = UT_VUES.map(function(v) {
         return '<button type="button" class="mu-vue' + (v === utVue ? ' on' : '') + '" data-vue="' + v + '" aria-pressed="' + (v === utVue) + '">' +
             escHtml(i18n.t('ut.vue_' + v)) + ' (' + utUsers.filter(function(u) { return utDansVue(u, v); }).length + ')</button>';
@@ -80,7 +80,7 @@ function utRendre() {
                 return '<tr><td><strong>' + escHtml(u.name) + '</strong><div class="mu-sous">' + escHtml(u.email) + '</div></td>' +
                     '<td><span class="' + (j === null ? 'mu-gris' : j <= 30 ? 'mu-vert' : 'mu-orange') + '">' + escHtml(muTexteActivite(j)) + '</span>' +
                         (n ? '<div class="ut-nouveau">' + escHtml(n) + '</div>' : '') + '</td>' +
-                    (c ? '<td class="mu-nb">' + u.stats.trois.jours + '</td><td class="mu-nb">' + u.stats.trois.soum + '</td>' : '') + '</tr>';
+                    (c ? '<td class="mu-nb">' + u.stats.j90.jours + '</td><td class="mu-nb">' + u.stats.j90.soum + '</td>' : '') + '</tr>';
             }).join('') + '</tbody></table>';
         liste.appendChild(bloc);
     });

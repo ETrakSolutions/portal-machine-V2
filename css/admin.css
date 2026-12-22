@@ -711,6 +711,7 @@
 .mu-resume div { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; background: rgba(255,255,255,0.02); }
 .mu-resume b { display: block; font-size: 1.6rem; line-height: 1.15; color: #fff; }
 .mu-resume span { font-size: 0.76rem; color: var(--text-secondary); }
+.mu-resume em { display: block; font-style: normal; font-size: 0.72rem; color: #9cc7ff; margin-top: 3px; }
 .mu-vues { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .mu-vue { background: transparent; border: 1px solid var(--border); color: #ccc; border-radius: 999px; padding: 6px 13px; font: inherit; font-size: 0.78rem; cursor: pointer; }
 .mu-vue:hover { border-color: var(--text-secondary); }

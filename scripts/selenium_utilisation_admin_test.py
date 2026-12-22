@@ -24,7 +24,7 @@ MOI = {'username': 'adm@e.ca', 'email': 'adm@e.ca', 'name': 'Admin Test', 'role'
        'permissions': {'modifAccounts': True, 'addUsers': True}}
 STUB = """(function(){var MOI=%s,v=window.fetch.bind(window);window.__refus=false;
 function j(n){return n===null?null:new Date(Date.now()-n*86400000).toISOString();}
-function c(n,e,vd,l,m,t,cree,off){return {name:n,email:e,role:'dealer',active:!off,createdAt:cree===undefined?null:j(cree),client:true,vendeur:vd,stats:{last:j(l),mois:{jours:m,soum:m,mach:m},trois:{jours:t,soum:t,mach:t}}};}
+function c(n,e,vd,l,m,t,cree,off){return {name:n,email:e,role:'dealer',active:!off,createdAt:cree===undefined?null:j(cree),client:true,vendeur:vd,stats:{last:j(l),p30:{jours:0,soum:4,mach:7},j30:{jours:m,soum:m,mach:m},j90:{jours:t,soum:t,mach:t}}};}
 function q(n,r,l){return {name:n,email:n[0]+'@e.ca',role:r,active:true,createdAt:null,client:false,vendeur:'',stats:{last:j(l)}};}
 var U=[c('Ann Actif','a@x.ca','Vendeur Un',2,3,5),c('Bob Absent','b@x.ca','Vendeur Un',45,0,1),c('Cid Jamais','c@x.ca','Vendeur Un',null,0,0),c('Dan <i>Neuf','d@x.ca','Vendeur Deux',null,0,0,1),
 c('Eve Sans','e@x.ca','',31,0,2),c('Fred Ferme','f@x.ca','Vendeur Un',null,0,0,undefined,true),q('Technicien Un','technicien',null),q('Vente Active','vente_externe',0)];
@@ -70,8 +70,10 @@ try:
     if '--capture' in sys.argv:
         js("document.getElementById('admin-usage-card').scrollIntoView()"); time.sleep(4); dv.save_screenshot(sys.argv[sys.argv.index('--capture') + 1])
     check('decembre 2026 : date de depart du compteur affichee', 'depuis le 22 décembre' in js("return document.getElementById('ut-resume').innerText") or time.strftime('%Y-%m') > '2026-12')
-    b = js("var V=Date,r=[];[['2026-12-31','mois'],['2027-01-15','mois'],['2027-02-15','trois'],['2027-03-01','trois']].forEach(function(x){window.Date=function(){return new V(x[0]+'T12:00:00');};r.push(muDebut(x[1]));});window.Date=V;return r")
+    b = js("var V=Date,r=[];[['2027-01-19','j30'],['2027-01-20','j30'],['2027-03-20','j90'],['2027-03-21','j90']].forEach(function(x){window.Date=function(){return new V(x[0]+'T12:00:00');};window.Date.UTC=V.UTC;r.push(muDebut(x[1]));});window.Date=V;return r")
     check('libelle normal des que la periode est complete', b == ['_debut', '', '_debut', ''], b)
+    b = js("var V=Date,r=[],U=[{stats:{p30:{soum:4}}},{stats:{p30:{soum:2}}}];['2027-02-18','2027-02-19'].forEach(function(x){window.Date=function(){return new V(x+'T12:00:00');};window.Date.UTC=V.UTC;r.push(muTendance(U,'j30','soum'));});window.Date=V;return r")
+    check('tendance : seulement quand les 30 jours precedents sont complets', b == ['', '<em>30 jours précédents : 6</em>'], b)
     vue('coui'); check('clients actifs', noms() == ['Ann Actif'], noms())
     vue('enon'); check('equipe : par role, sans colonne de soumissions', groupes() == ['Technicien|1 sur 1'] and js("return document.querySelectorAll('#ut-liste th').length") == 2, groupes())
     vue('eoui'); check('equipe active', noms() == ['Vente Active'], noms())

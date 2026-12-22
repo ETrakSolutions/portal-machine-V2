@@ -24,7 +24,7 @@ MOI = {'username': 'v1@e.ca', 'email': 'v1@e.ca', 'name': 'Vendeur Un', 'role': 
        'permissions': {'addUsers': True, 'soumissionAccess': True, 'machineAccess': True}}
 STUB = """(function(){var MOI=%s,v=window.fetch.bind(window);
 function j(n){return n===null?null:new Date(Date.now()-n*86400000).toISOString();}
-function s(n,a,b){return {last:j(n),mois:{jours:a[0],soum:a[1],mach:a[2]},trois:{jours:b[0],soum:b[1],mach:b[2]}};}
+function s(n,a,b){return {last:j(n),p30:{jours:0,soum:4,mach:7},j30:{jours:a[0],soum:a[1],mach:a[2]},j90:{jours:b[0],soum:b[1],mach:b[2]}};}
 var D=[['Alain Bergeron','a@x.ca','dealer',1,1,s(0,[9,6,11],[24,15,27])],['Béatrice Côté','b@x.ca','dealer',1,1,s(1,[5,2,2],[11,6,8])],
 ['Carl Dubois','c@x.ca','dealer',1,1,s(47,[0,0,0],[4,1,1])],['Diane <i>Fortin','d@x.ca','distributeur',1,1,s(30,[1,0,0],[3,2,2])],
 ['Éric Gagné','e@x.ca','dealer',1,0,s(null,[0,0,0],[0,0,0])],['Louis Roy','l@x.ca','dealer',0,1,null]];
@@ -74,15 +74,15 @@ try:
     vue('autres'); t = js("return document.querySelector('#mu-tbody tr').innerText")
     check('autre vendeur : aucun chiffre, vendeur nomme', 'Réservé à son vendeur' in t and 'Vendeur Deux' in t and t.count('—') == 3, t)
     js("document.querySelector('#mu-tbody tr').click()"); check('client d un autre : pas d edition', not js("return document.getElementById('mu-edit-modal')"))
-    vue('tous'); js("var p=document.getElementById('mu-periode');p.value='trois';p.dispatchEvent(new Event('change'))")
-    check('3 derniers mois', kpi() == ['3 / 5', '1', '24', '38'], kpi())
+    vue('tous'); js("var p=document.getElementById('mu-periode');p.value='j90';p.dispatchEvent(new Event('change'))")
+    check('90 derniers jours', kpi() == ['3 / 5', '1', '24', '38'], kpi())
     js("var f=document.getElementById('mu-filter');f.value='cote';f.dispatchEvent(new Event('input'))")
     check('filtre sans accent + compteur', noms() == ['Béatrice Côté'] and js("return document.getElementById('mu-count').textContent") == '1 sur 5')
     js("document.querySelector('#mu-tbody tr').click()"); check('son client : edition ouverte', js("return document.getElementById('mu-edit-name').value") == 'Béatrice Côté')
     js("document.getElementById('mu-edit-close').click();var f=document.getElementById('mu-filter');f.value='';f.dispatchEvent(new Event('input'))")
     js("[...document.querySelectorAll('button,a')].find(e=>e.textContent.trim()==='EN').click()"); time.sleep(.6)
     t = js("return document.getElementById('mes-usagers-content').innerText")
-    check('anglais : boutons, tableau, note, periode', all(x in t for x in ('All my customers (5)', 'Yesterday', 'Never visited', 'quotes generated', 'Last 3 months', 'counted since December 22')) and not any(x in t for x in ('Jamais', 'Tous mes', 'générées')), t[-900:])
+    check('anglais : boutons, tableau, note, periode', all(x in t for x in ('All my customers (5)', 'Yesterday', 'Never visited', 'quotes generated', 'Last 90 days', 'counted since December 22')) and not any(x in t for x in ('Jamais', 'Tous mes', 'générées')), t[-900:])
     dv.set_window_size(500, 1200); time.sleep(.4)
     check('telephone : la page ne deborde pas', js("return document.documentElement.scrollWidth - window.innerWidth") <= 1, js("return document.documentElement.scrollWidth - window.innerWidth"))
     err = [e['message'][:200] for e in dv.get_log('browser') if e['level'] == 'SEVERE']
