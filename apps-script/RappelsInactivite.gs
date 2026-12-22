@@ -42,6 +42,17 @@ var INACTIVITE_HEURE = 8;   // heure de l'envoi quotidien (fuseau du projet Apps
 var INACTIVITE_LOTS_JOURS = [0, 5, 9, 14];   // premier envoi etale : 4 lots sur 14 jours
 var VENDEUR_PAR_DEFAUT = 'startre@e-trak.ca';   // Simon Tartre : clients existants sans vendeur (decision Steve, 2026-09-24)
 
+var INACTIVITE_COPIE = 'steve@gryb.ca';   // en copie de chaque rappel aux vendeurs (demande de Steve, 2026-12-22)
+// Fermetures : aucun envoi du premier au dernier jour inclus. Rien n'est perdu : les rappels
+// dus pendant la pause partent le premier matin suivant. (Fetes 2026 : retour le 4 janvier.)
+var INACTIVITE_PAUSES = [['2026-12-23', '2027-01-03']];
+
+// Pause en cours a cette date (fuseau de Toronto), ou null
+function _pauseRappels(d) {
+  var j = Utilities.formatDate(d || new Date(), 'America/Toronto', 'yyyy-MM-dd');
+  return INACTIVITE_PAUSES.filter(function (p) { return j >= p[0] && j <= p[1]; })[0] || null;
+}
+
 // Plus vieille trace connue parmi les clients (activite ou creation) : date de reference
 // des comptes anciens sans aucune trace. Figee a l'installation ; calculee sinon (apercu).
 function _dateAncienne() {
@@ -179,7 +190,7 @@ function rappelsInactivite(envoyer, maintenant, debutSimule) {
     if (!envoyer) return;
     var m = _courrielRappel(nomVendeur, clients);
     try {
-      _envoyerCourriel(vend, m.sujet, m.texte, m.html, 'Portail e-Trak');   // noreply@e-trak.ca (2026-10-20)
+      _envoyerCourriel(vend, m.sujet, m.texte, m.html, 'Portail e-Trak', { cc: INACTIVITE_COPIE });   // noreply@e-trak.ca (2026-10-20)
       resume.envoyes++;
       var iso = now.toISOString();
       clients.forEach(function (c) {
@@ -249,6 +260,8 @@ function apercuRappelsInactivite() {
              ' | vendeurs a prevenir aujourd\'hui : ' + r.vendeurs.length + ' | clients reportes (lots suivants) : ' + r.reportes.length +
              ' | clients sans vendeur associe : ' + r.sansVendeur.length + ' | comptes anciens sans trace, comptes depuis le ' +
              (r.dateAncienne ? _fmtDate(r.dateAncienne) : '?') + ' : ' + r.anciens + ' | ignores (aucune date de reference) : ' + r.sansTrace);
+  var pause = _pauseRappels();
+  Logger.log('Copie de chaque rappel : ' + INACTIVITE_COPIE + ' | ' + (pause ? 'EN PAUSE du ' + pause[0] + ' au ' + pause[1] + ' inclus : rien ne part avant' : 'pas de pause en cours'));
   r.vendeurs.forEach(function (v) {
     Logger.log('> AUJOURD\'HUI ' + v.vendeur + ' <' + v.courriel + '> : ' + v.clients.length + ' client(s)');
     v.clients.forEach(function (c) { Logger.log('    - ' + c.nom + ' (' + c.courriel + ') : ' + c.jours + ' j — ' + c.rappel + (c.jamaisConnecte ? ' (jamais connecte)' : '') + (c.ancien ? ' (compte ancien)' : '')); });
@@ -265,6 +278,8 @@ function apercuRappelsInactivite() {
 
 // Declenche par le minuteur quotidien
 function rappelsInactiviteQuotidien() {
+  var pause = _pauseRappels();
+  if (pause) { Logger.log('Rappels inactivite : en pause du ' + pause[0] + ' au ' + pause[1] + ' inclus, rien envoye.'); return; }
   var r = rappelsInactivite(true);
   Logger.log('Rappels inactivite : ' + r.envoyes + ' courriel(s) envoye(s), ' + r.reportes.length + ' client(s) reporte(s) aux lots suivants.');
 }
