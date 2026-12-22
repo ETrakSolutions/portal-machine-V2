@@ -381,6 +381,7 @@ function showAdminSection() {
     loadSavEmails();
     renderPermTable();
     loadAllowedTypes();
+    if (typeof chargerUtilisation === 'function') chargerUtilisation();
 }
 
 function showHubSection() {

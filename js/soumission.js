@@ -2149,6 +2149,7 @@ if (submitBtn) {
             company: companyName, clientEmail: clientEmail, nbSystemes: nbSystemes, lieu: lieuInstall,
             dateInstall: dateInstall, comment: comment, userName: userName
         }, dest);
+        compterSoumission([{ photo: photo, unites: unitesMachine() }], body);
         lancerCourriel(dest.toAll, subject, body, texteEpicor(photo.epicor));
         viderInfosClient();
     });
@@ -2628,6 +2629,7 @@ function envoyerPanier() {
 
     var envoyer = function (format) {
         var d = demandePanier(panier, champsCommuns(), dest, format);
+        compterSoumission(panier, d.body);
         lancerCourriel(dest.toAll, d.subject, d.body, d.epicor);
         // Envoye : le panier se vide. Le texte complet reste dans le panneau « Copier la
         // demande » si le courriel ne s'ouvre pas.
@@ -2913,6 +2915,24 @@ function destinatairesDemande() {
         if (!_already) toAll = mailTo ? (mailTo + ';' + vendeurEmail) : vendeurEmail;
     }
     return { toAll: toAll, vendeurEmail: vendeurEmail, vendeurName: vendeurName };
+}
+
+// Statistiques d'utilisation (2026-12-22) : signale au serveur qu'une demande a ete preparee,
+// avec le nombre de machines (unites comprises). Rien d'autre ne part. La MEME demande
+// regeneree (courriel ferme par erreur) ne compte pas deux fois. Jamais bloquant.
+function compterSoumission(items, body) {
+    try {
+        if (!currentUser || !currentUser.token || currentUser.isGuest) return;
+        var h = 0;
+        for (var i = 0; i < body.length; i++) h = (h * 31 + body.charCodeAt(i)) | 0;
+        if (sessionStorage.getItem('soum_comptee') === String(h)) return;
+        sessionStorage.setItem('soum_comptee', String(h));
+        var n = items.reduce(function (t, it) { return t + (it.photo.sansMachine ? 1 : (parseInt(it.unites, 10) || 1)); }, 0);
+        fetch(API_URL, {
+            method: 'POST', headers: { 'Content-Type': 'text/plain' }, keepalive: true,
+            body: JSON.stringify({ action: 'logsoumission', token: currentUser.token, machines: n })
+        }).catch(function () {});
+    } catch (e) {}
 }
 
 // Ouvre le courriel de la demande (ou le repli « demande longue ») et prepare le

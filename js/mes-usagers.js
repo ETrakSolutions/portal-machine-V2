@@ -72,6 +72,7 @@ function showMesUsagersSection() {
     }
     var err = document.getElementById('mu-add-error'); if (err) err.style.display = 'none';
     var filtre = document.getElementById('mu-filter'); if (filtre) filtre.value = '';
+    muVue = 'tous';
     fetch(API_URL + '?action=get&key=vendeurs_list')
         .then(function(r) { return r.json(); })
         .then(function(d) { try { muVendeurs = JSON.parse(d.value || '[]'); } catch (e) { muVendeurs = []; } })
@@ -85,14 +86,14 @@ function showMesUsagersSection() {
 
 function muCharger() {
     var tbody = document.getElementById('mu-tbody');
-    tbody.innerHTML = '<tr><td colspan="5" style="padding:1rem;color:#8aa;text-align:center">…</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" style="padding:1rem;color:#8aa;text-align:center">…</td></tr>';
     muPost({ action: 'listmyusers' })
         .then(function(d) {
-            if (!Array.isArray(d.users)) { tbody.innerHTML = '<tr><td colspan="5" style="padding:1rem;color:#E07B00;text-align:center">' + escHtml(muErreur(d.error)) + '</td></tr>'; return; }
+            if (!Array.isArray(d.users)) { tbody.innerHTML = '<tr><td colspan="6" style="padding:1rem;color:#E07B00;text-align:center">' + escHtml(muErreur(d.error)) + '</td></tr>'; return; }
             muUsers = d.users.sort(function(a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'fr', { sensitivity: 'base' }); });
             muRendre();
         })
-        .catch(function() { tbody.innerHTML = '<tr><td colspan="5" style="padding:1rem;color:#E07B00;text-align:center">' + escHtml(i18n.t('mu.err_generic')) + '</td></tr>'; });
+        .catch(function() { tbody.innerHTML = '<tr><td colspan="6" style="padding:1rem;color:#E07B00;text-align:center">' + escHtml(i18n.t('mu.err_generic')) + '</td></tr>'; });
 }
 
 // Filtre texte (nom, courriel, role, vendeur, statut) — jamais memorise, vide a chaque ouverture
@@ -100,19 +101,71 @@ function muNormaliser(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
 }
 
+// ---- Statistiques d'utilisation (2026-12-22) : u.stats n'est envoye par le serveur que pour
+// SES clients (tous pour un admin). Les autres restent dans leur onglet, sans chiffres. ----
+var muVue = 'tous';
+var MU_VUES = ['tous', 'actifs', 'inactifs', 'jamais', 'autres'];
+
+// Jours de calendrier depuis la derniere activite ; null = jamais venu
+function muJours(u) {
+    var t = u.stats && u.stats.last ? new Date(u.stats.last) : null;
+    if (!t || isNaN(t.getTime())) return null;
+    var m = function(d) { return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); };
+    return Math.max(0, Math.round((m(new Date()) - m(t)) / 86400000));
+}
+
+function muDansVue(u, vue) {
+    if (vue === 'autres') return !u.stats;
+    if (!u.stats) return false;
+    if (vue === 'tous') return true;
+    var j = muJours(u);
+    if (vue === 'jamais') return j === null;
+    return j !== null && (vue === 'actifs' ? j <= 30 : j > 30);
+}
+
+function muTexteActivite(j) {
+    if (j === null) return i18n.t('mu.never');
+    if (j === 0) return i18n.t('mu.today');
+    if (j === 1) return i18n.t('mu.yesterday');
+    return i18n.t('mu.days_ago', { n: j });
+}
+
+function muPeriode() {
+    var p = document.getElementById('mu-periode');
+    return p && p.value === 'trois' ? 'trois' : 'mois';
+}
+
+function muRendreResume() {
+    var siens = muUsers.filter(function(u) { return u.stats; }), per = muPeriode();
+    var total = function(c) { return siens.reduce(function(t, u) { return t + (u.stats[per][c] || 0); }, 0); };
+    var nb = function(vue) { return muUsers.filter(function(u) { return muDansVue(u, vue); }).length; };
+    var tuile = function(v, k) { return '<div><b>' + v + '</b><span>' + escHtml(i18n.t(k)) + '</span></div>'; };
+    document.getElementById('mu-resume').innerHTML =
+        tuile(nb('actifs') + ' / ' + siens.length, 'mu.kpi_active') + tuile(nb('jamais'), 'mu.kpi_never') +
+        tuile(total('soum'), 'mu.kpi_quotes') + tuile(total('mach'), 'mu.kpi_machines');
+    if (muVue === 'autres' && !nb('autres')) muVue = 'tous';
+    document.getElementById('mu-vues').innerHTML = MU_VUES.filter(function(v) { return v !== 'autres' || nb(v); }).map(function(v) {
+        return '<button type="button" class="mu-vue' + (v === muVue ? ' on' : '') + '" data-vue="' + v + '" aria-pressed="' + (v === muVue) + '">' +
+            escHtml(i18n.t('mu.view_' + v)) + ' (' + nb(v) + ')</button>';
+    }).join('');
+}
+
 function muRendre() {
     var tbody = document.getElementById('mu-tbody');
     var compte = document.getElementById('mu-count');
     var fEl = document.getElementById('mu-filter');
     var q = muNormaliser(fEl ? fEl.value : '');
+    muRendreResume();
     if (!muUsers.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="padding:1rem;color:#8aa;text-align:center">' + escHtml(i18n.t('mu.none')) + '</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="padding:1rem;color:#8aa;text-align:center">' + escHtml(i18n.t('mu.none')) + '</td></tr>';
         if (compte) compte.textContent = '';
         return;
     }
     tbody.innerHTML = '';
-    var montres = 0;
+    var montres = 0, dansVue = 0, per = muPeriode();
     muUsers.forEach(function(u, i) {
+        if (!muDansVue(u, muVue)) return;
+        dansVue++;
         var actif = u.active !== false;
         if (q) {
             var hay = muNormaliser([u.name, u.email, i18n.t('role.' + u.role), u.role,
@@ -126,21 +179,23 @@ function muRendre() {
         // Seuls ses clients (crees par lui ou vendeur associe) sont modifiables ; le serveur le verifie aussi
         if (u.mine) tr.style.cursor = 'pointer';
         else { tr.title = i18n.t('mu.readonly_title'); tr.style.opacity = '0.85'; }
+        var j = muJours(u), rien = '<span class="mu-gris">—</span>';
+        var nombre = function(c) { var v = u.stats ? (u.stats[per][c] || 0) : null; return v === null ? rien : (v ? '<b>' + v + '</b>' : '<span class="mu-gris">0</span>'); };
         tr.innerHTML =
             '<td><strong>' + escHtml(u.name) + '</strong>' +
-                (u.mine ? ' <span style="font-size:0.62rem;font-weight:700;color:#8fb4e0;background:rgba(20,80,144,0.25);padding:1px 6px;border-radius:4px;margin-left:4px;vertical-align:middle">' + escHtml(i18n.t('mu.mine_tag')) + '</span>' : '') +
-            '</td>' +
-            '<td>' + escHtml(u.email || '') + '</td>' +
+                (actif ? '' : ' <span class="admin-active-no">' + escHtml(i18n.t('mu.inactive')) + '</span>') +
+                '<div class="mu-sous">' + escHtml(u.email || '') + (!u.stats && u.vendeurEmail ? ' · ' + escHtml(muNomVendeur(u.vendeurEmail)) : '') + '</div></td>' +
             '<td><span class="role-badge role-' + escHtml(u.role) + '">' + escHtml(i18n.t('role.' + u.role)) + '</span></td>' +
-            '<td>' + (u.vendeurEmail ? escHtml(muNomVendeur(u.vendeurEmail)) : '<span style="color:#555">—</span>') + '</td>' +
-            '<td>' + (actif ? '<span class="admin-active-yes">' + escHtml(i18n.t('mu.active')) + '</span>' : '<span class="admin-active-no">' + escHtml(i18n.t('mu.inactive')) + '</span>') + '</td>';
+            '<td>' + (u.stats ? '<span class="' + (j === null ? 'mu-gris' : j <= 30 ? 'mu-vert' : 'mu-orange') + '">' + escHtml(muTexteActivite(j)) + '</span>'
+                              : '<span class="mu-gris">' + escHtml(i18n.t('mu.stats_reserved')) + '</span>') + '</td>' +
+            '<td class="mu-nb">' + nombre('jours') + '</td><td class="mu-nb">' + nombre('soum') + '</td><td class="mu-nb">' + nombre('mach') + '</td>';
         if (u.mine) tr.addEventListener('click', function() { muOuvrirEdition(parseInt(this.dataset.idx, 10)); });
         tbody.appendChild(tr);
     });
-    if (q && montres === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="padding:1rem;color:#E07B00;text-align:center">' + escHtml(i18n.t('mu.filter_empty')) + '</td></tr>';
+    if (montres === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="padding:1rem;color:#8aa;text-align:center">' + escHtml(i18n.t('mu.filter_empty')) + '</td></tr>';
     }
-    if (compte) compte.textContent = i18n.t('mu.count', { n: montres, total: muUsers.length });
+    if (compte) compte.textContent = i18n.t('mu.count', { n: montres, total: dansVue });
 }
 
 function muAjouter() {
@@ -225,6 +280,13 @@ document.addEventListener('DOMContentLoaded', function() {
     if (b) b.addEventListener('click', muAjouter);
     var f = document.getElementById('mu-filter');
     if (f) f.addEventListener('input', muRendre);
+    var p = document.getElementById('mu-periode');
+    if (p) p.addEventListener('change', muRendre);
+    var v = document.getElementById('mu-vues');
+    if (v) v.addEventListener('click', function(e) {
+        var b2 = e.target.closest('[data-vue]'); if (!b2) return;
+        muVue = b2.dataset.vue; muRendre();
+    });
 });
 
 // Contenu genere en JS : retraduit au changement de langue

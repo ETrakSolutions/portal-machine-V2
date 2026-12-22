@@ -705,3 +705,30 @@
         font-size: 1.4rem;
     }
 }
+
+/* Mes utilisateurs : statistiques d'utilisation (2026-12-22) */
+.mu-resume { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 16px; }
+.mu-resume div { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; background: rgba(255,255,255,0.02); }
+.mu-resume b { display: block; font-size: 1.6rem; line-height: 1.15; color: #fff; }
+.mu-resume span { font-size: 0.76rem; color: var(--text-secondary); }
+.mu-vues { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.mu-vue { background: transparent; border: 1px solid var(--border); color: #ccc; border-radius: 999px; padding: 6px 13px; font: inherit; font-size: 0.78rem; cursor: pointer; }
+.mu-vue:hover { border-color: var(--text-secondary); }
+.mu-vue.on { background: #0062CC; border-color: #0062CC; color: #fff; font-weight: 700; }
+.admin-input.mu-periode { width: auto; flex: 0 0 auto; }
+.mu-sous { color: var(--text-secondary); font-size: 0.76rem; }
+.mu-table .mu-nb { text-align: right; }
+.mu-gris { color: #8b949c; }
+.mu-vert { color: #7ddc8c; }
+.mu-orange { color: #f5b942; }
+.mu-note { color: var(--text-secondary); font-size: 0.76rem; line-height: 1.5; margin-top: 12px; }
+@media (max-width: 760px) { .mu-resume { grid-template-columns: 1fr 1fr; } }
+
+/* Administration : qui se sert du portail (2026-12-22) */
+.ut-groupe { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 6px; }
+.ut-groupe h3 { margin: 0; font-size: 0.95rem; color: #fff; }
+.ut-groupe span { color: var(--text-secondary); font-size: 0.78rem; }
+.ut-groupe button { margin-left: auto; }
+.ut-nouveau { color: #9cc7ff; font-size: 0.72rem; }
+.mu-table.ut-table { table-layout: fixed; min-width: 620px; }
+.ut-table th:first-child { width: 44%; }
