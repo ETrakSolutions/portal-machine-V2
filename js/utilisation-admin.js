@@ -44,7 +44,7 @@ function utRendre() {
     var soum = clients.reduce(function(t, u) { return t + u.stats.mois.soum; }, 0);
     var tuile = function(v, k) { return '<div><b>' + v + '</b><span>' + escHtml(i18n.t(k)) + '</span></div>'; };
     resume.innerHTML = tuile(actifs + ' / ' + clients.length, 'ut.kpi_actifs') + tuile(jamais, 'ut.kpi_jamais') +
-        tuile(clients.length - actifs - jamais, 'ut.kpi_inactifs') + tuile(soum, 'ut.kpi_soum');
+        tuile(clients.length - actifs - jamais, 'ut.kpi_inactifs') + tuile(soum, 'ut.kpi_soum' + muDebut('mois'));
     vues.innerHTML = UT_VUES.map(function(v) {
         return '<button type="button" class="mu-vue' + (v === utVue ? ' on' : '') + '" data-vue="' + v + '" aria-pressed="' + (v === utVue) + '">' +
             escHtml(i18n.t('ut.vue_' + v)) + ' (' + utUsers.filter(function(u) { return utDansVue(u, v); }).length + ')</button>';

@@ -82,7 +82,7 @@ try:
     js("document.getElementById('mu-edit-close').click();var f=document.getElementById('mu-filter');f.value='';f.dispatchEvent(new Event('input'))")
     js("[...document.querySelectorAll('button,a')].find(e=>e.textContent.trim()==='EN').click()"); time.sleep(.6)
     t = js("return document.getElementById('mes-usagers-content').innerText")
-    check('anglais : boutons, tableau, note, periode', all(x in t for x in ('All my customers (5)', 'Yesterday', 'Never visited', 'quotes generated', 'Last 3 months', 'Counted since')) and not any(x in t for x in ('Jamais', 'Tous mes', 'générées')), t[-900:])
+    check('anglais : boutons, tableau, note, periode', all(x in t for x in ('All my customers (5)', 'Yesterday', 'Never visited', 'quotes generated', 'Last 3 months', 'counted since December 22')) and not any(x in t for x in ('Jamais', 'Tous mes', 'générées')), t[-900:])
     dv.set_window_size(500, 1200); time.sleep(.4)
     check('telephone : la page ne deborde pas', js("return document.documentElement.scrollWidth - window.innerWidth") <= 1, js("return document.documentElement.scrollWidth - window.innerWidth"))
     err = [e['message'][:200] for e in dv.get_log('browser') if e['level'] == 'SEVERE']

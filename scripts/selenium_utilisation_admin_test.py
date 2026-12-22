@@ -69,6 +69,9 @@ try:
     check('copie des noms du vendeur', js("return window.__copie") == 'Cid Jamais (c@x.ca) : Jamais venu\r\nBob Absent (b@x.ca) : Il y a 45 jours', js("return window.__copie"))
     if '--capture' in sys.argv:
         js("document.getElementById('admin-usage-card').scrollIntoView()"); time.sleep(4); dv.save_screenshot(sys.argv[sys.argv.index('--capture') + 1])
+    check('decembre 2026 : date de depart du compteur affichee', 'depuis le 22 décembre' in js("return document.getElementById('ut-resume').innerText") or time.strftime('%Y-%m') > '2026-12')
+    b = js("var V=Date,r=[];[['2026-12-31','mois'],['2027-01-15','mois'],['2027-02-15','trois'],['2027-03-01','trois']].forEach(function(x){window.Date=function(){return new V(x[0]+'T12:00:00');};r.push(muDebut(x[1]));});window.Date=V;return r")
+    check('libelle normal des que la periode est complete', b == ['_debut', '', '_debut', ''], b)
     vue('coui'); check('clients actifs', noms() == ['Ann Actif'], noms())
     vue('enon'); check('equipe : par role, sans colonne de soumissions', groupes() == ['Technicien|1 sur 1'] and js("return document.querySelectorAll('#ut-liste th').length") == 2, groupes())
     vue('eoui'); check('equipe active', noms() == ['Vente Active'], noms())

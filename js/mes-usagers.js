@@ -135,6 +135,13 @@ function muPeriode() {
     return p && p.value === 'trois' ? 'trois' : 'mois';
 }
 
+// Compteurs demarres le 2026-12-22 : tant que la periode affichee (mois courant, ou 3 mois)
+// commence avant, le libelle dit la date de depart au lieu de laisser croire a un vrai zero.
+function muDebut(per) {
+    var d = new Date(), m = d.getFullYear() * 12 + d.getMonth() - (per === 'trois' ? 2 : 0);
+    return m <= 2026 * 12 + 11 ? '_debut' : '';
+}
+
 function muRendreResume() {
     var siens = muUsers.filter(function(u) { return u.stats; }), per = muPeriode();
     var total = function(c) { return siens.reduce(function(t, u) { return t + (u.stats[per][c] || 0); }, 0); };
@@ -142,7 +149,7 @@ function muRendreResume() {
     var tuile = function(v, k) { return '<div><b>' + v + '</b><span>' + escHtml(i18n.t(k)) + '</span></div>'; };
     document.getElementById('mu-resume').innerHTML =
         tuile(nb('actifs') + ' / ' + siens.length, 'mu.kpi_active') + tuile(nb('jamais'), 'mu.kpi_never') +
-        tuile(total('soum'), 'mu.kpi_quotes') + tuile(total('mach'), 'mu.kpi_machines');
+        tuile(total('soum'), 'mu.kpi_quotes' + muDebut(per)) + tuile(total('mach'), 'mu.kpi_machines' + muDebut(per));
     if (muVue === 'autres' && !nb('autres')) muVue = 'tous';
     document.getElementById('mu-vues').innerHTML = MU_VUES.filter(function(v) { return v !== 'autres' || nb(v); }).map(function(v) {
         return '<button type="button" class="mu-vue' + (v === muVue ? ' on' : '') + '" data-vue="' + v + '" aria-pressed="' + (v === muVue) + '">' +
