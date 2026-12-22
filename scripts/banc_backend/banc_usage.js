@@ -38,34 +38,43 @@ store = { PIN: 'PINSECRET', vendeurs_list: JSON.stringify([{ name: 'V1', email: 
 const v1 = tok('v1@e.ca'), v2 = tok('v2@e.ca'), adm = tok('adm@e.ca'), c1 = tok('c1@x.ca'), c2 = tok('c2@x.ca'), tech = tok('tech@e.ca');
 const st = (t, e) => post({ action: 'listmyusers', token: t }).users.find(x => x.email === e).stats;
 
-check('client jamais venu : last null, zeros', st(v1, 'c3@x.ca').last === null && st(v1, 'c3@x.ca').trois.jours === 0);
+check('client jamais venu : last null, zeros', st(v1, 'c3@x.ca').last === null && st(v1, 'c3@x.ca').j90.jours === 0);
 check('battement accepte', ping(c1, 'c1@x.ca').ok === true);
-check('1 jour compte, derniere activite rendue', st(v1, 'c1@x.ca').mois.jours === 1 && st(v1, 'c1@x.ca').last.slice(0, 10) === '2026-12-22');
+check('1 jour compte, derniere activite rendue', st(v1, 'c1@x.ca').j30.jours === 1 && st(v1, 'c1@x.ca').last.slice(0, 10) === '2026-12-22');
 let e0 = ecritures; a('2026-12-22T18:00:00Z'); ping(c1, 'c1@x.ca'); ping(c1, 'c1@x.ca');
-check('meme jour : aucune nouvelle ecriture', ecritures === e0 && st(v1, 'c1@x.ca').mois.jours === 1);
+check('meme jour : aucune nouvelle ecriture', ecritures === e0 && st(v1, 'c1@x.ca').j30.jours === 1);
 a('2026-12-23T04:30:00Z'); ping(c1, 'c1@x.ca');
-check('23 h 30 a Toronto = encore le 22 (pas UTC)', st(v1, 'c1@x.ca').mois.jours === 1);
+check('23 h 30 a Toronto = encore le 22 (pas UTC)', st(v1, 'c1@x.ca').j30.jours === 1);
 a('2026-12-23T15:00:00Z'); ping(c1, 'c1@x.ca', '2026-12-23T04:30:00Z');
-check('onglet oublie ouvert, sans interaction : journee non comptee', st(v1, 'c1@x.ca').mois.jours === 1);
+check('onglet oublie ouvert, sans interaction : journee non comptee', st(v1, 'c1@x.ca').j30.jours === 1);
 ping(c1, 'c1@x.ca');
-check('vraie interaction le 23 : 2 jours', st(v1, 'c1@x.ca').mois.jours === 2);
+check('vraie interaction le 23 : 2 jours', st(v1, 'c1@x.ca').j30.jours === 2);
 check('battement illisible : page jamais bloquee', post({ action: 'save', key: 'user_active_c1_x_ca', pin: c1, value: 'zzz' }).ok === true);
 
 check('soumission 3 machines', post({ action: 'logsoumission', token: c1, machines: 3 }).compte === true);
 post({ action: 'logsoumission', token: c1 }); post({ action: 'logsoumission', token: c1, machines: 'x' }); post({ action: 'logsoumission', token: c1, machines: 1e9 });
 let s = st(v1, 'c1@x.ca');
-check('nombre absent ou invalide = 1, borne a 999', s.mois.soum === 4 && s.mois.mach === 3 + 1 + 1 + 999);
+check('nombre absent ou invalide = 1, borne a 999', s.j30.soum === 4 && s.j30.mach === 3 + 1 + 1 + 999);
 check('sans session : refus', post({ action: 'logsoumission', machines: 1 }).error === 'authentication required');
 check('NIP seul : refus', post({ action: 'logsoumission', pin: 'PINSECRET', machines: 1 }).error === 'authentication required');
 check('compte interne : non compte', post({ action: 'logsoumission', token: tech, machines: 1 }).compte === false && !('usage_tech_e_ca' in store));
 ping(tech, 'tech@e.ca'); check('visite interne : non comptee', !('usage_tech_e_ca' in store));
 
 a('2027-01-05T15:00:00Z'); ping(c1, 'c1@x.ca'); post({ action: 'logsoumission', token: c1, machines: 2 }); s = st(v1, 'c1@x.ca');
-check('changement d annee : janvier seul = 1 jour, 1 soumission', s.mois.jours === 1 && s.mois.soum === 1 && s.mois.mach === 2);
-check('3 derniers mois = janvier + decembre', s.trois.jours === 3 && s.trois.soum === 5);
-a('2027-03-05T15:00:00Z'); check('en mars : decembre sorti des 3 mois', st(v1, 'c1@x.ca').trois.jours === 1);
-a('2027-01-31T15:00:00Z'); const c1b = tok('c1@x.ca'); ping(c1b, 'c1@x.ca'); check('31 du mois compte', st(v1, 'c1@x.ca').mois.jours === 2);
-for (let i = 0; i < 20; i++) { a(new Date(Date.UTC(2027, 1 + i, 10, 15)).toISOString()); ping(tok('c1@x.ca'), 'c1@x.ca'); }
+check('1er du mois passe : rien ne repart a zero (30 jours)', s.j30.jours === 3 && s.j30.soum === 5 && s.p30.soum === 0);
+a('2027-01-21T15:00:00Z'); check('30e jour : le 23 decembre compte encore', st(v1, 'c1@x.ca').j30.soum === 5);
+a('2027-01-22T15:00:00Z'); s = st(v1, 'c1@x.ca');
+check('31e jour : passe dans les 30 jours precedents', s.j30.soum === 1 && s.j30.mach === 2 && s.p30.soum === 4 && s.j90.soum === 5);
+a('2027-03-22T15:00:00Z'); check('90e jour compte', st(v1, 'c1@x.ca').j90.soum === 5);
+a('2027-03-24T15:00:00Z'); check('au-dela de 90 jours : sorti', st(v1, 'c1@x.ca').j90.soum === 1);
+a('2027-01-05T15:00:00Z'); store.usage_c3_x_ca = JSON.stringify({ '2026-12': [(1 << 21) | (1 << 27), 2, 7] }); s = st(v1, 'c3@x.ca');
+check('entree sans detail (deja en service) : total conserve', s.j30.soum === 2 && s.j30.mach === 7 && s.j30.jours === 2);
+a('2026-12-29T15:00:00Z'); const c3 = tok('c3@x.ca'); post({ action: 'logsoumission', token: c3, machines: 1 }); s = st(v1, 'c3@x.ca');
+check('entree sans detail completee sans rien perdre', s.j30.soum === 3 && s.j30.mach === 8 && JSON.stringify(JSON.parse(store.usage_c3_x_ca)['2026-12'][3]) === '{"28":[2,7],"29":[1,1]}');
+check('anciennes pages ouvertes : mois / trois encore rendus', s.mois.soum === 3 && s.trois.soum === 3);
+a('2027-01-31T15:00:00Z'); const c1b = tok('c1@x.ca'); ping(c1b, 'c1@x.ca'); check('31 du mois compte', st(v1, 'c1@x.ca').j30.jours === 2 && (JSON.parse(store.usage_c1_x_ca)['2027-01'][0] >>> 30) === 1);
+for (let i = 0; i < 20; i++) { a(new Date(Date.UTC(2027, 1 + i, 10, 15)).toISOString()); const t = tok('c1@x.ca'); ping(t, 'c1@x.ca'); post({ action: 'logsoumission', token: t, machines: 2 }); }
+check('detail par jour : 5 mois seulement', Object.values(JSON.parse(store.usage_c1_x_ca)).filter(e => e[3]).length === 5);
 check('13 mois gardes au plus, cle < 500 octets', Object.keys(JSON.parse(store.usage_c1_x_ca)).length === 13 && store.usage_c1_x_ca.length < 500);
 
 const V1 = tok('v1@e.ca'), V2 = tok('v2@e.ca'), A = tok('adm@e.ca'), C1 = tok('c1@x.ca');
@@ -89,6 +98,6 @@ check('getusage : sans session et avec NIP seul, refus', gu().error === 'authent
 const avant = store.usage_c1_x_ca; post({ action: 'save', key: 'usage_c1_x_ca', value: '{}', token: C1 }); post({ action: 'delete', key: 'usage_c1_x_ca', token: A });
 check('usage_ ni modifiable ni effacable par save / delete', store.usage_c1_x_ca === avant);
 check('quota : famille sans courriel', !JSON.stringify(post({ action: 'quota', token: A }).familles.map(f => f.famille)).includes('c1_x'));
-store.usage_c1_x_ca = 'abime'; check('cle abimee : zeros, liste intacte', st(V1, 'c1@x.ca').mois.jours === 0);
+store.usage_c1_x_ca = 'abime'; check('cle abimee : zeros, liste intacte', st(V1, 'c1@x.ca').j30.jours === 0);
 console.log('\n' + ok + ' OK, ' + ko + ' ECHEC');
 process.exit(ko ? 1 : 0);

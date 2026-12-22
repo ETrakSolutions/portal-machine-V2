@@ -867,13 +867,24 @@ function _clientGerable(u, moi) {
  * Par CLIENT (dealer, distributeur) et par mois : jours d'utilisation, soumissions generees,
  * machines soumissionnees. Rien sur les comptes internes ; aucun nom de client final, aucune
  * machine, aucun montant. Un vendeur ne recoit que les chiffres de SES clients (userListMine).
- * Cle usage_<courriel nettoye> = { "2026-12": [jours, soumissions, machines] }, ou « jours »
- * est un masque de bits (bit 0 = le 1er du mois) : ~25 octets par mois, 13 mois gardes, pour
- * menager le quota de 500 Ko. Cles reservees : ni lisibles ni modifiables par get / save. */
+ * Cle usage_<courriel nettoye> = { "2026-12": [jours, soumissions, machines, detail] }, ou
+ * « jours » est un masque de bits (bit 0 = le 1er du mois) et « detail » = { "22": [soumissions,
+ * machines] } par jour, garde 5 mois pour les periodes glissantes (30 et 90 derniers jours,
+ * Steve 2026-12-22 : un mois civil repartait de zero chaque 1er). 13 mois gardes : compact,
+ * pour menager le quota de 500 Ko. Cles reservees : ni lisibles ni modifiables par get / save. */
 var USAGE_PREFIX = 'usage_';
 var USAGE_MOIS = 13;
 function _isUsageKey(key) { return String(key || '').indexOf(USAGE_PREFIX) === 0; }
 function _courrielCle(u) { return _uname(u).replace(/[^a-z0-9]/g, '_'); }
+
+// Detail par jour d'un mois. Entree d'avant le detail (22 decembre 2026) : son total est
+// attribue a son dernier jour d'utilisation.
+function _detailUsage(e) {
+  if (e[3]) return e[3];
+  var d = {};
+  if (e[1]) { var j = 31; while (j > 1 && !(e[0] & (1 << (j - 1)))) j--; d[j] = [e[1], e[2]]; }
+  return d;
+}
 
 function _noterUsage(u, champ, n, jour) {
   var cle = USAGE_PREFIX + _courrielCle(u);
@@ -884,10 +895,16 @@ function _noterUsage(u, champ, n, jour) {
   if (jour) { var deja = lire()[mois]; if (deja && (deja[0] & bit)) return; }
   _avecVerrou(function () {
     var log = lire(), e = log[mois] || [0, 0, 0];
+    if (champ) {
+      var det = _detailUsage(e), j = parseInt(d.slice(8, 10), 10), x = det[j] || [0, 0];
+      det[j] = [x[0] + 1, x[1] + n]; e[3] = det;
+      e[1] += 1; e[2] += n;
+    }
     e[0] |= bit;
-    if (champ) { e[1] += 1; e[2] += n; }
     log[mois] = e;
-    Object.keys(log).sort().reverse().slice(USAGE_MOIS).forEach(function (k) { delete log[k]; });
+    var cles = Object.keys(log).sort().reverse();
+    cles.slice(USAGE_MOIS).forEach(function (k) { delete log[k]; });
+    cles.slice(5, USAGE_MOIS).forEach(function (k) { log[k] = log[k].slice(0, 3); });
     PROPS.setProperty(cle, JSON.stringify(log));
   });
 }
@@ -916,7 +933,7 @@ function logSoumission(body) {
   return { ok: true, compte: true };
 }
 
-// Chiffres d'un compte : ce mois-ci et les 3 derniers mois (celui-ci compris).
+// Chiffres d'un compte : 30 derniers jours, les 30 d'avant (tendance), 90 derniers jours.
 function _statsUsage(u, all) {
   var last = null, log = {};
   try {
@@ -924,19 +941,22 @@ function _statsUsage(u, all) {
     if (a) { var o = null; try { o = JSON.parse(a); } catch (e) {} last = (o && typeof o === 'object') ? (o.lastActivity || o.lastPing || null) : a; }
   } catch (e2) {}
   try { log = JSON.parse(all[USAGE_PREFIX + _courrielCle(u)] || '{}') || {}; } catch (e3) {}
-  var am = Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM').split('-');
-  var somme = function (nb) {
+  // Jours de calendrier a Toronto, aujourd'hui compris ; de = 0 -> aujourd'hui
+  var auj = Date.parse(Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM-dd') + 'T12:00:00Z');
+  var somme = function (de, a) {
     var r = { jours: 0, soum: 0, mach: 0 };
-    for (var i = 0; i < nb; i++) {
-      var m = Number(am[0]) * 12 + Number(am[1]) - 1 - i;
-      var e = log[Math.floor(m / 12) + '-' + ('0' + (m % 12 + 1)).slice(-2)];
+    for (var i = de; i < a; i++) {
+      var d = new Date(auj - i * 86400000).toISOString(), e = log[d.slice(0, 7)], j = parseInt(d.slice(8, 10), 10);
       if (!e) continue;
-      for (var b = e[0]; b; b &= b - 1) r.jours++;
-      r.soum += e[1]; r.mach += e[2];
+      if (e[0] & (1 << (j - 1))) r.jours++;
+      var x = _detailUsage(e)[j];
+      if (x) { r.soum += x[0]; r.mach += x[1]; }
     }
     return r;
   };
-  return { last: last, mois: somme(1), trois: somme(3) };
+  var j30 = somme(0, 30), j90 = somme(0, 90);
+  // mois / trois : memes valeurs, pour les pages restees ouvertes sur l'ancienne version
+  return { last: last, j30: j30, p30: somme(30, 60), j90: j90, mois: j30, trois: j90 };
 }
 
 // { action:'listmyusers', token } -> { users: [ tous les Dealers / Distributeurs, sans mot de passe ] }
