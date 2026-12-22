@@ -28,7 +28,7 @@ function c(n,e,vd,l,m,t,cree,off){return {name:n,email:e,role:'dealer',active:!o
 function q(n,r,l){return {name:n,email:n[0]+'@e.ca',role:r,active:true,createdAt:null,client:false,vendeur:'',stats:{last:j(l)}};}
 var U=[c('Ann Actif','a@x.ca','Vendeur Un',2,3,5),c('Bob Absent','b@x.ca','Vendeur Un',45,0,1),c('Cid Jamais','c@x.ca','Vendeur Un',null,0,0),c('Dan <i>Neuf','d@x.ca','Vendeur Deux',null,0,0,1),
 c('Eve Sans','e@x.ca','',31,0,2),c('Fred Ferme','f@x.ca','Vendeur Un',null,0,0,undefined,true),q('Technicien Un','technicien',null),q('Vente Active','vente_externe',0)];
-window.__copie=null;Object.defineProperty(navigator,'clipboard',{value:{writeText:function(t){window.__copie=t;return Promise.resolve();}}});
+window.__copie=null;Object.defineProperty(navigator,'clipboard',{value:{write:function(x){return Promise.all(['text/html','text/plain'].map(function(k){return x[0].getType(k).then(function(b){return b.text();});})).then(function(r){window.__copie=r;});}}});
 window.fetch=function(u,o){var b=o&&typeof o.body==='string'?o.body:'',r=null;u=String(u);
 if(b.indexOf('"getusage"')>=0)r=window.__refus?{error:'permission denied'}:{users:U};else if(b.indexOf('"whoami"')>=0)r={ok:true,user:MOI};
 else if(b.indexOf('"listusers"')>=0)r={users:[]};else if(u.indexOf('script.google.com')>=0)r={value:''};
@@ -66,7 +66,15 @@ try:
     n = js("return [...document.querySelectorAll('.ut-nouveau')].map(e=>e.closest('tr').innerText)")
     check('compte recent signale, et lui seul', len(n) == 1 and 'Neuf' in n[0] and 'compte créé le 20' in n[0], n)
     js("document.querySelector('.ut-groupe button').click()"); time.sleep(.2)
-    check('copie des noms du vendeur', js("return window.__copie") == 'Cid Jamais (c@x.ca) : Jamais venu\r\nBob Absent (b@x.ca) : Il y a 45 jours', js("return window.__copie"))
+    h, x = js("return window.__copie")
+    lu = js("var d=new DOMParser().parseFromString(arguments[0],'text/html');return [d.querySelector('p').textContent,[...d.querySelectorAll('tr')].map(t=>[...t.cells].map(c=>c.textContent).join('|')),[...d.querySelectorAll('th,td')].every(c=>c.style.border.indexOf('1px solid')===0)]", h)
+    check('copie : vrai tableau avec cases', lu == ["Vendeur Un — Clients qui ne s'en servent pas", ['Nom|Courriel|Dernière activité', 'Cid Jamais|c@x.ca|Jamais venu', 'Bob Absent|b@x.ca|Il y a 45 jours'], True], lu)
+    li = x.split('\r\n')
+    check('copie en texte : colonnes alignees', li[2].index('Courriel') == li[4].index('c@x.ca') == li[5].index('b@x.ca') and li[2].index('Dernière') == li[4].index('Jamais venu') == li[5].index('Il y a'), li)
+    js("document.querySelectorAll('.ut-groupe button')[2].click()"); time.sleep(.2); h2 = js("return window.__copie[0]")
+    check('copie : balise dans un nom neutralisee, compte recent dit', '<i>' not in h2 and 'compte créé le' in h2, h2)
+    if '--copie' in sys.argv:
+        open(sys.argv[sys.argv.index('--copie') + 1], 'w', encoding='utf-8').write('<meta charset=utf-8>' + h + '<br>' + h2)
     if '--capture' in sys.argv:
         js("document.getElementById('admin-usage-card').scrollIntoView()"); time.sleep(4); dv.save_screenshot(sys.argv[sys.argv.index('--capture') + 1])
     check('decembre 2026 : date de depart du compteur affichee', 'depuis le 22 décembre' in js("return document.getElementById('ut-resume').innerText") or time.strftime('%Y-%m') > '2026-12')

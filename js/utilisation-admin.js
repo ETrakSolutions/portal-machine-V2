@@ -68,7 +68,7 @@ function utRendre() {
         tete.className = 'ut-groupe';
         tete.innerHTML = '<h3>' + escHtml(g) + '</h3><span>' + escHtml(i18n.t('ut.sur', { n: us.length, total: totaux[g] })) + '</span>' +
             '<button type="button" class="mu-vue">' + escHtml(i18n.t('ut.copier')) + '</button>';
-        tete.querySelector('button').addEventListener('click', function() { utCopier(us); });
+        tete.querySelector('button').addEventListener('click', function() { utCopier(g + ' — ' + i18n.t('ut.vue_' + utVue), us); });
         liste.appendChild(tete);
         var bloc = document.createElement('div');
         bloc.className = 'admin-table-wrap';
@@ -86,12 +86,38 @@ function utRendre() {
     });
 }
 
-// Une ligne par personne, a coller dans un courriel au vendeur
-function utCopier(us) {
-    var texte = us.map(function(u) { return u.name + ' (' + u.email + ') : ' + muTexteActivite(muJours(u)); }).join('\r\n');
+// Copie un vrai tableau (Outlook, Word, Excel gardent les cases) et, pour les endroits qui
+// n'acceptent que du texte, les memes colonnes alignees avec des espaces.
+// Styles en ligne et bordures sur chaque case : Outlook ignore les feuilles de style.
+function utCopier(titre, us) {
+    var cols = [i18n.t('admin.th_name'), i18n.t('admin.th_email'), i18n.t('mu.th_last')];
+    var lignes = us.map(function(u) {
+        var n = utNouveau(u);
+        return [String(u.name || ''), String(u.email || ''), muTexteActivite(muJours(u)) + (n ? ' (' + n + ')' : '')];
+    });
+    var police = 'font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000000;';
+    var cellule = function(tag, v, fond) {
+        return '<' + tag + ' align="left" style="' + police + 'border:1px solid #8a8a8a;padding:4px 10px;text-align:left;white-space:nowrap;' +
+            'background:' + fond + ';font-weight:' + (tag === 'th' ? 'bold' : 'normal') + '">' + escHtml(v) + '</' + tag + '>';
+    };
+    var html = '<p style="' + police + 'margin:0 0 6px"><b>' + escHtml(titre) + '</b></p>' +
+        '<table cellspacing="0" cellpadding="0" style="border-collapse:collapse"><thead><tr>' +
+        cols.map(function(c) { return cellule('th', c, '#d9e6f5'); }).join('') + '</tr></thead><tbody>' +
+        lignes.map(function(l, i) {
+            return '<tr>' + l.map(function(v) { return cellule('td', v, i % 2 ? '#f3f3f3' : '#ffffff'); }).join('') + '</tr>';
+        }).join('') + '</tbody></table>';
+    var large = cols.map(function(c, k) { return Math.max.apply(null, [c.length].concat(lignes.map(function(l) { return l[k].length; }))); });
+    var rang = function(l) { return l.map(function(v, k) { return k < 2 ? v.padEnd(large[k]) : v; }).join('   '); };
+    var texte = [titre, '', rang(cols), large.map(function(n) { return '-'.repeat(n); }).join('   ')].concat(lignes.map(rang)).join('\r\n');
+
+    var fini = function() { showToast(i18n.t('ut.copie', { n: us.length })); };
     var echec = function() { alert(i18n.t('ut.copie_echec')); };
     if (!navigator.clipboard) return echec();
-    navigator.clipboard.writeText(texte).then(function() { showToast(i18n.t('ut.copie', { n: us.length })); }, echec);
+    if (!window.ClipboardItem || !navigator.clipboard.write) { navigator.clipboard.writeText(texte).then(fini, echec); return; }
+    navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([texte], { type: 'text/plain' })
+    })]).then(fini, echec);
 }
 
 document.addEventListener('DOMContentLoaded', function() {
