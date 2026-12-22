@@ -70,6 +70,8 @@ et le tester par un appel direct.
 | `getreinst` | **quatre personnes nommées** : `REINST_DEFAUT` (jcaron, dluna, k.berube, steve@gryb.ca), remplaçable par la Script Property `REINST_USERS` ; jamais dealer/distributeur ; pas le PIN | `{ prix:{CODE:montant}, vigueur, updated }` de la tuile Réinstallation (clé sensible `reinst_prix`) — **pas** dans `getprices`, que les dealers reçoivent | Jacquot 2026-10-29 |
 | `setreinst` | admin / PIN — `scripts/publier_reinst.py` (`prix-reinstallation.json`, SharePoint _Portail e-Trak ; recalcule chaque `PIECES_*` depuis son détail, refuse un écart d'un cent ; catalogue `prix-pieces.json` + descriptions et statut lus dans Epicor, pièces inactives exclues, envoyé en `catalogueGz`) | — | idem |
 | `adduser` / `listmyusers` / `updatemyuser` | `addUsers` (vente externe) — Dealer/Distributeur seulement | — | Steve 2026-09-24 |
+| `logsoumission` ; champ `stats` de `listmyusers` | signal : client (dealer, distributeur) avec session, pas le PIN ; lecture : un vendeur pour SES clients (`mine`), un admin pour tous | derniere activite, jours d'utilisation, soumissions generees, machines (mois courant et 3 mois). Cles `usage_<courriel>` reservees, 13 mois, ~25 octets par mois ; jours comptes par le battement `user_active_*` s'il y a eu interaction. Banc `banc_usage.js` (36) | Steve et Jacquot 2026-12-22 |
+| `getusage` | admin, avec session (pas le PIN) | tous les comptes : nom, courriel, role, vendeur, derniere activite ; chiffres pour les clients seulement ; super_admin caches aux autres admins | Steve 2026-12-22 |
 
 **Comptes protégés (`_guardUsersSave`)** : le portail renvoie la liste COMPLÈTE des comptes
 à chaque sauvegarde. Le serveur réimpose les comptes protégés :

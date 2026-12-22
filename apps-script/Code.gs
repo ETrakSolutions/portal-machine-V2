@@ -96,6 +96,8 @@ function doPost(e) {
     if (action === 'adduser')        return jsonOut(userAdd(body));
     if (action === 'listmyusers')    return jsonOut(userListMine(body));
     if (action === 'updatemyuser')   return jsonOut(userUpdateMine(body));
+    if (action === 'logsoumission')  return jsonOut(logSoumission(body));
+    if (action === 'getusage')       return jsonOut(getUsage(body));
     if (action === 'getprivate')     return jsonOut(getPrivate(body));
     if (action === 'listkeys')       return jsonOut(listKeys(body));
     if (action === 'quota')          return jsonOut(getQuota(body));
@@ -134,6 +136,8 @@ function doPost(e) {
       if (g.error) return jsonOut({ error: g.error });
       return jsonOut({ ok: _writeUsers(g.users), restored: g.restored });
     }
+    // Le battement de presence des pages sert aussi a compter les jours d'utilisation.
+    if (action === 'save' && String(body.key).indexOf('user_active_') === 0) _noterVisite(auth.user, body.value);
     if (action === 'save')               return jsonOut({ ok: kvSave(body.key, body.value) });
     if (action === 'delete')             return jsonOut({ ok: kvDelete(body.key) });
     if (action === 'list')               return jsonOut({ keys: _publicList(body.prefix || '') });
@@ -246,7 +250,7 @@ var QUOTA_PROPRIETES = 500 * 1024;
 // par « _ ») ou une machine — regroupes sous le prefixe (mesure v40 : les courriels
 // sortaient dans les noms de famille).
 var QUOTA_PREFIXES = ['session_', 'user_active_', 'inactivity_notice_', 'product_codes_',
-                      'notes_', 'deleted_', 'changelog_', 'user_'];
+                      'notes_', 'deleted_', 'changelog_', 'user_', 'usage_'];
 function _familleCle(k) {
   for (var i = 0; i < QUOTA_PREFIXES.length; i++) {
     if (k.indexOf(QUOTA_PREFIXES[i]) === 0) return QUOTA_PREFIXES[i] + '*';
@@ -859,17 +863,117 @@ function _clientGerable(u, moi) {
          String(u.vendeurEmail || '').toLowerCase() === moi;
 }
 
+/* ---- Statistiques d'utilisation (demande de Steve, accord de Jacquot, 2026-12-22) ----
+ * Par CLIENT (dealer, distributeur) et par mois : jours d'utilisation, soumissions generees,
+ * machines soumissionnees. Rien sur les comptes internes ; aucun nom de client final, aucune
+ * machine, aucun montant. Un vendeur ne recoit que les chiffres de SES clients (userListMine).
+ * Cle usage_<courriel nettoye> = { "2026-12": [jours, soumissions, machines] }, ou « jours »
+ * est un masque de bits (bit 0 = le 1er du mois) : ~25 octets par mois, 13 mois gardes, pour
+ * menager le quota de 500 Ko. Cles reservees : ni lisibles ni modifiables par get / save. */
+var USAGE_PREFIX = 'usage_';
+var USAGE_MOIS = 13;
+function _isUsageKey(key) { return String(key || '').indexOf(USAGE_PREFIX) === 0; }
+function _courrielCle(u) { return _uname(u).replace(/[^a-z0-9]/g, '_'); }
+
+function _noterUsage(u, champ, n, jour) {
+  var cle = USAGE_PREFIX + _courrielCle(u);
+  var d = Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM-dd'), mois = d.slice(0, 7);
+  var bit = 1 << (parseInt(d.slice(8, 10), 10) - 1);
+  var lire = function () { try { return JSON.parse(PROPS.getProperty(cle) || '{}') || {}; } catch (e) { return {}; } };
+  // Journee deja comptee : rien a ecrire (un battement arrive toutes les 10 minutes)
+  if (jour) { var deja = lire()[mois]; if (deja && (deja[0] & bit)) return; }
+  _avecVerrou(function () {
+    var log = lire(), e = log[mois] || [0, 0, 0];
+    e[0] |= bit;
+    if (champ) { e[1] += 1; e[2] += n; }
+    log[mois] = e;
+    Object.keys(log).sort().reverse().slice(USAGE_MOIS).forEach(function (k) { delete log[k]; });
+    PROPS.setProperty(cle, JSON.stringify(log));
+  });
+}
+
+// Un onglet laisse ouvert bat toute la nuit : la journee ne compte que s'il y a eu une
+// vraie interaction depuis le battement precedent (10 min, plus 5 min de marge).
+function _noterVisite(u, valeur) {
+  try {
+    if (!u || DELEGATED_ROLES.indexOf(u.role) < 0) return;
+    var t = new Date(JSON.parse(valeur).lastActivity).getTime();
+    if (isNaN(t) || Math.abs(Date.now() - t) > 15 * 60 * 1000) return;
+    _noterUsage(u, false, 0, true);
+  } catch (e) { Logger.log('_noterVisite : ' + e); }   // jamais bloquant pour la page
+}
+
+// { action:'logsoumission', token, machines } -> { ok }
+// La page le signale quand une demande est preparee. Le courriel part de la boite du client :
+// le portail ne sait pas s'il a ete envoye, d'ou « soumissions GENEREES ».
+function logSoumission(body) {
+  var sess = _getSession(body.token);
+  var u = sess ? _findUser(sess.u) : null;
+  if (!u || u.active === false) return { error: 'authentication required' };
+  if (DELEGATED_ROLES.indexOf(u.role) < 0) return { ok: true, compte: false };
+  var n = Math.floor(Number(body.machines));
+  _noterUsage(u, true, n >= 1 ? Math.min(n, 999) : 1, false);
+  return { ok: true, compte: true };
+}
+
+// Chiffres d'un compte : ce mois-ci et les 3 derniers mois (celui-ci compris).
+function _statsUsage(u, all) {
+  var last = null, log = {};
+  try {
+    var a = all['user_active_' + _courrielCle(u)];
+    if (a) { var o = null; try { o = JSON.parse(a); } catch (e) {} last = (o && typeof o === 'object') ? (o.lastActivity || o.lastPing || null) : a; }
+  } catch (e2) {}
+  try { log = JSON.parse(all[USAGE_PREFIX + _courrielCle(u)] || '{}') || {}; } catch (e3) {}
+  var am = Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM').split('-');
+  var somme = function (nb) {
+    var r = { jours: 0, soum: 0, mach: 0 };
+    for (var i = 0; i < nb; i++) {
+      var m = Number(am[0]) * 12 + Number(am[1]) - 1 - i;
+      var e = log[Math.floor(m / 12) + '-' + ('0' + (m % 12 + 1)).slice(-2)];
+      if (!e) continue;
+      for (var b = e[0]; b; b &= b - 1) r.jours++;
+      r.soum += e[1]; r.mach += e[2];
+    }
+    return r;
+  };
+  return { last: last, mois: somme(1), trois: somme(3) };
+}
+
 // { action:'listmyusers', token } -> { users: [ tous les Dealers / Distributeurs, sans mot de passe ] }
 // Decision Steve, 2026-09-24 : liste complete des clients en consultation ; « mine » = gerable
 // par l'appelant (_clientGerable), seuls ceux-la sont modifiables (verifie dans userUpdateMine).
 function userListMine(body) {
   var me = _delegCaller(body);
   if (!me) return { error: 'permission denied' };
-  var moi = _uname(me);
+  var moi = _uname(me), admin = _isAdminRole(me.role), all = PROPS.getProperties();
   return { users: _users().filter(function (u) { return DELEGATED_ROLES.indexOf(u.role) >= 0; }).map(function (u) {
     var p = _publicUser(u);
     p.mine = _clientGerable(u, moi);
+    // Statistiques : ses clients seulement (decision Steve, 2026-12-22) ; un admin voit tout.
+    if (p.mine || admin) p.stats = _statsUsage(u, all);
     return p;
+  }) };
+}
+
+// { action:'getusage', token } -> { users: [{ name, email, role, active, createdAt, client,
+//   vendeur, stats }] } — ADMIN seulement (page Administration, demande de Steve 2026-12-22).
+// Tous les comptes ; pour l'equipe, la derniere activite seulement (deja visible dans la
+// liste des comptes), ses jours et soumissions ne sont pas comptes.
+function getUsage(body) {
+  var sess = _getSession(body.token);
+  var me = sess ? _findUser(sess.u) : null;
+  if (!me || me.active === false) return { error: 'authentication required' };
+  if (!_isAdminRole(me.role)) return { error: 'permission denied' };
+  var all = PROPS.getProperties(), noms = {};
+  try { (JSON.parse(all['vendeurs_list'] || '[]') || []).forEach(function (v) { noms[String(v.email || '').toLowerCase()] = v.name; }); } catch (e) {}
+  return { users: _users().filter(function (u) {
+    return u.role !== 'super_admin' || me.role === 'super_admin';   // meme regle que la liste des comptes
+  }).map(function (u) {
+    var client = DELEGATED_ROLES.indexOf(u.role) >= 0, s = _statsUsage(u, all);
+    var v = String(u.vendeurEmail || '').toLowerCase();
+    return { name: u.name || '', email: u.email || u.username || '', role: u.role, active: u.active !== false,
+             createdAt: u.createdAt || null, client: client, vendeur: client ? (noms[v] || v) : '',
+             stats: client ? s : { last: s.last } };
   }) };
 }
 
@@ -1532,7 +1636,7 @@ var SAV_ROLES = CEDULE_ROLES;      // l'installateur (externe) n'y est jamais, m
 
 function _isSavKey(key) { return String(key || '').indexOf(SAV_PREFIX) === 0; }
 // Cles jamais lisibles, modifiables ni listees par les actions generiques get/save/delete.
-function _isReservedKey(key) { return _isPriceKey(key) || _isSavKey(key) || _isUsersGzKey(key) || _isReinstPcKey(key); }
+function _isReservedKey(key) { return _isPriceKey(key) || _isSavKey(key) || _isUsersGzKey(key) || _isReinstPcKey(key) || _isUsageKey(key); }
 
 // ⚠️ QUOTA : les proprietes du script partagent 500 Ko pour TOUT le portail (comptes,
 // prix, inventaire...). Mesure du 2026-09-29 : il restait ~80 Ko ; la liste brute en
