@@ -714,6 +714,10 @@
 .mu-resume em { display: block; font-style: normal; font-size: 0.72rem; color: #9cc7ff; margin-top: 3px; }
 .mu-vues { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .mu-vue { background: transparent; border: 1px solid var(--border); color: #ccc; border-radius: 999px; padding: 6px 13px; font: inherit; font-size: 0.78rem; cursor: pointer; }
+.mu-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.mu-barre .mu-plier { color: #fff; font-weight: 700; }
+.mu-barre .mu-periode { margin-left: auto; }
+.mu-resume p { grid-column: 1 / -1; margin: 0; }
 .mu-vue:hover { border-color: var(--text-secondary); }
 .mu-vue.on { background: #0062CC; border-color: #0062CC; color: #fff; font-weight: 700; }
 .admin-input.mu-periode { width: auto; flex: 0 0 auto; }

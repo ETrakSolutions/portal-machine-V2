@@ -60,6 +60,28 @@ function muNomVendeur(email) {
     return e;
 }
 
+// Listes de noms repliables (Steve, 2026-12-23) : les statistiques restent toujours visibles,
+// le reste est FERME a chaque arrivee dans la section. Sert aussi a js/utilisation-admin.js.
+function muPlier(id, ouvert) {
+    var d = document.getElementById(id), b = document.querySelector('[data-plier="' + id + '"]');
+    if (!d || !b) return;
+    var cle = ouvert ? 'mu.liste_fermer' : 'mu.liste_ouvrir';
+    d.hidden = !ouvert;
+    b.setAttribute('aria-expanded', String(ouvert));
+    b.setAttribute('data-i18n', cle);   // suit le changement de langue
+    b.textContent = i18n.t(cle);
+}
+document.addEventListener('click', function(e) {
+    var b = e.target.closest && e.target.closest('[data-plier]');
+    if (b) muPlier(b.dataset.plier, b.getAttribute('aria-expanded') !== 'true');
+});
+// Un refus du serveur doit se voir meme quand la liste est fermee
+function muMontrerErreur(code) {
+    document.getElementById('mu-resume').innerHTML = '<p class="mu-orange">' + escHtml(muErreur(code)) + '</p>';
+    document.getElementById('mu-vues').innerHTML = '';
+    document.getElementById('mu-tbody').innerHTML = '';
+}
+
 function showMesUsagersSection() {
     document.getElementById('hub-nav').style.display = 'none';
     document.getElementById('admin-content').style.display = 'none';
@@ -72,7 +94,7 @@ function showMesUsagersSection() {
     }
     var err = document.getElementById('mu-add-error'); if (err) err.style.display = 'none';
     var filtre = document.getElementById('mu-filter'); if (filtre) filtre.value = '';
-    muVue = 'tous';
+    muVue = 'tous'; muPlier('mu-detail', false);
     fetch(API_URL + '?action=get&key=vendeurs_list')
         .then(function(r) { return r.json(); })
         .then(function(d) { try { muVendeurs = JSON.parse(d.value || '[]'); } catch (e) { muVendeurs = []; } })
@@ -89,11 +111,11 @@ function muCharger() {
     tbody.innerHTML = '<tr><td colspan="6" style="padding:1rem;color:#8aa;text-align:center">…</td></tr>';
     muPost({ action: 'listmyusers' })
         .then(function(d) {
-            if (!Array.isArray(d.users)) { tbody.innerHTML = '<tr><td colspan="6" style="padding:1rem;color:#E07B00;text-align:center">' + escHtml(muErreur(d.error)) + '</td></tr>'; return; }
+            if (!Array.isArray(d.users)) { muMontrerErreur(d.error); return; }
             muUsers = d.users.sort(function(a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'fr', { sensitivity: 'base' }); });
             muRendre();
         })
-        .catch(function() { tbody.innerHTML = '<tr><td colspan="6" style="padding:1rem;color:#E07B00;text-align:center">' + escHtml(i18n.t('mu.err_generic')) + '</td></tr>'; });
+        .catch(function() { muMontrerErreur(''); });
 }
 
 // Filtre texte (nom, courriel, role, vendeur, statut) — jamais memorise, vide a chaque ouverture

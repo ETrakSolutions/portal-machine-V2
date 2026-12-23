@@ -9,6 +9,7 @@ var UT_VUES = ['cnon', 'coui', 'enon', 'eoui'];
 
 function chargerUtilisation() {
     utUsers = null; utErreur = false; utVue = 'cnon';
+    muPlier('ut-detail', false);
     utRendre();
     muPost({ action: 'getusage' }).then(function(d) {
         if (!d || !Array.isArray(d.users)) throw new Error('getusage');
@@ -34,8 +35,9 @@ function utRendre() {
     if (!liste) return;
     var resume = document.getElementById('ut-resume'), vues = document.getElementById('ut-vues');
     if (!utUsers) {
-        resume.innerHTML = vues.innerHTML = '';
-        liste.innerHTML = '<p class="' + (utErreur ? 'mu-orange' : 'mu-gris') + '">' + escHtml(i18n.t(utErreur ? 'ut.erreur' : 'ut.charge')) + '</p>';
+        // Dans la partie toujours visible : la liste peut etre fermee
+        liste.innerHTML = vues.innerHTML = '';
+        resume.innerHTML = '<p class="' + (utErreur ? 'mu-orange' : 'mu-gris') + '">' + escHtml(i18n.t(utErreur ? 'ut.erreur' : 'ut.charge')) + '</p>';
         return;
     }
     var clients = utUsers.filter(function(u) { return u.client; });

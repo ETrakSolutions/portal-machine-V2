@@ -59,6 +59,14 @@ try:
     js("localStorage.setItem('portal_user',arguments[0]);localStorage.setItem('portal_lang','fr')", json.dumps(MOI))
     dv.refresh(); time.sleep(2)
     js("document.getElementById('hub-tile-mesusagers').click()"); time.sleep(1.5)
+    vis = lambda s: js("var e=document.querySelector(arguments[0]);return !!e && e.offsetParent!==null", s)
+    clic = lambda: js("document.querySelector('[data-plier=mu-detail]').click()")
+    lib = lambda: js("return document.querySelector('[data-plier=mu-detail]').textContent")
+    check('a l arrivee : stats et periode visibles, reste ferme', vis('#mu-resume b') and vis('#mu-periode') and not vis('#mu-vues') and not vis('#mu-filter') and not vis('#mu-tbody') and lib() == '▸ Voir la liste des noms', lib())
+    if '--ferme' in sys.argv:
+        js("document.getElementById('mu-resume').scrollIntoView({block:'center'})"); time.sleep(.5); dv.save_screenshot(sys.argv[sys.argv.index('--ferme') + 1])
+    clic(); check('ouverture', vis('#mu-vues') and vis('#mu-filter') and vis('#mu-tbody') and lib() == '▾ Fermer la liste', lib())
+    js("muCharger()"); time.sleep(.6); check('reste ouverte apres une mise a jour', vis('#mu-tbody'))
     check('tuiles du mois', kpi() == ['3 / 5', '1', '8', '13'], kpi())
     check('boutons et comptes', js("return [...document.querySelectorAll('#mu-vues button')].map(e=>e.textContent)") == ['Tous mes clients (5)', 'Actifs (30 jours) (3)', 'Inactifs depuis 30 jours (1)', 'Jamais venus (1)', 'Clients des autres vendeurs (1)'])
     check('vue par defaut : ses clients seulement', len(noms()) == 5 and 'Louis Roy' not in noms(), noms())
@@ -84,6 +92,8 @@ try:
     t = js("return document.getElementById('mes-usagers-content').innerText")
     check('anglais : boutons, tableau, note, periode', all(x in t for x in ('All my customers (5)', 'Yesterday', 'Never visited', 'quotes generated', 'Last 90 days', 'counted since December 22')) and not any(x in t for x in ('Jamais', 'Tous mes', 'générées')), t[-900:])
     dv.set_window_size(500, 1200); time.sleep(.4)
+    js("showMesUsagersSection()"); time.sleep(.8); check('retour dans la section : fermee, bouton en anglais', not vis('#mu-tbody') and lib() == '▸ Show the list of names', lib())
+    js("muMontrerErreur('permission denied')"); check('refus visible meme ferme', vis('#mu-resume p'))
     check('telephone : la page ne deborde pas', js("return document.documentElement.scrollWidth - window.innerWidth") <= 1, js("return document.documentElement.scrollWidth - window.innerWidth"))
     err = [e['message'][:200] for e in dv.get_log('browser') if e['level'] == 'SEVERE']
     check('aucune erreur de console', not err, err)

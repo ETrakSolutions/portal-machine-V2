@@ -59,6 +59,14 @@ try:
     dv.refresh(); time.sleep(2); js("showAdminSection()"); time.sleep(1)
     k = js("return [...document.querySelectorAll('#ut-resume b')].map(e=>e.textContent)")
     check('tuiles, compte desactive exclu', k == ['1 / 5', '2', '2', '3'], k)
+    vis = lambda s: js("var e=document.querySelector(arguments[0]);return !!e && e.offsetParent!==null", s)
+    clic = lambda: js("document.querySelector('[data-plier=ut-detail]').click()")
+    lib = lambda: js("return document.querySelector('[data-plier=ut-detail]').textContent")
+    check('a l arrivee : stats visibles, tout le reste ferme', vis('#ut-resume b') and not vis('#ut-vues') and not vis('#ut-liste') and lib() == '▸ Voir la liste des noms', lib())
+    if '--ferme' in sys.argv:
+        js("document.getElementById('admin-usage-card').scrollIntoView()"); time.sleep(1); dv.save_screenshot(sys.argv[sys.argv.index('--ferme') + 1])
+    clic(); check('ouverture', vis('#ut-vues') and vis('#ut-liste tbody') and lib() == '▾ Fermer la liste', lib())
+    clic(); check('refermeture', not vis('#ut-liste') and vis('#ut-resume b')); clic()
     b = js("return [...document.querySelectorAll('#ut-vues button')].map(e=>e.textContent)")
     check('4 vues et comptes', b == ["Clients qui ne s'en servent pas (4)", "Clients qui s'en servent (1)", "Équipe qui ne s'en sert pas (1)", "Équipe qui s'en sert (1)"], b)
     check('groupes par vendeur, le plus a relancer d abord', groupes() == ['Vendeur Un|2 sur 3', 'Sans vendeur associé|1 sur 1', 'Vendeur Deux|1 sur 1'], groupes())
@@ -90,7 +98,7 @@ try:
     dv.set_window_size(500, 1200); time.sleep(.4); d = js("var r=document.getElementById('admin-usage-card').getBoundingClientRect();return Math.round(r.right-window.innerWidth)")
     check('telephone : la carte ne deborde pas', d <= 0, d)
     js("window.__refus=true; chargerUtilisation()"); time.sleep(.4)
-    check('refus du serveur : dit clairement', 'could not be loaded' in js("return document.getElementById('ut-liste').innerText"))
+    check('refus du serveur : dit clairement', 'could not be loaded' in js("return document.getElementById('ut-resume').innerText") and not vis('#ut-liste'))
     err = [e['message'][:200] for e in dv.get_log('browser') if e['level'] == 'SEVERE']
     check('aucune erreur de console', not err, err)
 finally:
