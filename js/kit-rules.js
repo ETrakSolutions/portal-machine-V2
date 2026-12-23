@@ -188,6 +188,12 @@
     return state;
   }
 
+  // Le drain 0009 d'une excavatrice va TOUJOURS avec le limiteur, jamais avec un autre
+  // produit (camera, IDC, creusage...) — Steve, 2026-12-23. Seules precisions permises :
+  // Hauteur seulement / Rotation seulement. Vide ou autre valeur = 'limiteur'.
+  var DRAIN_OPTIONS = ['limiteur', 'lim_hauteur', 'lim_rotation'];
+  function drainOption(opt) { return DRAIN_OPTIONS.indexOf(opt) >= 0 ? opt : 'limiteur'; }
+
   // Applique les overrides + _removed sur les defauts -> etat final { code: etat }
   function applyOverride(defaults, bom, isExc) {
     var st = {}; for (var k in defaults) st[k] = defaults[k];
@@ -265,6 +271,7 @@
     excDefaults: excDefaults, pompeDefaults: pompeDefaults, nacelleDefaults: nacelleDefaults, nacelleHauteur: nacelleHauteur,
     harnais: harnais, harnaisPN: harnaisPN, harnaisDefaultH: harnaisDefaultH,
     harnaisOverride: harnaisOverride,
+    DRAIN_OPTIONS: DRAIN_OPTIONS, drainOption: drainOption,
     isOptionCode: isOptionCode, coerceExcState: coerceExcState, applyOverride: applyOverride
   };
 })();

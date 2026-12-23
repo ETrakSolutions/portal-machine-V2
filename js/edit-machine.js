@@ -414,9 +414,16 @@ function courrielMachineAjoutee(p, typeCle) {
   }
   function optSame(a, b){ return JSON.stringify(optClean(a)) === JSON.stringify(optClean(b)); }
   // Menu OPTION d'une ligne du catalogue (data-optcode : ne pas confondre avec select[data-code])
+  // Drain d'une excavatrice : seulement les choix du limiteur (regle dans kit-rules.js).
+  function stdOptEffective(code, opt){
+    return (TYPE === 'Excavatrice' && code === '0009') ? window.KitRules.drainOption(opt) : (opt || '');
+  }
   function stdOptSelectHtml(code, selected){
+    selected = stdOptEffective(code, selected);
     return '<select data-optcode="' + code + '" style="padding:0.25rem 0.45rem;font-size:0.82rem">' +
-      optionsForType(TYPE).map(function(o){
+      optionsForType(TYPE).filter(function(o){
+        return !(TYPE === 'Excavatrice' && code === '0009') || window.KitRules.DRAIN_OPTIONS.indexOf(o.key) >= 0;
+      }).map(function(o){
         return '<option value="' + o.key + '"' + ((o.key === (selected||'')) ? ' selected' : '') + '>' + o.label + '</option>';
       }).join('') + '</select>';
   }
@@ -1108,7 +1115,7 @@ function courrielMachineAjoutee(p, typeCle) {
         } else {
           bomRows += '<tr class="' + (changed?'row-changed':'') + '">' +
             '<td class="pn">' + (pn || '—') + '</td>' +
-            '<td>' + desc + (canEdit ? '<div>' + stdOptControls(code, optCur) + '</div>' : customBadges({opt: optCur})) + '</td>' +
+            '<td>' + desc + (canEdit ? '<div>' + stdOptControls(code, optCur) + '</div>' : customBadges({opt: stdOptEffective(code, optCur)})) + '</td>' +
             '<td>' + stStatusSel + '</td>' +
             stScopeCell +
             (canEdit ? '<td style="text-align:center;white-space:nowrap"><button class="row-edit" data-code="' + code + '" data-kind="std" title="' + i18n.t('edit.t_edit_pn') + '">✏️</button> <button class="row-del" data-code="' + code + '" data-kind="std" title="' + i18n.t('edit.t_remove_line') + '">🗑</button></td>' : '<td></td>') +

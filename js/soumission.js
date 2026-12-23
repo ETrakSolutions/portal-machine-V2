@@ -1670,6 +1670,7 @@ function getKitSummary(type, fab, modele, specs) {
         var st = excState[bCode] || 'na';
         if (st === 'na') return;
         var optE = catalogueOpt(bCode);
+        if (bCode === '0009') optE = window.KitRules.drainOption(optE);   // drain = limiteur, toujours
         if (optE && !optionIsSelected(optE)) return;
         // BD maitre : PN + description longue depuis _bom_labels; fallback sur les constantes locales.
         var info = bomDescInfo(type, bCode);
