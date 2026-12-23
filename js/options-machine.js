@@ -61,13 +61,14 @@
     (custom || []).forEach(function (c) {
       if (!c || c.status === 'na') return;
       var o = c.opt || '';
-      var fam = o === 'limiteur' || o === 'lim_hauteur' || o === 'lim_rotation' ? 'limiteur'
+      var fam = o === 'limiteur' || o === 'lim_hauteur' || o === 'lim_rotation' || o === 'drain' ? 'limiteur'
               : (o || (BALANCE_TYPES[type] ? 'balance' : ''));
       if (fam !== famille) return;
       var lab = tBom((typeof i18n !== 'undefined' && i18n.getLang && i18n.getLang() === 'en' && c.desc_en) ? c.desc_en : (c.desc || c.code));
       if (c.qty && Number(c.qty) > 1) lab += ' (×' + c.qty + ')';
       if (o === 'lim_hauteur') lab += ' — ' + t('optm.si_hauteur', 'avec la Hauteur');
       if (o === 'lim_rotation') lab += ' — ' + t('optm.si_rotation', 'avec la Rotation');
+      if (o === 'drain') lab += ' — ' + t('optm.si_drain', 'avec le drain 1500-0009');
       out.push({ label: lab, code: c.pn || c.code, st: c.status === 'r' ? 'r' : 'j', verif: c.status === 'v' });
     });
     return out;

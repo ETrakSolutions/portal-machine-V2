@@ -181,19 +181,20 @@ function courrielMachineAjoutee(p, typeCle) {
   // Rattachement d'une ligne custom a une OPTION (stocke dans c.opt). L'item ne
   // s'affichera en soumission que si cette option est cochee ('' = toujours).
   // La liste depend du type (options reellement disponibles pour la machine).
-  function optionsForType(type){
+  // avecDrain : lignes ajoutees seulement (le drain ne peut pas dependre de lui-meme).
+  function optionsForType(type, avecDrain){
     var o = [{key:'', label:i18n.t('edit.opt_toujours')}, {key:'limiteur', label:i18n.t('edit.opt_limiteur')}, {key:'lim_hauteur', label:i18n.t('edit.opt_lim_hauteur')}, {key:'lim_rotation', label:i18n.t('edit.opt_lim_rotation')}, {key:'camera', label:i18n.t('edit.opt_camera')}];
     if (type === 'Telehandler' || type === 'Loader' || type === 'Retrocaveuse') o.push({key:'balance', label:i18n.t('edit.opt_balance')});
-    if (type === 'Excavatrice'){ o.push({key:'idc', label:i18n.t('edit.opt_idc')}); o.push({key:'creusage', label:i18n.t('edit.opt_creusage')}); }
+    if (type === 'Excavatrice'){ o.push({key:'idc', label:i18n.t('edit.opt_idc')}); o.push({key:'creusage', label:i18n.t('edit.opt_creusage')}); if (avecDrain) o.push({key:'drain', label:i18n.t('edit.opt_drain')}); }
     return o;
   }
   function optLabel(key){
-    var f = optionsForType(TYPE).filter(function(o){ return o.key === (key||''); });
+    var f = optionsForType(TYPE, true).filter(function(o){ return o.key === (key||''); });
     return f.length ? f[0].label : key;
   }
   function optSelectHtml(id, selected){
     return '<select id="' + id + '" style="padding:0.25rem 0.45rem;font-size:0.82rem">' +
-      optionsForType(TYPE).map(function(o){
+      optionsForType(TYPE, true).map(function(o){
         return '<option value="' + o.key + '"' + ((o.key === (selected||'')) ? ' selected' : '') + '>' + o.label + '</option>';
       }).join('') + '</select>';
   }

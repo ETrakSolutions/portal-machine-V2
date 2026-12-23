@@ -1469,7 +1469,7 @@ function loadNotesForModel(fab, modele, annee) {
 }
 
 // Rattachement des lignes custom (_custom) a une OPTION. Chaque ligne peut porter
-// un champ c.opt = 'limiteur' | 'lim_hauteur' | 'lim_rotation' | 'camera' | 'balance' | 'creusage' | 'idc' (ou vide).
+// un champ c.opt = 'limiteur' | 'lim_hauteur' | 'lim_rotation' | 'camera' | 'balance' | 'creusage' | 'idc' | 'drain' (ou vide).
 // Elle ne s'affiche en soumission que si son option est selectionnee (ou toujours
 // si opt vide). Ainsi une meme machine peut avoir un fitting pour le limiteur, un
 // autre pour la balance, un autre pour la camera, chacun visible avec SON option.
@@ -1486,6 +1486,11 @@ function _boxSelected(el) {
     return !!el.querySelector('input:checked');
 }
 function optionIsSelected(optKey) {
+    // « Avec le drain » (Steve, 2026-12-23) : la piece suit la ligne 1500-0009 du kit.
+    // getKitSummary traite ses lignes 'drain' lui-meme (pas de recursion ici).
+    if (optKey === 'drain') {
+        return getKitAllItems().some(function (it) { return it.estDrain; });
+    }
     // Sous-portee du limiteur : la piece ne s'affiche que si la HAUTEUR (resp. la
     // ROTATION) fait partie de la selection du limiteur. Permet d'attacher une gear
     // a "Rotation seulement" (elle ne sort pas si le client prend juste la Hauteur).
@@ -1674,7 +1679,8 @@ function getKitSummary(type, fab, modele, specs) {
             code: fullCode,
             name: nm,
             status: st === 'v' ? 'À vérifier' : (st === 'r' ? 'Obligatoire' : 'Optionnel'),
-            optExplicit: !!optE
+            optExplicit: !!optE,
+            estDrain: bCode === '0009'
         });
     });
 
@@ -1693,6 +1699,21 @@ function getKitSummary(type, fab, modele, specs) {
     if (currentBomOverrides && Array.isArray(currentBomOverrides._custom)){
         currentBomOverrides._custom.forEach(function(c){
             if (c.status === 'na') return;
+            // Piece liee au drain (ex. support Z01A-0307) : elle sort JUSTE SOUS la ligne
+            // 1500-0009, aux memes conditions qu'elle (option du drain comprise).
+            if (c.opt === 'drain') {
+                var iDr = -1;
+                kit.forEach(function (it, i) { if (it.estDrain || it.suitDrain) iDr = i; });
+                if (iDr < 0) return;
+                kit.splice(iDr + 1, 0, {
+                    code: c.pn || c.code,
+                    name: customName(c),
+                    status: c.status === 'r' ? 'Obligatoire' : 'Optionnel',
+                    optExplicit: kit[iDr].optExplicit,
+                    suitDrain: true
+                });
+                return;
+            }
             if (!customItemVisible(c, type)) return;
             kit.push({
                 code: c.pn || c.code,
